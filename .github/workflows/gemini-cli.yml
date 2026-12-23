@@ -10,6 +10,7 @@ jobs:
   run-gemini:
     if: contains(github.event.comment.body, '@gemini-cli')
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
       issues: write
@@ -25,10 +26,11 @@ jobs:
         uses: google-github-actions/run-gemini-cli@v0
         env:
           GEMINI_CLI_TRUST_WORKSPACE: "true"
-        
+          GEMINI_MODEL: "gemini-2.5-flash"
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           prompt: |
             A user commented on #${{ github.event.issue.number || github.event.pull_request.number }}:
             "${{ github.event.comment.body }}"
             Analyze the repository files and perform the requested fix or feature cleanly.
+
