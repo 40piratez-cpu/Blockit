@@ -1813,6 +1813,12 @@
       align-items: center;
       gap: 9px;
     }
+
+    /* === SURGICAL v26: MODAL STACKING ORDER ABOVE BLOCKLIST PAGE === */
+    #blocklistPageModal { z-index: 65 !important; }
+    #appPickerModal { z-index: 120 !important; }
+    #disableConfirmModal { z-index: 130 !important; }
+    #partnerRequestModal { z-index: 140 !important; }
 </style>
 </head>
 <body>
