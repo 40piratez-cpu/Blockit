@@ -1274,7 +1274,104 @@
         linear-gradient(180deg, rgba(255,237,213,0.76) 0%, rgba(253,186,116,0.42) 65%, rgba(234,88,12,0.25) 100%) !important;
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.92) !important;
     }
-  </style>
+  
+    /* === SURGICAL v15: FLOATING COACH-MARK TOOLTIP === */
+    .coach-tooltip {
+      position: fixed;
+      top: 66px;
+      right: 12px;
+      width: 274px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: rgba(18, 22, 30, 0.90);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255, 138, 30, 0.55);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 24px rgba(255, 138, 30, 0.22);
+      color: #f8fafc;
+      z-index: 9999;
+      cursor: pointer;
+      display: none;
+      animation: coachPop 0.28s ease-out;
+    }
+    .coach-tooltip.show {
+      display: block;
+    }
+    .coach-tooltip::before {
+      content: '';
+      position: absolute;
+      top: -7px;
+      right: 18px;
+      width: 12px;
+      height: 12px;
+      background: rgba(18, 22, 30, 0.95);
+      border-left: 1px solid rgba(255, 138, 30, 0.55);
+      border-top: 1px solid rgba(255, 138, 30, 0.55);
+      transform: rotate(45deg);
+    }
+    .coach-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .coach-badge {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(255,138,30,0.28), rgba(234,88,12,0.16));
+      border: 1px solid rgba(255,138,30,0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1;
+      color: #fb923c;
+    }
+    .coach-badge span {
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-top: 2px;
+      color: #fdba74;
+    }
+    .coach-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+      padding-right: 18px;
+    }
+    .coach-path {
+      font-size: 11px;
+      font-weight: 600;
+      color: #fb923c;
+      margin-top: 2px;
+    }
+    .coach-sub {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      line-height: 1.38;
+      margin-top: 6px;
+    }
+    .coach-close {
+      position: absolute;
+      top: 9px;
+      right: 10px;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 2px 5px;
+      line-height: 1;
+    }
+    @keyframes coachPop {
+      from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+</style>
 </head>
 <body>
   <div class="app">
@@ -1877,11 +1974,7 @@
       studyGoal: 6,
       fapDays: 14,
       fapGoal: 30,
-      habits: [
-        { id: 1, name: 'Deep Focus', streak: 15, target: 21, done: true },
-        { id: 2, name: 'No Scrolling', streak: 8, target: 21, done: false },
-        { id: 3, name: 'Reading', streak: 12, target: 21, done: true }
-      ],
+      habits: [],
       installedApps: [
         { id: 'ig', name: 'Instagram', sub: '', color: '#e1306c', icon: 'IG', blocked: true },
         { id: 'yt', name: 'YouTube', sub: 'Restricted except Whitelist below', color: '#ff0000', icon: 'YT', blocked: true },
@@ -2084,14 +2177,12 @@
     function renderPolarChart() {
       const svg = document.getElementById('polarChart');
       const slices = [
-        { val: `${state.studyDone}h / ${state.studyGoal}h`, label: 'Study Hours', pct: Math.min(1, state.studyDone / Math.max(1, state.studyGoal)), grad: ['#fb923c', '#c2410c'], stroke: '#fdba74' }
+        { val: `${state.studyDone}h / ${state.studyGoal}h`, label: 'Study Hours', pct: Math.min(1, state.studyDone / Math.max(1, state.studyGoal)), grad: ['#fb923c', '#c2410c'], stroke: '#fdba74' },
+        { val: `${state.fapDays}d / ${state.fapGoal}d`, label: 'Fap Control', pct: Math.min(1, state.fapDays / Math.max(1, state.fapGoal)), grad: ['#ea580c', '#9a3412'], stroke: '#fb923c' },
+        { val: `${state.reels} / ${state.reelLimit}`, label: 'Reel Control', pct: Math.min(1, state.reels / Math.max(1, state.reelLimit)), grad: ['#d97706', '#92400e'], stroke: '#fcd34d' }
       ];
-      if (state.adultBlocker) {
-        slices.push({ val: `${state.fapDays}d / ${state.fapGoal}d`, label: 'Fap Control', pct: Math.min(1, state.fapDays / Math.max(1, state.fapGoal)), grad: ['#ea580c', '#9a3412'], stroke: '#fb923c' });
-      }
-      slices.push({ val: `${state.reels} / ${state.reelLimit}`, label: 'Reel Control', pct: Math.min(1, state.reels / Math.max(1, state.reelLimit)), grad: ['#d97706', '#92400e'], stroke: '#fcd34d' });
 
-      state.habits.slice(0, 3).forEach((h, i) => {
+      state.habits.forEach((h, i) => {
         const palettes = [
           { grad: ['#f59e0b', '#b45309'], stroke: '#fde68a' },
           { grad: ['#c2410c', '#7c2d12'], stroke: '#fdba74' },
@@ -2572,5 +2663,41 @@
     </div>
   </div>
 
+
+  <!-- SURGICAL v15: FLOATING COACH-MARK TOOLTIP -->
+  <div id="dailyGoalsCoach" class="coach-tooltip" role="button" aria-label="Set Your Daily Goals" onclick="dismissGoalsCoach(true)">
+    <button class="coach-close" aria-label="Dismiss" onclick="event.stopPropagation(); dismissGoalsCoach(false);">✕</button>
+    <div class="coach-row">
+      <div class="coach-badge">🎯<span>GUIDE</span></div>
+      <div>
+        <div class="coach-title">Set Your Daily Goals</div>
+        <div class="coach-path">Settings › Daily Goals →</div>
+        <div class="coach-sub">Tap anywhere to configure your study hours, reel limits &amp; fap control targets. This guide vanishes after setup.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function initGoalsCoach() {
+      const KEY = 'blockit_goals_coach_seen_v1';
+      window.dismissGoalsCoach = function(openSettings) {
+        const el = document.getElementById('dailyGoalsCoach');
+        if (el) el.classList.remove('show');
+        try { localStorage.setItem(KEY, '1'); } catch (e) {}
+        if (openSettings && typeof openModal === 'function') {
+          openModal('settingsModal');
+          const studyInput = document.getElementById('goalStudy');
+          if (studyInput) setTimeout(() => studyInput.focus(), 180);
+        }
+      };
+      try {
+        if (!localStorage.getItem(KEY)) {
+          setTimeout(() => {
+            const el = document.getElementById('dailyGoalsCoach');
+            if (el) el.classList.add('show');
+          }, 300);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
