@@ -999,7 +999,7 @@
       font-size: 10px; color: #cbd5e1; margin-top: 2px; opacity: 0.9;
     }
     .ava-grid {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
     }
     .ava-pick-card {
       background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
@@ -1011,7 +1011,7 @@
       box-shadow: 0 0 12px rgba(255,138,30,0.28);
     }
     .ava-pick-ring {
-      width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
+      width: 60px; height: 60px; border-radius: 50%; overflow: hidden; box-shadow: 0 6px 16px rgba(0,0,0,0.45);
       border: 2px solid #475569;
     }
     .ava-pick-lbl {
@@ -1739,86 +1739,25 @@
     }
 
     
-    /* === 3D-SHADED PRESET AVATAR LIBRARY (10 AVATARS: 5 BOYS, 5 GIRLS) === */
+    /* === 3D UHD PRESET AVATAR LIBRARY (12 AVATARS: 6 BOYS, 6 GIRLS) === */
     const AVATAR_LIST = [
-      { id: 'ava_b1', group: 'boys', label: 'The Focus Monk', bgTop: '#4f4635', bgBot: '#181410', ring: '#fbbf24', skinLight: '#d99b5e', skinMid: '#b8763c', skinDark: '#7a471f', hair: '#1c1816', hairHi: '#3d332c', shirtLight: '#3f3f46', shirtDark: '#18181b', hoodie: true },
-      { id: 'ava_b2', group: 'boys', label: 'The Strategist', bgTop: '#334c6b', bgBot: '#0f172a', ring: '#60a5fa', skinLight: '#f0c496', skinMid: '#d9a473', skinDark: '#9e6c42', hair: '#231f1d', hairHi: '#4a413c', shirtLight: '#334e6f', shirtDark: '#102136', glasses: true, stubble: true },
-      { id: 'ava_b3', group: 'boys', label: 'The Hustler', bgTop: '#5c3422', bgBot: '#140c09', ring: '#fb923c', skinLight: '#e6b286', skinMid: '#c88d5d', skinDark: '#8a5832', hair: '#161312', hairHi: '#3b322e', shirtLight: '#27272a', shirtDark: '#09090b', beard: true, wavyHair: true },
-      { id: 'ava_b4', group: 'boys', label: 'The Athlete', bgTop: '#475569', bgBot: '#0f172a', ring: '#e2e8f0', skinLight: '#c47e47', skinMid: '#9f5d2c', skinDark: '#633414', hair: '#141211', hairHi: '#2f2926', shirtLight: '#374151', shirtDark: '#111827', chain: true },
-      { id: 'ava_b5', group: 'boys', label: 'The Night Owl', bgTop: '#245242', bgBot: '#0d1a16', ring: '#34d399', skinLight: '#f7d3a8', skinMid: '#e0b282', skinDark: '#a6764c', hair: '#1e1b18', hairHi: '#463f38', shirtLight: '#4d5d44', shirtDark: '#232c1e', headphones: true },
-      { id: 'ava_g1', group: 'girls', label: 'The Achiever', bgTop: '#634d28', bgBot: '#17120c', ring: '#fde047', skinLight: '#f2c598', skinMid: '#d9a473', skinDark: '#9d6a3e', hair: '#1a1614', hairHi: '#3f3530', shirtLight: '#e7e5e4', shirtDark: '#a8a29e', longHair: true },
-      { id: 'ava_g2', group: 'girls', label: 'The Scholar', bgTop: '#265c5c', bgBot: '#0d1c1d', ring: '#2dd4bf', skinLight: '#f7d7b4', skinMid: '#e2b68c', skinDark: '#a87a52', hair: '#141313', hairHi: '#363331', shirtLight: '#6b8e78', shirtDark: '#364d3e', glasses: true, longHair: true },
-      { id: 'ava_g3', group: 'girls', label: 'The Minimalist', bgTop: '#475569', bgBot: '#111318', ring: '#e2e8f0', skinLight: '#fce0c5', skinMid: '#e8bfa0', skinDark: '#b38362', hair: '#4a2e1f', hairHi: '#785038', shirtLight: '#27272a', shirtDark: '#09090b', bobHair: true },
-      { id: 'ava_g4', group: 'girls', label: 'The Creative', bgTop: '#753d22', bgBot: '#1a0e0a', ring: '#ff8a1e', skinLight: '#f5cb9e', skinMid: '#dca778', skinDark: '#9f6b40', hair: '#261f1c', hairHi: '#4f4039', shirtLight: '#b45d43', shirtDark: '#6b2f1f', bun: true, hoodie: true },
-      { id: 'ava_g5', group: 'girls', label: 'The Sprinter', bgTop: '#524349', bgBot: '#141115', ring: '#fb7185', skinLight: '#f2c89d', skinMid: '#d6a172', skinDark: '#96653b', hair: '#191615', hairHi: '#3b3330', shirtLight: '#3f3f46', shirtDark: '#18181b', bun: true }
+      { id: 'ava_b1', group: 'boys', label: 'The Focus Monk', ring: '#fbbf24', src: 'avatars/ava_b1.webp' },
+      { id: 'ava_b2', group: 'boys', label: 'The Strategist', ring: '#60a5fa', src: 'avatars/ava_b2.webp' },
+      { id: 'ava_b3', group: 'boys', label: 'The Hustler', ring: '#fb923c', src: 'avatars/ava_b3.webp' },
+      { id: 'ava_b4', group: 'boys', label: 'The Athlete', ring: '#e2e8f0', src: 'avatars/ava_b4.webp' },
+      { id: 'ava_b5', group: 'boys', label: 'The Night Owl', ring: '#34d399', src: 'avatars/ava_b5.webp' },
+      { id: 'ava_b6', group: 'boys', label: 'Sardar', ring: '#fbbf24', src: 'avatars/ava_b6.webp' },
+      { id: 'ava_g1', group: 'girls', label: 'The Achiever', ring: '#fde047', src: 'avatars/ava_g1.webp' },
+      { id: 'ava_g2', group: 'girls', label: 'The Scholar', ring: '#2dd4bf', src: 'avatars/ava_g2.webp' },
+      { id: 'ava_g3', group: 'girls', label: 'The Minimalist', ring: '#e2e8f0', src: 'avatars/ava_g3.webp' },
+      { id: 'ava_g4', group: 'girls', label: 'The Creative', ring: '#ff8a1e', src: 'avatars/ava_g4.webp' },
+      { id: 'ava_g5', group: 'girls', label: 'The Sprinter', ring: '#fb7185', src: 'avatars/ava_g5.webp' },
+      { id: 'ava_g6', group: 'girls', label: 'Sardarni', ring: '#fbbf24', src: 'avatars/ava_g6.webp' }
     ];
 
     function getAvatarSVG(id) {
       const a = AVATAR_LIST.find(x => x.id === id) || AVATAR_LIST[0];
-      const u = a.id;
-      const backHair = a.longHair
-        ? `<path d="M16 32c0-13 6.5-21 16-21s16 8 16 21c0 12-3 22-6 26H22c-3-4-6-14-6-26z" fill="url(#hair_${u})"/>`
-        : a.bobHair
-        ? `<path d="M17 31c0-12 6-19 15-19s15 7 15 19c0 8-2 13-5 15H22c-3-2-5-7-5-15z" fill="url(#hair_${u})"/>`
-        : a.bun
-        ? `<circle cx="32" cy="11.5" r="6.8" fill="url(#hair_${u})"/><path d="M19 29c0-10 5.5-15 13-15s13 5 13 15H19z" fill="url(#hair_${u})"/>`
-        : '';
-      const frontHair = a.longHair || a.bobHair
-        ? `<path d="M19 27c1.5-9 6.5-13 13-13s11.5 4 13 13c-3-4.5-7.5-7-13-7s-10 2.5-13 7z" fill="url(#hair_${u})"/><path d="M23 19c3-2.5 7-3.5 11-2" fill="none" stroke="${a.hairHi}" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>`
-        : a.wavyHair
-        ? `<path d="M19.5 27c-0.5-9.5 4.5-15.5 12.5-15.5 8 0 13 6 12.5 15.5-2.5-5-6.5-7.5-12.5-7.5s-10 2.5-12.5 7.5z" fill="url(#hair_${u})"/><path d="M22 18.5c3-3 8-4 13-2.2" fill="none" stroke="${a.hairHi}" stroke-width="2" stroke-linecap="round" opacity="0.7"/>`
-        : `<path d="M20.5 26.5c0-8.5 4.5-13.5 11.5-13.5s11.5 5 11.5 13.5c-2.8-4.2-6.5-6-11.5-6s-8.7 1.8-11.5 6z" fill="url(#hair_${u})"/><path d="M24 18c3-2 7-2.5 10.5-1" fill="none" stroke="${a.hairHi}" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>`;
-      const beard = a.beard
-        ? `<path d="M21.8 33.5c0 6.5 4.4 10.5 10.2 10.5s10.2-4 10.2-10.5c-1.8 3.2-5 5-10.2 5s-8.4-1.8-10.2-5z" fill="${a.hair}" opacity="0.88"/><path d="M28.5 36.8c2.2-0.8 4.8-0.8 7 0" fill="none" stroke="${a.hair}" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>`
-        : a.stubble
-        ? `<path d="M22.2 34c0.6 5.5 4.4 9 9.8 9s9.2-3.5 9.8-9c-2 2.8-5.2 4.2-9.8 4.2s-7.8-1.4-9.8-4.2z" fill="${a.hair}" opacity="0.24"/>`
-        : '';
-      const glasses = a.glasses
-        ? `<g fill="none" stroke="#e2e8f0" stroke-width="1.25" opacity="0.95"><circle cx="27.2" cy="30.2" r="3.4"/><circle cx="36.8" cy="30.2" r="3.4"/><line x1="30.6" y1="30.2" x2="33.4" y2="30.2"/></g><circle cx="26.1" cy="29.1" r="0.8" fill="#fff" opacity="0.55"/><circle cx="35.7" cy="29.1" r="0.8" fill="#fff" opacity="0.55"/>`
-        : '';
-      const headphones = a.headphones
-        ? `<path d="M18.5 43c2.5 5 24.5 5 27 0" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="22.5" cy="45.5" rx="3.4" ry="4.5" fill="#334155" stroke="#64748b" stroke-width="0.6"/><ellipse cx="41.5" cy="45.5" rx="3.4" ry="4.5" fill="#334155" stroke="#64748b" stroke-width="0.6"/>`
-        : '';
-      const chain = a.chain
-        ? `<path d="M25.5 46.5c2 3.8 11 3.8 13 0" fill="none" stroke="#e2e8f0" stroke-width="0.9" opacity="0.8"/>`
-        : '';
-      const hoodieLines = a.hoodie
-        ? `<path d="M22 46c2 4 18 4 20 0" fill="none" stroke="#000" stroke-width="2" opacity="0.25"/><line x1="27.5" y1="49" x2="27.5" y2="57" stroke="#94a3b8" stroke-width="0.9" opacity="0.6"/><line x1="36.5" y1="49" x2="36.5" y2="57" stroke="#94a3b8" stroke-width="0.9" opacity="0.6"/>`
-        : '';
-      return `<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;border-radius:50%;">
-        <defs>
-          <radialGradient id="bg_${u}" cx="35%" cy="22%" r="80%"><stop offset="0%" stop-color="${a.bgTop}"/><stop offset="100%" stop-color="${a.bgBot}"/></radialGradient>
-          <radialGradient id="skin_${u}" cx="38%" cy="32%" r="68%"><stop offset="0%" stop-color="${a.skinLight}"/><stop offset="58%" stop-color="${a.skinMid}"/><stop offset="100%" stop-color="${a.skinDark}"/></radialGradient>
-          <linearGradient id="hair_${u}" x1="25%" y1="0%" x2="75%" y2="100%"><stop offset="0%" stop-color="${a.hairHi}"/><stop offset="100%" stop-color="${a.hair}"/></linearGradient>
-          <linearGradient id="shirt_${u}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${a.shirtLight}"/><stop offset="100%" stop-color="${a.shirtDark}"/></linearGradient>
-          <radialGradient id="rim_${u}" cx="75%" cy="15%" r="55%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="64" height="64" fill="url(#bg_${u})"/>
-        ${backHair}
-        <path d="M10 64c2-12 10-18.5 22-18.5s20 6.5 22 18.5H10z" fill="url(#shirt_${u})"/>
-        ${hoodieLines}
-        ${chain}
-        <rect x="27.2" y="39" width="9.6" height="10.5" rx="4.5" fill="url(#skin_${u})"/>
-        <ellipse cx="32" cy="41.5" rx="6" ry="3.2" fill="#000" opacity="0.18"/>
-        <circle cx="20.4" cy="30.5" r="2.7" fill="url(#skin_${u})"/>
-        <circle cx="43.6" cy="30.5" r="2.7" fill="url(#skin_${u})"/>
-        <ellipse cx="32" cy="30" rx="11.2" ry="12.5" fill="url(#skin_${u})"/>
-        <ellipse cx="27.5" cy="24" rx="4.5" ry="2.5" fill="#fff" opacity="0.14"/>
-        ${frontHair}
-        ${beard}
-        <path d="M25.2 27.6c1.4-0.7 3-0.7 4.2 0" fill="none" stroke="${a.hair}" stroke-width="1.15" stroke-linecap="round" opacity="0.85"/>
-        <path d="M34.6 27.6c1.2-0.7 2.8-0.7 4.2 0" fill="none" stroke="${a.hair}" stroke-width="1.15" stroke-linecap="round" opacity="0.85"/>
-        <ellipse cx="27.2" cy="30.4" rx="1.4" ry="1.6" fill="#18181b"/>
-        <ellipse cx="36.8" cy="30.4" rx="1.4" ry="1.6" fill="#18181b"/>
-        <circle cx="26.7" cy="29.8" r="0.5" fill="#fff"/>
-        <circle cx="36.3" cy="29.8" r="0.5" fill="#fff"/>
-        <path d="M31.6 31.8c-0.3 1.4-0.3 2.4 0.5 2.7" fill="none" stroke="${a.skinDark}" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
-        <path d="M28.2 36.4c2 1.8 5.6 1.8 7.6 0" fill="none" stroke="#6b2d18" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M29.4 36.8c1.6 1 3.6 1 5.2 0" fill="#fff" opacity="0.75"/>
-        ${glasses}
-        ${headphones}
-        <circle cx="32" cy="32" r="31.5" fill="url(#rim_${u})" pointer-events="none"/>
-      </svg>`;
+      return `<img src="${a.src}" alt="${a.label}" loading="eager" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" />`;
     }
 
     function openAvatarModal() {
