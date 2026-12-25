@@ -1968,12 +1968,12 @@
       uninstallProtection: false,
       blockUnsupportedBrowsers: true,
       autoTrack: false,
-      reels: 6,
-      reelLimit: 20,
-      studyDone: 4.2,
-      studyGoal: 6,
-      fapDays: 14,
-      fapGoal: 30,
+      reels: 0,
+      reelLimit: 0,
+      studyDone: 0,
+      studyGoal: 0,
+      fapDays: 0,
+      fapGoal: 0,
       habits: [],
       installedApps: [
         { id: 'ig', name: 'Instagram', sub: '', color: '#e1306c', icon: 'IG', blocked: true },
@@ -2000,6 +2000,13 @@
     let savedState = {};
     try { savedState = JSON.parse(localStorage.getItem('blockit_v3') || '{}'); } catch (e) {}
     let state = Object.assign({}, DEFAULT_STATE, savedState);
+    if (!localStorage.getItem('blockit_v16_clean_migrated')) {
+      if (state.fapDays === 14 && state.studyDone === 4.2 && state.reels === 6) {
+        state.fapDays = 0; state.studyDone = 0; state.reels = 0;
+        localStorage.setItem('blockit_state_v1', JSON.stringify(state));
+      }
+      localStorage.setItem('blockit_v16_clean_migrated', '1');
+    }
     if (!Array.isArray(state.ytWhitelist)) state.ytWhitelist = DEFAULT_STATE.ytWhitelist;
     if (state.manualLinks.length && typeof state.manualLinks[0] === 'string') {
       state.manualLinks = state.manualLinks.map(u => ({ url: u, type: 'URL Match' }));
@@ -2177,9 +2184,9 @@
     function renderPolarChart() {
       const svg = document.getElementById('polarChart');
       const slices = [
-        { val: `${state.studyDone}h / ${state.studyGoal}h`, label: 'Study Hours', pct: Math.min(1, state.studyDone / Math.max(1, state.studyGoal)), grad: ['#fb923c', '#c2410c'], stroke: '#fdba74' },
-        { val: `${state.fapDays}d / ${state.fapGoal}d`, label: 'Fap Control', pct: Math.min(1, state.fapDays / Math.max(1, state.fapGoal)), grad: ['#ea580c', '#9a3412'], stroke: '#fb923c' },
-        { val: `${state.reels} / ${state.reelLimit}`, label: 'Reel Control', pct: Math.min(1, state.reels / Math.max(1, state.reelLimit)), grad: ['#d97706', '#92400e'], stroke: '#fcd34d' }
+        { val: `${state.studyDone}h / ${state.studyGoal}h`, label: 'Study Hours', pct: state.studyGoal > 0 ? Math.min(1, state.studyDone / state.studyGoal) : 0, grad: ['#fb923c', '#c2410c'], stroke: '#fdba74' },
+        { val: `${state.fapDays}d / ${state.fapGoal}d`, label: 'Fap Control', pct: state.fapGoal > 0 ? Math.min(1, state.fapDays / state.fapGoal) : 0, grad: ['#ea580c', '#9a3412'], stroke: '#fb923c' },
+        { val: `${state.reels} / ${state.reelLimit}`, label: 'Reel Control', pct: state.reelLimit > 0 ? Math.min(1, state.reels / state.reelLimit) : 0, grad: ['#d97706', '#92400e'], stroke: '#fcd34d' }
       ];
 
       state.habits.forEach((h, i) => {
@@ -2191,7 +2198,7 @@
         slices.push({
           val: `${h.streak}d / ${h.target}d`,
           label: h.name,
-          pct: Math.min(1, h.streak / Math.max(1, h.target)),
+          pct: h.target > 0 ? Math.min(1, h.streak / h.target) : 0,
           grad: palettes[i % 3].grad,
           stroke: palettes[i % 3].stroke
         });
@@ -2219,12 +2226,14 @@
         const a0 = i * step - Math.PI / 2 + gap / 2;
         const a1 = (i + 1) * step - Math.PI / 2 - gap / 2;
         const mid = (a0 + a1) / 2;
-        const fillR = innerR + Math.max(0.32, s.pct) * (maxR - innerR);
+        const fillR = innerR + s.pct * (maxR - innerR);
 
         // Ghost outer rounded petal
         body += `<path d="${petalPath(cx, cy, innerR, maxR, a0, a1, 18)}" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-linejoin="round"/>`;
-        // Active glowing rounded petal
-        body += `<path d="${petalPath(cx, cy, innerR, fillR, a0, a1, 14)}" fill="url(#pg${i})" stroke="${s.stroke}" stroke-width="1.2" stroke-linejoin="round" filter="url(#pGlow)"/>`;
+        // Active glowing rounded petal (only draw when progress > 0)
+        if (s.pct > 0) {
+          body += `<path d="${petalPath(cx, cy, innerR, fillR, a0, a1, 14)}" fill="url(#pg${i})" stroke="${s.stroke}" stroke-width="1.2" stroke-linejoin="round" filter="url(#pGlow)"/>`;
+        }
 
         const lx = cx + 92 * Math.cos(mid);
         const ly = cy + 92 * Math.sin(mid);
