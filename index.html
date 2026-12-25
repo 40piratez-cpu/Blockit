@@ -2437,13 +2437,20 @@
     }
 
 
+    function getLocalDateIso(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
     function getTodayStudyHoursFromSessions() {
-      const todayIso = new Date().toISOString().slice(0, 10);
+      const todayIso = getLocalDateIso();
       const list = Array.isArray(state.sessions) ? state.sessions : [];
       let totalMins = 0;
       for (const s of list) {
         if (!s) continue;
-        const isToday = s.period === 'today' || s.date === todayIso;
+        const isToday = s.date === todayIso;
         if (!isToday) continue;
         const dStr = String(s.duration || '');
         const hMatch = dStr.match(/(\d+(?:\.\d+)?)\s*h/i);
@@ -2586,7 +2593,7 @@
               duration: `${durMins}m`,
               status: 'Completed',
               time: `Today • ${timeStr}`,
-              date: now.toISOString().slice(0, 10),
+              date: getLocalDateIso(now),
               period: 'today'
             });
             state.studyDone = getTodayStudyHoursFromSessions();
@@ -2924,6 +2931,8 @@
       document.getElementById('goalStudy').value = state.studyGoal;
       document.getElementById('goalFap').value = state.fapGoal;
       document.getElementById('goalReels').value = state.reelLimit;
+      state.studyDone = getTodayStudyHoursFromSessions();
+      save();
       renderPolarChart();
       updateTimerUI();
       renderSessions();
