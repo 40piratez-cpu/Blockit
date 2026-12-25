@@ -598,6 +598,104 @@
       padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 13.5px;
     }
     .detail-row:last-child { border-bottom: none; }
+  
+    /* SURGICAL FIX: Nested Distraction Blocker Add Modals stay on top of blockerModal */
+    #addAppModal, #addLinkModal, #addChannelModal {
+      z-index: 95 !important;
+      background: rgba(0, 0, 0, 0.72);
+    }
+    #addAppModal .modal-sheet, #addLinkModal .modal-sheet, #addChannelModal .modal-sheet {
+      border: 1px solid rgba(255, 138, 30, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 24px rgba(255, 138, 30, 0.12);
+    }
+
+    /* SURGICAL FIX: Modern, Premium Session History Card List */
+    #sessionHistoryList {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .session-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px 13px 15px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(28, 28, 32, 0.96), rgba(18, 18, 21, 0.98));
+      border: 1px solid rgba(255, 138, 30, 0.18);
+      border-left: 3.5px solid #ff8a1e;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      position: relative;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .session-item:hover {
+      border-color: rgba(255, 138, 30, 0.38);
+    }
+    .session-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+    .session-icon-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 138, 30, 0.24), rgba(255, 138, 30, 0.08));
+      border: 1px solid rgba(255, 138, 30, 0.28);
+      color: #ff9a3c;
+    }
+    .session-info {
+      min-width: 0;
+    }
+    .session-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .session-time {
+      font-size: 11.5px;
+      color: #9ca3af;
+      margin-top: 3px;
+    }
+    .session-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .session-duration {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: 0.01em;
+    }
+    .session-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.12);
+    }
+
   </style>
 </head>
 <body>
@@ -1540,13 +1638,18 @@
       }
       document.getElementById('sessionHistoryList').innerHTML = filtered.map(s => `
         <div class="session-item">
-          <div>
-            <div style="font-size:13.5px;font-weight:700;">${s.title}</div>
-            <div class="muted" style="font-size:11.5px;margin-top:2px;">${s.time}</div>
+          <div class="session-left">
+            <div class="session-icon-badge">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/><path d="M12 2v3"/></svg>
+            </div>
+            <div class="session-info">
+              <div class="session-title">${s.title}</div>
+              <div class="session-time">${s.time}</div>
+            </div>
           </div>
-          <div style="text-align:right;">
-            <div style="font-size:13.5px;font-weight:800;">${s.duration}</div>
-            <span class="session-badge">${s.status}</span>
+          <div class="session-right">
+            <div class="session-duration">${s.duration}</div>
+            <span class="session-badge">✓ ${s.status}</span>
           </div>
         </div>`).join('');
     }
