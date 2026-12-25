@@ -1378,7 +1378,7 @@
     <header>
       <div class="brand">blockit <span class="dot"></span></div>
       <div class="header-actions">
-        <div id="cleanBadge" class="clean-pill">🔥 14 DAYS CLEAN</div>
+        <div id="cleanBadge" class="clean-pill">🔥 0 DAYS CLEAN</div>
         <button class="icon-btn" aria-label="Notifications" onclick="alert('All accountability checks are synced.')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         </button>
@@ -1684,7 +1684,7 @@
         Focus
       </button>
       <button data-page="streaks" onclick="switchPage('streaks', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c1.5 4 5 6.2 5 10a5 5 0 0 1-10 0c0-2.1 1.1-4.1 2.4-5.5C10.5 5.3 11.4 3.9 12 2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.2 2.2c.6 2.8 4.8 5.2 5.3 10.1A5.8 5.8 0 0 1 12 19a5.8 5.8 0 0 1-5.6-6.2c.2-2.2 1.3-4.1 2.5-5.3-.1 1.4.4 2.4 1.3 2.9-.2-2.7.8-5.9 2-8.2z"/><path d="M12.2 18.8a2.3 2.3 0 0 0 2.2-2.4c0-1.4-1.2-2.3-2.1-3.4-.9 1.1-2.2 2-2.2 3.4a2.3 2.3 0 0 0 2.1 2.4z"/></svg>
         Streaks
       </button>
       <button data-page="more" onclick="switchPage('more', this)">
@@ -1961,7 +1961,8 @@
     const DEFAULT_STATE = {
       theme: 'dark',
       avatar: 'ava_b1',
-      adultBlocker: true,
+      adultBlocker: false,
+      adultBlockerStartDate: null,
       blockImgVidSearch: true,
       blockYtShorts: true,
       blockWaChannels: false,
@@ -1990,11 +1991,7 @@
         { name: 'freeCodeCamp.org', handle: '@freecodecamp', cat: 'Programming • Tech', color: '#1e293b', icon: 'fCC' },
         { name: 'Huberman Lab', handle: '@hubermanlab', cat: 'Health • Focus', color: '#374151', icon: 'HL' }
       ],
-      sessions: [
-        { title: 'Physics Exam Preparation', duration: '50m', status: 'Completed', time: 'Today • 4:15 PM', date: new Date().toISOString().slice(0,10), period: 'today' },
-        { title: 'Economics — Monetary Policy', duration: '90m', status: 'Completed', time: 'Today • 1:30 PM', date: new Date().toISOString().slice(0,10), period: 'today' },
-        { title: 'UPSC Current Affairs', duration: '45m', status: 'Completed', time: 'Yesterday • 6:00 PM', date: new Date(Date.now() - 86400000).toISOString().slice(0,10), period: 'week' }
-      ]
+      sessions: []
     };
 
     let savedState = {};
@@ -2006,6 +2003,17 @@
         localStorage.setItem('blockit_state_v1', JSON.stringify(state));
       }
       localStorage.setItem('blockit_v16_clean_migrated', '1');
+    }
+    if (!localStorage.getItem('blockit_v18_clean_migrated')) {
+      const dummyTitles = new Set(['Physics Exam Preparation', 'Economics — Monetary Policy', 'UPSC Current Affairs']);
+      if (Array.isArray(state.sessions)) {
+        state.sessions = state.sessions.filter(s => !dummyTitles.has(s.title));
+      }
+      if (!state.adultBlockerStartDate) {
+        state.fapDays = 0;
+      }
+      localStorage.setItem('blockit_state_v1', JSON.stringify(state));
+      localStorage.setItem('blockit_v18_clean_migrated', '1');
     }
     if (!Array.isArray(state.ytWhitelist)) state.ytWhitelist = DEFAULT_STATE.ytWhitelist;
     if (state.manualLinks.length && typeof state.manualLinks[0] === 'string') {
@@ -2120,9 +2128,34 @@
       document.documentElement.setAttribute('data-theme', state.theme);
       save(); renderPolarChart();
     }
+    function getCleanDaysCount() {
+      if (!state.adultBlocker || !state.adultBlockerStartDate) return 0;
+      const startMs = new Date(state.adultBlockerStartDate).getTime();
+      if (isNaN(startMs)) return 0;
+      return Math.max(0, Math.floor((Date.now() - startMs) / 86400000));
+    }
+    function updateCleanBadge() {
+      const badge = document.getElementById('cleanBadge');
+      if (!badge) return;
+      if (!state.adultBlocker) {
+        badge.style.display = 'none';
+        return;
+      }
+      const days = getCleanDaysCount();
+      state.fapDays = days;
+      badge.textContent = `🔥 ${days} ${days === 1 ? 'DAY' : 'DAYS'} CLEAN`;
+      badge.style.display = 'inline-block';
+    }
     function toggleAdultBlocker(val) {
       state.adultBlocker = val;
-      document.getElementById('cleanBadge').style.display = val ? 'inline-block' : 'none';
+      if (val) {
+        state.adultBlockerStartDate = new Date().toISOString();
+        state.fapDays = 0;
+      } else {
+        state.adultBlockerStartDate = null;
+        state.fapDays = 0;
+      }
+      updateCleanBadge();
       save(); renderPolarChart();
     }
     function toggleMoreSetting(key, val) { state[key] = val; save(); }
@@ -2665,7 +2698,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       document.documentElement.setAttribute('data-theme', state.theme);
-      document.getElementById('cleanBadge').style.display = state.adultBlocker ? 'inline-block' : 'none';
+      updateCleanBadge();
       document.getElementById('goalStudy').value = state.studyGoal;
       document.getElementById('goalFap').value = state.fapGoal;
       document.getElementById('goalReels').value = state.reelLimit;
