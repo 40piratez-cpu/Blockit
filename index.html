@@ -1524,6 +1524,128 @@
       box-shadow: 0 8px 24px rgba(255, 138, 30, 0.35) !important;
       margin-top: 6px !important;
     }
+
+    /* === SURGICAL v23: MORE PAGE UNINSTALL PROTECTION & DISABLE CONFIRMATION MODALS === */
+    .v23-modal {
+      max-width: 380px !important;
+      width: calc(100% - 28px) !important;
+      padding: 20px 18px !important;
+      border-radius: 20px !important;
+      background: rgba(16, 20, 28, 0.96) !important;
+      backdrop-filter: blur(22px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+      border: 1px solid rgba(255, 138, 30, 0.42) !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 28px rgba(255, 138, 30, 0.14) !important;
+      color: #f8fafc !important;
+    }
+    .v23-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .v23-option.selected {
+      background: rgba(255, 138, 30, 0.09);
+      border-color: rgba(255, 138, 30, 0.65);
+    }
+    .v23-radio {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .v23-option.selected .v23-radio {
+      border-color: #ff8a1e;
+    }
+    .v23-option.selected .v23-radio::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff8a1e;
+    }
+    .v23-stepper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 9px;
+    }
+    .v23-step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .v23-challenge-box {
+      background: rgba(10, 14, 20, 0.9);
+      border: 1px solid rgba(255, 138, 30, 0.25);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #fca5a5;
+      user-select: none;
+      -webkit-user-select: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      margin-bottom: 10px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .v23-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+    .v23-divider::before, .v23-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .v23-btn-red {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.28);
+    }
+    .v23-btn-partner {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      cursor: pointer;
+    }
 </style>
 </head>
 <body>
@@ -1806,7 +1928,7 @@
           <div class="setting-row">
             <div>
               <div class="setting-label">Uninstall protection</div>
-              <div class="setting-sub">Requires Device Admin during active streaks</div>
+              <div class="setting-sub" id="uninstallProtSub">Requires Device Admin during active streaks</div>
             </div>
             <label class="switch">
               <input type="checkbox" id="uninstallProtToggle" onchange="toggleMoreSetting('uninstallProtection', this.checked)" />
@@ -2176,6 +2298,11 @@
       blockYtShorts: true,
       blockWaChannels: false,
       uninstallProtection: false,
+      uninstallLockUntil: null,
+      uninstallLockDays: 1,
+      uninstallLockPlan: 'free',
+      disableAttemptsLeft: 7,
+      disableAttemptsDate: null,
       blockUnsupportedBrowsers: true,
       blockedCountdown: 3,
       redirectUrl: 'https://google.com',
@@ -2356,26 +2483,82 @@
       badge.textContent = `🔥 ${days} ${days === 1 ? 'DAY' : 'DAYS'} CLEAN`;
       badge.style.display = 'inline-block';
     }
-    function toggleAdultBlocker(val) {
-      state.adultBlocker = val;
-      if (val) {
-        state.adultBlockerStartDate = new Date().toISOString();
-        state.fapDays = 0;
-      } else {
+    function applyToggleOff(key) {
+      if (key === 'adultBlocker') {
+        state.adultBlocker = false;
         state.adultBlockerStartDate = null;
         state.fapDays = 0;
+        updateCleanBadge();
+        renderPolarChart();
+      } else if (key === 'uninstallProtection') {
+        state.uninstallProtection = false;
+        state.uninstallLockUntil = null;
+      } else {
+        state[key] = false;
       }
+      save();
+      renderMoreSettings();
+    }
+    function toggleAdultBlocker(val) {
+      if (!val) {
+        // Keep ON until confirmed via Disable Confirmation modal
+        document.getElementById('adultBlockerToggle').checked = true;
+        openDisableConfirm('adultBlocker', 'Block adult content');
+        return;
+      }
+      state.adultBlocker = true;
+      state.adultBlockerStartDate = new Date().toISOString();
+      state.fapDays = 0;
       updateCleanBadge();
       if (typeof updateSettingsAvatarPreview === 'function') updateSettingsAvatarPreview();
       save(); renderPolarChart();
     }
-    function toggleMoreSetting(key, val) { state[key] = val; save(); }
+    function toggleMoreSetting(key, val) {
+      const labelMap = {
+        blockImgVidSearch: 'Block image & video search',
+        blockYtShorts: 'Block YouTube Shorts',
+        blockWaChannels: 'Block WhatsApp channels',
+        uninstallProtection: 'Uninstall protection',
+        blockUnsupportedBrowsers: 'Block unsupported browsers'
+      };
+      if (key === 'uninstallProtection' && val) {
+        // Keep OFF until user confirms inside Set Uninstall Protection modal
+        document.getElementById('uninstallProtToggle').checked = false;
+        openUninstallProtectionModal();
+        return;
+      }
+      if (!val) {
+        // Keep ON until confirmed via Disable Confirmation modal
+        renderMoreSettings();
+        openDisableConfirm(key, labelMap[key] || key);
+        return;
+      }
+      state[key] = true;
+      save();
+      renderMoreSettings();
+    }
     function renderMoreSettings() {
       document.getElementById('adultBlockerToggle').checked = !!state.adultBlocker;
       document.getElementById('blockImgVidToggle').checked = !!state.blockImgVidSearch;
       document.getElementById('blockYtShortsToggle').checked = !!state.blockYtShorts;
       document.getElementById('blockWaChannelsToggle').checked = !!state.blockWaChannels;
+      if (state.uninstallProtection && state.uninstallLockUntil && Date.now() >= state.uninstallLockUntil) {
+        state.uninstallProtection = false;
+        state.uninstallLockUntil = null;
+        save();
+      }
       document.getElementById('uninstallProtToggle').checked = !!state.uninstallProtection;
+      const uSub = document.getElementById('uninstallProtSub');
+      if (uSub) {
+        if (state.uninstallProtection && state.uninstallLockUntil) {
+          const hrsLeft = Math.max(1, Math.ceil((state.uninstallLockUntil - Date.now()) / 3600000));
+          const daysLeft = Math.ceil(hrsLeft / 24);
+          const spanText = hrsLeft <= 24 ? `${hrsLeft}h left` : `${daysLeft}d left`;
+          uSub.innerHTML = `<span style="color:#fb923c;font-weight:600;">🔒 Active (${state.uninstallLockPlan === 'pro' ? 'PRO Hard Lock' : 'Free 24h'} • ${spanText})</span>`;
+        } else {
+          uSub.textContent = 'Requires Device Admin during active streaks';
+        }
+      }
       document.getElementById('blockUnsupBrowsersToggle').checked = !!state.blockUnsupportedBrowsers;
       const cdSub = document.getElementById('blockedCountdownSub');
       if (cdSub) {
@@ -3047,6 +3230,205 @@
       save();
       renderMoreSettings();
       closeModal('editRedirectModal');
+    }
+  </script>
+
+  <!-- SURGICAL v23: SET UNINSTALL PROTECTION MODAL -->
+  <div id="uninstallProtectionModal" class="modal-backdrop modal-center" onclick="if(event.target===this) closeModal('uninstallProtectionModal')">
+    <div class="modal-sheet v23-modal">
+      <div class="row" style="margin-bottom:4px;">
+        <div style="font-size:17px;font-weight:800;color:#fff;">Set Uninstall Protection</div>
+        <button class="icon-btn" onclick="closeModal('uninstallProtectionModal')">✕</button>
+      </div>
+      <div class="muted" style="font-size:12.5px;margin-bottom:14px;">Hard-lock app deletion during active protection.</div>
+
+      <div id="uOptFree" class="v23-option selected" onclick="selectUninstallPlan('free')">
+        <div class="v23-radio"></div>
+        <div>
+          <div style="font-size:14px;font-weight:700;color:#fff;">1 Day (Free)</div>
+          <div class="muted" style="font-size:12px;margin-top:2px;">Protection automatically turns off after 24 hours. App can be deleted after period ends.</div>
+        </div>
+      </div>
+
+      <div id="uOptPro" class="v23-option" onclick="selectUninstallPlan('pro')">
+        <div class="v23-radio"></div>
+        <div style="width:100%;">
+          <div style="font-size:14px;font-weight:700;color:#fff;">Custom days <span style="color:#fbbf24;">♛</span> <span style="color:#fb923c;font-size:12px;">(PRO)</span></div>
+          <div class="muted" style="font-size:12px;margin-top:2px;">Lock protection for custom days. Absolutely cannot be deleted during lock period.</div>
+          <div class="v23-stepper" onclick="event.stopPropagation();">
+            <button class="v23-step-btn" onclick="stepUninstallDays(-1)">−</button>
+            <input type="number" id="uninstallDaysInput" min="2" max="365" value="30" style="width:68px;text-align:center;font-weight:700;padding:5px 6px;border-radius:8px;background:#0d1117;border:1px solid rgba(255,255,255,0.16);color:#fff;" />
+            <span class="muted" style="font-size:12px;font-weight:600;">days</span>
+            <button class="v23-step-btn" onclick="stepUninstallDays(1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:11.5px;line-height:1.45;color:#cbd5e1;background:rgba(255,138,30,0.08);border:1px solid rgba(255,138,30,0.22);border-radius:10px;padding:9px 11px;margin-bottom:10px;">
+        <strong style="color:#fb923c;">⚠ Hard Lock Active:</strong> During lock period, Blockit CANNOT be uninstalled unless approved by your Accountability Partner.
+      </div>
+      <div class="muted" style="font-size:11.5px;font-style:italic;margin-bottom:12px;">Device Admin permission is required to enforce this protection.</div>
+
+      <button class="btn" style="width:100%;padding:12px;border-radius:12px;font-size:14px;font-weight:700;" onclick="confirmEnableUninstallProtection()">Enable Device Admin &amp; Set Protection 🔒</button>
+      <div style="text-align:center;margin-top:10px;">
+        <button style="background:none;border:none;color:#fb923c;font-size:12.5px;font-weight:600;cursor:pointer;" onclick="requestPartnerUninstall()">Request Partner Approval instead</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SURGICAL v23: DISABLE FEATURE CONFIRMATION MODAL (INCREASED TEXT LENGTH, 1 MIN) -->
+  <div id="disableConfirmModal" class="modal-backdrop modal-center" onclick="if(event.target===this) closeDisableConfirm()">
+    <div class="modal-sheet v23-modal">
+      <div class="row" style="margin-bottom:4px;">
+        <div style="font-size:16.5px;font-weight:800;color:#fff;">Disable Feature Confirmation</div>
+        <button class="icon-btn" onclick="closeDisableConfirm()">✕</button>
+      </div>
+      <div class="muted" style="font-size:12px;margin-bottom:10px;">To turn off <strong id="dcFeatureName" style="color:#fb923c;">this feature</strong>, complete accountability check:</div>
+
+      <div style="font-size:12px;font-weight:700;color:#e2e8f0;margin-bottom:6px;">Option A: Type Random Text Challenge (01:00 min)</div>
+      <div id="dcChallengeText" class="v23-challenge-box"></div>
+      <div class="row" style="font-size:11.5px;color:#94a3b8;margin-bottom:6px;">
+        <span id="dcTimerText" style="color:#fb923c;font-weight:700;">⏱ 01:00 left</span>
+        <span id="dcAttemptsText">7 attempts remaining today</span>
+      </div>
+      <textarea id="dcUserInput" rows="3" placeholder="Type above text exactly within 1 minute..." style="width:100%;border-radius:10px;padding:9px 10px;background:#0d1117;border:1px solid rgba(255,255,255,0.16);color:#f8fafc;font-size:12.5px;resize:none;outline:none;margin-bottom:8px;"></textarea>
+      <div id="dcErrorMsg" style="font-size:11.5px;color:#f87171;min-height:16px;margin-bottom:6px;"></div>
+
+      <div class="v23-divider">OR</div>
+
+      <div style="font-size:12px;font-weight:700;color:#e2e8f0;margin-bottom:6px;">Option B: Ask Accountability Partner</div>
+      <button class="v23-btn-partner" onclick="sendPartnerDisableRequest()">💬 Send Disable Request to Partner (Sarah M.)</button>
+
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
+        <button class="v23-btn-red" onclick="verifyDisableChallenge()">CONFIRM &amp; DISABLE</button>
+        <button class="btn btn-ghost" style="width:100%;padding:9px;border-radius:11px;font-size:13px;" onclick="closeDisableConfirm()">CANCEL</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let _selectedUninstallPlan = 'free';
+    let _dcTargetKey = null;
+    let _dcTargetLabel = '';
+    let _dcExpected = '';
+    let _dcInterval = null;
+    let _dcSecondsLeft = 60;
+
+    // Increased length mixed words + special characters/numbers challenge
+    const _CHALLENGE_POOL = [
+      'self-c@re', '#h3aling', 'gr@titude', 'c0urage', 'gu1dance', 'p@tience',
+      'wel-f@re', 'p@th', 'self-1mpr0vement', 'p0sitive', 'tr@nquility', 'rec0very',
+      'pers1stence', 'sp1ritual', 'emp0werment', 'succ3ss', 'symp@thy', 'h0pe!',
+      'm0tiv@tion', 'persever@nce', 'c0mm1tment', '@dversity', 'tr@nsform', 'h@bits!',
+      'p0wer#', 'pe@ce', '@chievement', '1nspir@tion', 'res1lience', 'pr0gress!',
+      'trust&', 'h@ppiness', 'bel1ef', 'self-l0ve', '@wareness', 'f@ith!',
+      'd3termin@tion', 'p0sitivity', 'hum1lity', 'g00dness', '0vercome!', 'br@very#'
+    ];
+
+    function openUninstallProtectionModal() {
+      selectUninstallPlan('free');
+      openModal('uninstallProtectionModal');
+    }
+    function selectUninstallPlan(plan) {
+      _selectedUninstallPlan = plan;
+      const freeEl = document.getElementById('uOptFree');
+      const proEl = document.getElementById('uOptPro');
+      if (freeEl) freeEl.classList.toggle('selected', plan === 'free');
+      if (proEl) proEl.classList.toggle('selected', plan === 'pro');
+    }
+    function stepUninstallDays(delta) {
+      const inp = document.getElementById('uninstallDaysInput');
+      if (!inp) return;
+      let v = parseInt(inp.value, 10) || 30;
+      v = Math.max(2, Math.min(365, v + delta));
+      inp.value = v;
+      selectUninstallPlan('pro');
+    }
+    function confirmEnableUninstallProtection() {
+      const isPro = _selectedUninstallPlan === 'pro';
+      const inp = document.getElementById('uninstallDaysInput');
+      const days = isPro ? Math.max(2, Math.min(365, parseInt(inp.value, 10) || 30)) : 1;
+      state.uninstallProtection = true;
+      state.uninstallLockPlan = isPro ? 'pro' : 'free';
+      state.uninstallLockDays = days;
+      state.uninstallLockUntil = Date.now() + days * 86400000;
+      save();
+      renderMoreSettings();
+      closeModal('uninstallProtectionModal');
+    }
+    function requestPartnerUninstall() {
+      closeModal('uninstallProtectionModal');
+      alert('Partner approval request sent to Sarah M. Uninstall Protection will remain locked until approved.');
+    }
+
+    function openDisableConfirm(key, label) {
+      const today = (typeof getLocalDateIso === 'function') ? getLocalDateIso() : new Date().toISOString().slice(0, 10);
+      if (state.disableAttemptsDate !== today) {
+        state.disableAttemptsDate = today;
+        state.disableAttemptsLeft = 7;
+        save();
+      }
+      _dcTargetKey = key;
+      _dcTargetLabel = label;
+      document.getElementById('dcFeatureName').textContent = label;
+      // Pick 28 shuffled words for an increased, harder challenge
+      const shuffled = _CHALLENGE_POOL.slice().sort(() => Math.random() - 0.5);
+      _dcExpected = shuffled.slice(0, 28).join(' ');
+      document.getElementById('dcChallengeText').textContent = _dcExpected;
+      document.getElementById('dcUserInput').value = '';
+      document.getElementById('dcErrorMsg').textContent = '';
+      document.getElementById('dcAttemptsText').textContent = `${state.disableAttemptsLeft} attempts remaining today`;
+
+      _dcSecondsLeft = 60;
+      updateDcTimer();
+      clearInterval(_dcInterval);
+      _dcInterval = setInterval(() => {
+        _dcSecondsLeft--;
+        updateDcTimer();
+        if (_dcSecondsLeft <= 0) {
+          clearInterval(_dcInterval);
+          document.getElementById('dcErrorMsg').textContent = 'Time expired (01:00). Please try again.';
+        }
+      }, 1000);
+      openModal('disableConfirmModal');
+    }
+    function updateDcTimer() {
+      const m = String(Math.floor(Math.max(0, _dcSecondsLeft) / 60)).padStart(2, '0');
+      const s = String(Math.max(0, _dcSecondsLeft) % 60).padStart(2, '0');
+      const el = document.getElementById('dcTimerText');
+      if (el) el.textContent = `⏱ ${m}:${s} left`;
+    }
+    function closeDisableConfirm() {
+      clearInterval(_dcInterval);
+      closeModal('disableConfirmModal');
+      renderMoreSettings();
+    }
+    function verifyDisableChallenge() {
+      if (state.disableAttemptsLeft <= 0) {
+        document.getElementById('dcErrorMsg').textContent = 'No attempts left today. Request partner approval instead.';
+        return;
+      }
+      if (_dcSecondsLeft <= 0) {
+        document.getElementById('dcErrorMsg').textContent = 'Time expired! Re-open this prompt to try again.';
+        return;
+      }
+      const typed = (document.getElementById('dcUserInput').value || '').trim().replace(/\s+/g, ' ');
+      if (typed === _dcExpected) {
+        clearInterval(_dcInterval);
+        applyToggleOff(_dcTargetKey);
+        closeModal('disableConfirmModal');
+      } else {
+        state.disableAttemptsLeft = Math.max(0, (state.disableAttemptsLeft || 7) - 1);
+        save();
+        document.getElementById('dcAttemptsText').textContent = `${state.disableAttemptsLeft} attempts remaining today`;
+        document.getElementById('dcErrorMsg').textContent = 'Text does not match exactly. Check every special character and try again.';
+      }
+    }
+    function sendPartnerDisableRequest() {
+      clearInterval(_dcInterval);
+      closeModal('disableConfirmModal');
+      renderMoreSettings();
+      alert(`Disable request for "${_dcTargetLabel}" sent to your Accountability Partner (Sarah M.).`);
     }
   </script>
 </body>
