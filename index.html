@@ -1671,6 +1671,24 @@
             </label>
           </div>
         </div>
+
+        <div class="section-group">
+          <div class="section-banner">📱 Customize Blocked screen</div>
+          <div class="setting-row" style="cursor:pointer;" onclick="openModal('editCountdownModal')">
+            <div>
+              <div class="setting-label">Blocked screen countdown</div>
+              <div class="setting-sub" id="blockedCountdownSub">3 seconds</div>
+            </div>
+            <button class="icon-btn" aria-label="Edit countdown" onclick="event.stopPropagation(); openModal('editCountdownModal')" style="width:32px;height:32px;font-size:13px;">✎</button>
+          </div>
+          <div class="setting-row" style="cursor:pointer;" onclick="openModal('editRedirectModal')">
+            <div>
+              <div class="setting-label">Redirect after closing (any URL)</div>
+              <div class="setting-sub" id="redirectUrlSub">https://google.com</div>
+            </div>
+            <button class="icon-btn" aria-label="Edit redirect URL" onclick="event.stopPropagation(); openModal('editRedirectModal')" style="width:32px;height:32px;font-size:13px;">✎</button>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -1968,6 +1986,8 @@
       blockWaChannels: false,
       uninstallProtection: false,
       blockUnsupportedBrowsers: true,
+      blockedCountdown: 3,
+      redirectUrl: 'https://google.com',
       autoTrack: false,
       reels: 0,
       reelLimit: 0,
@@ -2166,6 +2186,17 @@
       document.getElementById('blockWaChannelsToggle').checked = !!state.blockWaChannels;
       document.getElementById('uninstallProtToggle').checked = !!state.uninstallProtection;
       document.getElementById('blockUnsupBrowsersToggle').checked = !!state.blockUnsupportedBrowsers;
+      const cdSub = document.getElementById('blockedCountdownSub');
+      if (cdSub) {
+        const secs = Number(state.blockedCountdown);
+        cdSub.textContent = `${isNaN(secs) ? 3 : secs} ${secs === 1 ? 'second' : 'seconds'}`;
+      }
+      const rdSub = document.getElementById('redirectUrlSub');
+      if (rdSub) rdSub.textContent = state.redirectUrl || 'https://google.com';
+      const cdIn = document.getElementById('blockedCountdownInput');
+      if (cdIn) cdIn.value = (state.blockedCountdown !== undefined && state.blockedCountdown !== null) ? state.blockedCountdown : 3;
+      const rdIn = document.getElementById('redirectUrlInput');
+      if (rdIn) rdIn.value = state.redirectUrl || 'https://google.com';
     }
     function saveGoals() {
       state.studyGoal = Number(document.getElementById('goalStudy').value) || 6;
@@ -2775,5 +2806,48 @@
       <button class="btn" style="width:100%;padding:11px 16px;border-radius:12px;font-size:14px;font-weight:700;background:linear-gradient(135deg,#ff8a1e,#ea580c);color:#fff;border:none;box-shadow:0 8px 20px rgba(255,138,30,0.28);cursor:pointer;" onclick="closeModal('ranksInfoModal')">Got it</button>
     </div>
   </div>
+
+  <!-- SURGICAL v20: CUSTOMIZE BLOCKED SCREEN MODALS -->
+  <div id="editCountdownModal" class="modal-backdrop modal-center" onclick="if(event.target===this) closeModal('editCountdownModal')">
+    <div class="modal-sheet" style="max-width:340px;padding:20px;border-radius:18px;background:rgba(18,22,30,0.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,138,30,0.35);">
+      <div class="row" style="margin-bottom:10px;">
+        <div class="card-title">Blocked screen countdown</div>
+        <button class="icon-btn" onclick="closeModal('editCountdownModal')">✕</button>
+      </div>
+      <div class="muted" style="margin-bottom:10px;">Set how many seconds the blocked screen waits before closing.</div>
+      <input type="number" id="blockedCountdownInput" min="0" max="60" value="3" style="width:100%;margin-bottom:14px;text-align:center;font-size:16px;font-weight:700;" />
+      <button class="btn" style="width:100%;" onclick="saveBlockedCountdown()">Save Countdown</button>
+    </div>
+  </div>
+
+  <div id="editRedirectModal" class="modal-backdrop modal-center" onclick="if(event.target===this) closeModal('editRedirectModal')">
+    <div class="modal-sheet" style="max-width:340px;padding:20px;border-radius:18px;background:rgba(18,22,30,0.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,138,30,0.35);">
+      <div class="row" style="margin-bottom:10px;">
+        <div class="card-title">Redirect after closing</div>
+        <button class="icon-btn" onclick="closeModal('editRedirectModal')">✕</button>
+      </div>
+      <div class="muted" style="margin-bottom:10px;">Enter any URL to open after the blocked screen closes.</div>
+      <input type="url" id="redirectUrlInput" value="https://google.com" placeholder="https://google.com" style="width:100%;margin-bottom:14px;font-size:14px;" />
+      <button class="btn" style="width:100%;" onclick="saveRedirectUrl()">Save URL</button>
+    </div>
+  </div>
+
+  <script>
+    function saveBlockedCountdown() {
+      const val = parseInt(document.getElementById('blockedCountdownInput').value, 10);
+      state.blockedCountdown = isNaN(val) ? 3 : Math.max(0, Math.min(60, val));
+      save();
+      renderMoreSettings();
+      closeModal('editCountdownModal');
+    }
+    function saveRedirectUrl() {
+      let url = (document.getElementById('redirectUrlInput').value || '').trim();
+      if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
+      state.redirectUrl = url || 'https://google.com';
+      save();
+      renderMoreSettings();
+      closeModal('editRedirectModal');
+    }
+  </script>
 </body>
 </html>
