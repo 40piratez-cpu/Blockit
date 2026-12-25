@@ -1819,6 +1819,124 @@
     #appPickerModal { z-index: 120 !important; }
     #disableConfirmModal { z-index: 130 !important; }
     #partnerRequestModal { z-index: 140 !important; }
+
+    /* === SURGICAL v27: POLISHED GLASSMORPHIC MORE PAGE (RESPONSIVE, NAVBAR UNTOUCHED) === */
+    #page-more {
+      width: 100%;
+      box-sizing: border-box;
+      padding-bottom: 18px;
+    }
+    .more-v27-head {
+      margin-bottom: 16px;
+    }
+    .more-v27-title {
+      font-size: clamp(22px, 6vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.15;
+    }
+    .more-v27-sub {
+      font-size: clamp(12.5px, 3.4vw, 13.5px);
+      color: var(--muted, #94a3b8);
+      margin-top: 3px;
+    }
+    .more-v27-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15px;
+      margin: 6px 0 10px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .more-v27-pill.pill-blue {
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      color: #dbeafe;
+    }
+    .more-v27-pill.pill-red {
+      background: rgba(239, 68, 68, 0.10);
+      border: 1px solid rgba(248, 113, 113, 0.28);
+      color: #fecaca;
+    }
+    .more-v27-pill.pill-slate {
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      color: #e2e8f0;
+    }
+    #page-more .more-v27-card {
+      width: 100%;
+      box-sizing: border-box;
+      background: linear-gradient(180deg, rgba(24, 29, 39, 0.88), rgba(16, 20, 28, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.085);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    [data-theme="light"] #page-more .more-v27-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    #page-more .more-v27-card .setting-row {
+      padding: 14px 15px;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background 0.18s ease;
+    }
+    #page-more .more-v27-card .setting-row:last-child {
+      border-bottom: none;
+    }
+    #page-more .more-v27-card .setting-row:active {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    #page-more .setting-label {
+      font-size: clamp(13.5px, 3.7vw, 14.5px);
+      font-weight: 700;
+      letter-spacing: -0.1px;
+    }
+    #page-more .setting-sub {
+      font-size: clamp(11.5px, 3.1vw, 12.2px);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+    #page-more .more-v27-edit-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    #page-more #uninstallProtSub {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 5px;
+    }
+    @media (max-width: 360px) {
+      #page-more .more-v27-card .setting-row {
+        padding: 12px 12px;
+        gap: 9px;
+      }
+      .more-v27-pill {
+        font-size: 11.5px;
+        padding: 5px 10px;
+      }
+    }
 </style>
 </head>
 <body>
@@ -2050,10 +2168,16 @@
 
       <!-- MORE (NO SHIELD ICON ON BLOCK ADULT CONTENT, NO DISTRACTION BLOCKER CARD) -->
       <section id="page-more" class="page">
-        <h2 style="font-size:22px;font-weight:800;margin-bottom:14px;">More</h2>
+        <div class="more-v27-head">
+          <h2 class="more-v27-title">More</h2>
+          <div class="more-v27-sub">Manage blocking rules &amp; options</div>
+        </div>
 
-        <div class="section-group">
-          <div class="section-banner">🌐 Content Blocking</div>
+        <div class="more-v27-pill pill-blue">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>Content Blocking</span>
+        </div>
+        <div class="section-group more-v27-card">
           <div class="setting-row">
             <div>
               <div class="setting-label">Block adult content</div>
@@ -2096,8 +2220,11 @@
           </div>
         </div>
 
-        <div class="section-group">
-          <div class="section-banner">⊘ Advanced Blocking</div>
+        <div class="more-v27-pill pill-red">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          <span>Advanced Blocking</span>
+        </div>
+        <div class="section-group more-v27-card">
           <div class="setting-row">
             <div>
               <div class="setting-label">Uninstall protection</div>
@@ -2137,21 +2264,24 @@
           </div>
         </div>
 
-        <div class="section-group">
-          <div class="section-banner">📱 Customize Blocked screen</div>
+        <div class="more-v27-pill pill-slate">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span>Customize Blocked screen</span>
+        </div>
+        <div class="section-group more-v27-card">
           <div class="setting-row" style="cursor:pointer;" onclick="openModal('editCountdownModal')">
             <div>
               <div class="setting-label">Blocked screen countdown</div>
               <div class="setting-sub" id="blockedCountdownSub">3 seconds</div>
             </div>
-            <button class="icon-btn" aria-label="Edit countdown" onclick="event.stopPropagation(); openModal('editCountdownModal')" style="width:32px;height:32px;font-size:13px;">✎</button>
+            <button class="icon-btn more-v27-edit-btn" aria-label="Edit countdown" onclick="event.stopPropagation(); openModal('editCountdownModal')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
           </div>
           <div class="setting-row" style="cursor:pointer;" onclick="openModal('editRedirectModal')">
             <div>
               <div class="setting-label">Redirect after closing (any URL)</div>
               <div class="setting-sub" id="redirectUrlSub">https://google.com</div>
             </div>
-            <button class="icon-btn" aria-label="Edit redirect URL" onclick="event.stopPropagation(); openModal('editRedirectModal')" style="width:32px;height:32px;font-size:13px;">✎</button>
+            <button class="icon-btn more-v27-edit-btn" aria-label="Edit redirect URL" onclick="event.stopPropagation(); openModal('editRedirectModal')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
           </div>
         </div>
       </section>
@@ -2484,8 +2614,8 @@
       avatar: 'ava_b1',
       adultBlocker: false,
       adultBlockerStartDate: null,
-      blockImgVidSearch: true,
-      blockYtShorts: true,
+      blockImgVidSearch: false,
+      blockYtShorts: false,
       blockWaChannels: false,
       uninstallProtection: false,
       uninstallLockUntil: null,
@@ -2493,7 +2623,7 @@
       uninstallLockPlan: 'free',
       disableAttemptsLeft: 7,
       disableAttemptsDate: null,
-      blockUnsupportedBrowsers: true,
+      blockUnsupportedBrowsers: false,
       blockNewlyInstalled: false,
       blocklistApps: [
         { id: 'ig', name: 'Instagram', icon: 'IG', color: '#e1306c', blocked: true },
