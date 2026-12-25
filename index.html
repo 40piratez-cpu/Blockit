@@ -280,6 +280,21 @@
       padding: 2px 8px; border-radius: 999px; display: inline-block; margin-top: 3px;
     }
 
+
+    .dur-pill-plus {
+      width: 36px; height: 34px; padding: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(249, 115, 22, 0.14);
+      border-color: rgba(249, 115, 22, 0.45);
+      color: #fdba74; font-size: 18px; font-weight: 600;
+    }
+    .focus-btns .btn {
+      border-radius: 999px; padding: 13px 16px; font-size: 14.5px;
+    }
+    .focus-btns .btn-ghost {
+      background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.14);
+    }
+
     /* STREAKS & LEADERBOARD — FIXED IN-FLOW CROWN SLOT */
     .live-pill {
       font-size: 11px; font-weight: 700; color: #fdba74;
@@ -550,7 +565,7 @@
           <button class="dur-pill" data-min="25" onclick="setFocusDuration(25, this)">25m</button>
           <button class="dur-pill active" data-min="50" onclick="setFocusDuration(50, this)">50m</button>
           <button class="dur-pill" data-min="90" onclick="setFocusDuration(90, this)">90m</button>
-          <button class="dur-pill" onclick="openModal('addTimeModal')">+</button>
+          <button class="dur-pill dur-pill-plus" onclick="openModal('customDurationModal')" title="Set custom duration">+</button>
         </div>
 
         <div class="ring-wrap">
@@ -567,9 +582,9 @@
               </filter>
             </defs>
             <circle cx="118" cy="118" r="98" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>
-            <circle id="focusRingCircle" cx="118" cy="118" r="98" fill="none" stroke="url(#ringGrad)" stroke-width="10"
+            <circle id="focusRingCircle" cx="118" cy="118" r="98" fill="none" stroke="url(#ringGrad)" stroke-width="11"
               stroke-linecap="round" stroke-dasharray="615.75" stroke-dashoffset="0"
-              transform="rotate(-90 118 118)" filter="url(#ringGlow)"/>
+              transform="rotate(-90 118 118)" filter="url(#ringGlow)" style="transition: stroke-dashoffset 0.35s linear;"/>
           </svg>
           <div class="ring-center">
             <div class="ring-time" id="timerDisplay">50:00</div>
@@ -619,9 +634,12 @@
             <span class="live-pill" id="historyBadge">2 Sessions • 2h 20m</span>
           </div>
           <div class="filter-tabs">
-            <button class="active" onclick="setHistoryFilter('today', this)">Today</button>
-            <button onclick="setHistoryFilter('week', this)">This Week</button>
-            <button onclick="setHistoryFilter('month', this)">Month</button>
+            <button class="active" id="histTodayBtn" onclick="setHistoryFilter('today', this)">Today</button>
+            <button id="histWeekBtn" onclick="setHistoryFilter('week', this)">This Week</button>
+            <button id="histCalBtn" onclick="openModal('calendarModal')" title="Pick a date" style="display:flex;align-items:center;justify-content:center;gap:4px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span id="histCalLbl" style="font-size:11px;">Date</span>
+            </button>
           </div>
           <div id="sessionHistoryList"></div>
         </div>
@@ -783,6 +801,38 @@
         More
       </button>
     </nav>
+  </div>
+
+  <!-- CUSTOM DURATION MODAL (FOR '+' PILL) -->
+  <div id="customDurationModal" class="modal-backdrop modal-center">
+    <div class="modal-sheet">
+      <div class="row" style="margin-bottom:12px;">
+        <div class="card-title">Set Custom Focus Time</div>
+        <button class="icon-btn" onclick="closeModal('customDurationModal')">✕</button>
+      </div>
+      <div class="muted" style="margin-bottom:12px;">Enter any duration in minutes to set this session:</div>
+      <div class="row" style="gap:8px;margin-bottom:14px;">
+        <input type="number" id="customMinInput" value="45" min="1" max="360" placeholder="e.g. 45" style="font-size:16px;font-weight:700;text-align:center;" />
+        <span class="muted" style="font-weight:700;">min</span>
+      </div>
+      <button class="btn" style="width:100%;" onclick="applyCustomDuration()">Set Focus Timer</button>
+    </div>
+  </div>
+
+  <!-- CALENDAR DATE PICKER MODAL -->
+  <div id="calendarModal" class="modal-backdrop modal-center">
+    <div class="modal-sheet">
+      <div class="row" style="margin-bottom:12px;">
+        <div class="card-title">Select Session Date</div>
+        <button class="icon-btn" onclick="closeModal('calendarModal')">✕</button>
+      </div>
+      <div class="muted" style="margin-bottom:10px;">Choose a date to view its focus session history:</div>
+      <input type="date" id="historyDatePicker" style="background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px;width:100%;font-size:14px;margin-bottom:14px;" />
+      <div class="row" style="gap:8px;">
+        <button class="btn btn-ghost" style="flex:1;" onclick="resetHistoryToToday()">Today</button>
+        <button class="btn" style="flex:1;" onclick="applyHistoryDate()">Show History</button>
+      </div>
+    </div>
   </div>
 
   <!-- ADD TIME MODAL -->
@@ -974,9 +1024,9 @@
         { name: 'Huberman Lab', handle: '@hubermanlab', cat: 'Health • Focus', color: '#374151', icon: 'HL' }
       ],
       sessions: [
-        { title: 'Physics Exam Preparation', duration: '50m', status: 'Completed', time: 'Today • 4:15 PM', period: 'today' },
-        { title: 'Economics — Monetary Policy', duration: '90m', status: 'Completed', time: 'Today • 1:30 PM', period: 'today' },
-        { title: 'UPSC Current Affairs', duration: '45m', status: 'Completed', time: 'Yesterday', period: 'week' }
+        { title: 'Physics Exam Preparation', duration: '50m', status: 'Completed', time: 'Today • 4:15 PM', date: new Date().toISOString().slice(0,10), period: 'today' },
+        { title: 'Economics — Monetary Policy', duration: '90m', status: 'Completed', time: 'Today • 1:30 PM', date: new Date().toISOString().slice(0,10), period: 'today' },
+        { title: 'UPSC Current Affairs', duration: '45m', status: 'Completed', time: 'Yesterday • 6:00 PM', date: new Date(Date.now() - 86400000).toISOString().slice(0,10), period: 'week' }
       ]
     };
 
@@ -1175,15 +1225,22 @@
       document.getElementById('ms3t').textContent = Math.round(mins * 0.75) + 'm';
       updateTimerUI();
     }
+    function applyCustomDuration() {
+      const mins = Math.max(1, Math.min(360, Number(document.getElementById('customMinInput').value) || 45));
+      setFocusDuration(mins, null);
+      closeModal('customDurationModal');
+    }
     function updateTimerUI() {
       const m = String(Math.floor(focusSec / 60)).padStart(2, '0');
       const s = String(focusSec % 60).padStart(2, '0');
       document.getElementById('timerDisplay').textContent = m + ':' + s;
       const totalMins = Math.round(totalFocusSec / 60);
       document.getElementById('timerSubText').textContent = `remaining of ${totalMins} minutes`;
-      const pct = Math.max(0, Math.min(1, 1 - focusSec / Math.max(1, totalFocusSec)));
-      document.getElementById('focusRingCircle').style.strokeDashoffset = (RING_CIRC * (1 - pct)).toFixed(2);
-      document.getElementById('milestonePct').textContent = Math.round(pct * 100) + '% Complete';
+      // Luminous ring starts FULL (offset = 0) and drains/dims as time elapses
+      const remainingFrac = Math.max(0, Math.min(1, focusSec / Math.max(1, totalFocusSec)));
+      const elapsedPct = Math.round((1 - remainingFrac) * 100);
+      document.getElementById('focusRingCircle').style.strokeDashoffset = (RING_CIRC * (1 - remainingFrac)).toFixed(2);
+      document.getElementById('milestonePct').textContent = elapsedPct + '% Complete';
     }
     function toggleFocus() {
       const btn = document.getElementById('focusToggleBtn');
@@ -1210,15 +1267,46 @@
       updateTimerUI();
     }
 
+    let selectedHistoryDate = '';
     function setHistoryFilter(f, btn) {
       historyFilter = f;
+      if (f !== 'date') {
+        selectedHistoryDate = '';
+        const calLbl = document.getElementById('histCalLbl');
+        if (calLbl) calLbl.textContent = 'Date';
+      }
       document.querySelectorAll('.filter-tabs button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      if (btn) btn.classList.add('active');
       renderSessions();
     }
+    function applyHistoryDate() {
+      const val = document.getElementById('historyDatePicker').value;
+      if (!val) return;
+      selectedHistoryDate = val;
+      historyFilter = 'date';
+      document.querySelectorAll('.filter-tabs button').forEach(b => b.classList.remove('active'));
+      document.getElementById('histCalBtn').classList.add('active');
+      document.getElementById('histCalLbl').textContent = val.slice(5);
+      closeModal('calendarModal');
+      renderSessions();
+    }
+    function resetHistoryToToday() {
+      closeModal('calendarModal');
+      setHistoryFilter('today', document.getElementById('histTodayBtn'));
+    }
     function renderSessions() {
-      const filtered = state.sessions.filter(s => historyFilter === 'month' ? true : (historyFilter === 'week' ? true : s.period === 'today'));
-      document.getElementById('historyBadge').textContent = `${filtered.length} Sessions`;
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const filtered = state.sessions.filter(s => {
+        if (historyFilter === 'today') return s.period === 'today' || s.date === todayIso;
+        if (historyFilter === 'week') return true;
+        if (historyFilter === 'date') return s.date === selectedHistoryDate;
+        return s.period === 'today';
+      });
+      document.getElementById('historyBadge').textContent = `${filtered.length} ${filtered.length === 1 ? 'Session' : 'Sessions'}`;
+      if (!filtered.length) {
+        document.getElementById('sessionHistoryList').innerHTML = `<div class="muted" style="text-align:center;padding:18px 8px;">No sessions recorded for this date.</div>`;
+        return;
+      }
       document.getElementById('sessionHistoryList').innerHTML = filtered.map(s => `
         <div class="session-item">
           <div>
