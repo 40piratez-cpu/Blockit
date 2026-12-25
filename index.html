@@ -295,6 +295,91 @@
       background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.14);
     }
 
+
+    /* SURGICAL POLISH: Milestone Progress Line */
+    .milestone-track { position: relative; }
+    .milestone-line-bg {
+      position: absolute; left: 16px; right: 16px; top: 14px;
+      height: 2px; background: rgba(255,255,255,0.09); z-index: 0; border-radius: 2px;
+    }
+    .milestone-line-fill {
+      position: absolute; left: 16px; top: 14px; width: 0%;
+      height: 2px; background: linear-gradient(90deg, #ea580c, #fbbf24);
+      box-shadow: 0 0 8px rgba(249, 115, 22, 0.75);
+      z-index: 0; border-radius: 2px; transition: width 0.35s linear;
+    }
+    .milestone-track::before { display: none; }
+    .milestone-dot.done {
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      border-color: #fbbf24; color: #fff;
+      box-shadow: 0 0 12px rgba(249, 115, 22, 0.55);
+    }
+
+    /* SURGICAL POLISH: Distraction Blocker Manage List button */
+    .manage-list-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 15px; border-radius: 999px;
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      color: #fff; border: 1px solid rgba(253, 186, 116, 0.45);
+      font-size: 12.5px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(249, 115, 22, 0.38);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .manage-list-btn svg { width: 14px; height: 14px; }
+
+    /* SURGICAL POLISH: Interactive Calendar Grid */
+    .cal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 8px 0 12px; font-weight: 700; font-size: 14.5px;
+    }
+    .cal-nav-btn {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); cursor: pointer; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cal-weekdays, .cal-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center;
+    }
+    .cal-weekdays div {
+      font-size: 11px; font-weight: 600; color: var(--muted); padding-bottom: 6px;
+    }
+    .cal-day {
+      height: 36px; border-radius: 50%; border: none; background: transparent;
+      color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .cal-day:hover { background: var(--surface-2); }
+    .cal-day.today { border: 1px solid rgba(249, 115, 22, 0.55); color: #fdba74; }
+    .cal-day.selected {
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      color: #fff; box-shadow: 0 0 12px rgba(249, 115, 22, 0.5);
+    }
+    .cal-day.has-session::after {
+      content: ""; width: 4px; height: 4px; border-radius: 50%;
+      background: #fbbf24; position: absolute; bottom: 4px;
+    }
+    .cal-day.selected.has-session::after { background: #fff; }
+    .cal-day.empty { cursor: default; pointer-events: none; }
+
+    /* SURGICAL POLISH: Quick-select chips in Add modals */
+    .quick-chips {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px;
+    }
+    .quick-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .quick-chip:hover { border-color: rgba(249, 115, 22, 0.5); }
+    .chip-dot {
+      width: 18px; height: 18px; border-radius: 5px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 8.5px; font-weight: 800; color: #fff;
+    }
+
     /* STREAKS & LEADERBOARD — FIXED IN-FLOW CROWN SLOT */
     .live-pill {
       font-size: 11px; font-weight: 700; color: #fdba74;
@@ -610,11 +695,13 @@
             <span style="font-size:12px;font-weight:700;color:#fbbf24;" id="milestonePct">0% Complete</span>
           </div>
           <div class="milestone-track">
-            <div class="milestone-node"><div class="milestone-dot active">✓</div>Start</div>
+            <div class="milestone-line-bg"></div>
+            <div class="milestone-line-fill" id="milestoneLineFill"></div>
+            <div class="milestone-node"><div class="milestone-dot active" id="ms0">✓</div>Start</div>
             <div class="milestone-node"><div class="milestone-dot" id="ms1">1</div><span id="ms1t">13m</span></div>
             <div class="milestone-node"><div class="milestone-dot" id="ms2">2</div><span id="ms2t">25m</span></div>
             <div class="milestone-node"><div class="milestone-dot" id="ms3">3</div><span id="ms3t">38m</span></div>
-            <div class="milestone-node"><div class="milestone-dot">☕</div>Break</div>
+            <div class="milestone-node"><div class="milestone-dot" id="ms4">☕</div>Break</div>
           </div>
         </div>
 
@@ -624,7 +711,7 @@
             <div class="card-title">Distraction Blocker</div>
             <div class="muted" id="blockedSummary">5 Apps &amp; Links Restricted • 3 YouTube Channels Allowed</div>
           </div>
-          <button class="btn btn-pill" onclick="event.stopPropagation(); openBlockerModal();">Manage List ›</button>
+          <button class="manage-list-btn" onclick="event.stopPropagation(); openBlockerModal();"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Manage List ›</button>
         </div>
 
         <!-- SESSION HISTORY -->
@@ -636,7 +723,7 @@
           <div class="filter-tabs">
             <button class="active" id="histTodayBtn" onclick="setHistoryFilter('today', this)">Today</button>
             <button id="histWeekBtn" onclick="setHistoryFilter('week', this)">This Week</button>
-            <button id="histCalBtn" onclick="openModal('calendarModal')" title="Pick a date" style="display:flex;align-items:center;justify-content:center;gap:4px;">
+            <button id="histCalBtn" onclick="openCalendarModal()" title="Pick a date" style="display:flex;align-items:center;justify-content:center;gap:4px;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               <span id="histCalLbl" style="font-size:11px;">Date</span>
             </button>
@@ -819,18 +906,87 @@
     </div>
   </div>
 
-  <!-- CALENDAR DATE PICKER MODAL -->
+  <!-- INTERACTIVE ONE-TAP CALENDAR MODAL -->
   <div id="calendarModal" class="modal-backdrop modal-center">
     <div class="modal-sheet">
-      <div class="row" style="margin-bottom:12px;">
+      <div class="row" style="margin-bottom:6px;">
         <div class="card-title">Select Session Date</div>
         <button class="icon-btn" onclick="closeModal('calendarModal')">✕</button>
       </div>
-      <div class="muted" style="margin-bottom:10px;">Choose a date to view its focus session history:</div>
-      <input type="date" id="historyDatePicker" style="background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px;width:100%;font-size:14px;margin-bottom:14px;" />
-      <div class="row" style="gap:8px;">
+      <div class="muted" style="font-size:11.5px;margin-bottom:8px;">Tap any date to view its session history</div>
+      <div class="cal-header">
+        <button class="cal-nav-btn" onclick="shiftCalMonth(-1)">‹</button>
+        <span id="calMonthTitle">December 2026</span>
+        <button class="cal-nav-btn" onclick="shiftCalMonth(1)">›</button>
+      </div>
+      <div class="cal-weekdays">
+        <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="row" style="gap:8px;margin-top:14px;">
         <button class="btn btn-ghost" style="flex:1;" onclick="resetHistoryToToday()">Today</button>
-        <button class="btn" style="flex:1;" onclick="applyHistoryDate()">Show History</button>
+        <button class="btn btn-ghost" style="flex:1;" onclick="closeModal('calendarModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- CUSTOM ADD APP MODAL -->
+  <div id="addAppModal" class="modal-backdrop modal-center">
+    <div class="modal-sheet">
+      <div class="row" style="margin-bottom:6px;">
+        <div class="card-title">⊞ Add App to Block</div>
+        <button class="icon-btn" onclick="closeModal('addAppModal')">✕</button>
+      </div>
+      <div class="muted" style="font-size:12px;margin-bottom:10px;">Select or enter an app to restrict during Deep Focus</div>
+      <div class="quick-chips">
+        <button class="quick-chip" onclick="quickSelectApp('Facebook','#1877f2','FB')"><span class="chip-dot" style="background:#1877f2;">FB</span>Facebook</button>
+        <button class="quick-chip" onclick="quickSelectApp('X / Twitter','#111827','𝕏')"><span class="chip-dot" style="background:#111827;">𝕏</span>Twitter</button>
+        <button class="quick-chip" onclick="quickSelectApp('Snapchat','#eab308','SC')"><span class="chip-dot" style="background:#eab308;color:#111;">SC</span>Snapchat</button>
+        <button class="quick-chip" onclick="quickSelectApp('Netflix','#e50914','N')"><span class="chip-dot" style="background:#e50914;">N</span>Netflix</button>
+      </div>
+      <input type="text" id="addAppInput" placeholder="Enter app name (e.g. Discord)..." style="margin-bottom:14px;" />
+      <div class="row" style="gap:8px;">
+        <button class="btn btn-ghost" style="flex:1;" onclick="closeModal('addAppModal')">Cancel</button>
+        <button class="btn" style="flex:1;" onclick="submitAddApp()">+ Add to Blocklist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM ADD LINK MODAL -->
+  <div id="addLinkModal" class="modal-backdrop modal-center">
+    <div class="modal-sheet">
+      <div class="row" style="margin-bottom:6px;">
+        <div class="card-title">🔗 Add Blocked Link</div>
+        <button class="icon-btn" onclick="closeModal('addLinkModal')">✕</button>
+      </div>
+      <div class="muted" style="font-size:12px;margin-bottom:10px;">Enter a website URL or domain to block during sessions</div>
+      <div class="quick-chips">
+        <button class="quick-chip" onclick="document.getElementById('addLinkInput').value='youtube.com/shorts'">youtube.com/shorts</button>
+        <button class="quick-chip" onclick="document.getElementById('addLinkInput').value='reddit.com'">reddit.com</button>
+        <button class="quick-chip" onclick="document.getElementById('addLinkInput').value='facebook.com'">facebook.com</button>
+      </div>
+      <input type="text" id="addLinkInput" placeholder="e.g. instagram.com/reels" style="margin-bottom:14px;" />
+      <div class="row" style="gap:8px;">
+        <button class="btn btn-ghost" style="flex:1;" onclick="closeModal('addLinkModal')">Cancel</button>
+        <button class="btn" style="flex:1;" onclick="submitAddLink()">+ Block Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM ADD YOUTUBE CHANNEL MODAL -->
+  <div id="addChannelModal" class="modal-backdrop modal-center">
+    <div class="modal-sheet">
+      <div class="row" style="margin-bottom:6px;">
+        <div class="card-title">▶ Add YouTube Channel</div>
+        <button class="icon-btn" onclick="closeModal('addChannelModal')">✕</button>
+      </div>
+      <div class="muted" style="font-size:12px;margin-bottom:10px;">Whitelist an educational channel allowed during Deep Focus</div>
+      <input type="text" id="addChannelNameInput" placeholder="Channel name (e.g. Khan Academy)" style="margin-bottom:10px;" />
+      <input type="text" id="addChannelHandleInput" placeholder="@handle (optional, e.g. @khanacademy)" style="margin-bottom:14px;" />
+      <div class="row" style="gap:8px;">
+        <button class="btn btn-ghost" style="flex:1;" onclick="closeModal('addChannelModal')">Cancel</button>
+        <button class="btn" style="flex:1;" onclick="submitAddChannel()">+ Allow Channel</button>
       </div>
     </div>
   </div>
@@ -1238,9 +1394,24 @@
       document.getElementById('timerSubText').textContent = `remaining of ${totalMins} minutes`;
       // Luminous ring starts FULL (offset = 0) and drains/dims as time elapses
       const remainingFrac = Math.max(0, Math.min(1, focusSec / Math.max(1, totalFocusSec)));
-      const elapsedPct = Math.round((1 - remainingFrac) * 100);
-      document.getElementById('focusRingCircle').style.strokeDashoffset = (RING_CIRC * (1 - remainingFrac)).toFixed(2);
+      const elapsedFrac = 1 - remainingFrac;
+      const elapsedPct = Math.round(elapsedFrac * 100);
+      document.getElementById('focusRingCircle').style.strokeDashoffset = (RING_CIRC * elapsedFrac).toFixed(2);
       document.getElementById('milestonePct').textContent = elapsedPct + '% Complete';
+
+      // Sync Session Milestones progress bar & dots EXACTLY with elapsed time
+      const lineFill = document.getElementById('milestoneLineFill');
+      if (lineFill) {
+        lineFill.style.width = `calc((100% - 32px) * ${elapsedFrac.toFixed(4)})`;
+      }
+      const ms1 = document.getElementById('ms1');
+      const ms2 = document.getElementById('ms2');
+      const ms3 = document.getElementById('ms3');
+      const ms4 = document.getElementById('ms4');
+      if (ms1) ms1.classList.toggle('done', elapsedFrac >= 0.25);
+      if (ms2) ms2.classList.toggle('done', elapsedFrac >= 0.50);
+      if (ms3) ms3.classList.toggle('done', elapsedFrac >= 0.75);
+      if (ms4) ms4.classList.toggle('done', elapsedFrac >= 1.0);
     }
     function toggleFocus() {
       const btn = document.getElementById('focusToggleBtn');
@@ -1250,7 +1421,24 @@
         btn.textContent = '❚❚ Pause';
         focusTimer = setInterval(() => {
           if (focusSec > 0) { focusSec--; updateTimerUI(); }
-          else { clearInterval(focusTimer); focusTimer = null; btn.textContent = '▶ Start Focus'; }
+          else {
+            clearInterval(focusTimer); focusTimer = null; btn.textContent = '▶ Start Focus';
+            const titleEl = document.getElementById('focusTaskInput');
+            const sessionTitle = (titleEl && titleEl.value.trim()) ? titleEl.value.trim() : 'Deep Focus Session';
+            const durMins = Math.max(1, Math.round(totalFocusSec / 60));
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+            state.sessions.unshift({
+              title: sessionTitle,
+              duration: `${durMins}m`,
+              status: 'Completed',
+              time: `Today • ${timeStr}`,
+              date: now.toISOString().slice(0, 10),
+              period: 'today'
+            });
+            save();
+            renderSessions();
+          }
         }, 1000);
       }
     }
@@ -1279,6 +1467,49 @@
       if (btn) btn.classList.add('active');
       renderSessions();
     }
+
+    let calViewDate = new Date();
+    function openCalendarModal() {
+      calViewDate = selectedHistoryDate ? new Date(selectedHistoryDate + 'T00:00:00') : new Date();
+      renderCalendarGrid();
+      openModal('calendarModal');
+    }
+    function shiftCalMonth(delta) {
+      calViewDate.setMonth(calViewDate.getMonth() + delta);
+      renderCalendarGrid();
+    }
+    function renderCalendarGrid() {
+      const year = calViewDate.getFullYear();
+      const month = calViewDate.getMonth();
+      const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      document.getElementById('calMonthTitle').textContent = `${monthNames[month]} ${year}`;
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const sessionDates = new Set(state.sessions.map(s => s.date));
+
+      let cells = '';
+      for (let i = 0; i < firstDay; i++) cells += `<div class="cal-day empty"></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const cls = ['cal-day'];
+        if (iso === todayIso) cls.push('today');
+        if (iso === selectedHistoryDate) cls.push('selected');
+        if (sessionDates.has(iso)) cls.push('has-session');
+        cells += `<button class="${cls.join(' ')}" onclick="selectCalendarDate('${iso}')">${d}</button>`;
+      }
+      document.getElementById('calGrid').innerHTML = cells;
+    }
+    function selectCalendarDate(iso) {
+      selectedHistoryDate = iso;
+      historyFilter = 'date';
+      document.querySelectorAll('.filter-tabs button').forEach(b => b.classList.remove('active'));
+      document.getElementById('histCalBtn').classList.add('active');
+      document.getElementById('histCalLbl').textContent = iso.slice(5);
+      closeModal('calendarModal');
+      renderSessions();
+    }
+
     function applyHistoryDate() {
       const val = document.getElementById('historyDatePicker').value;
       if (!val) return;
@@ -1372,24 +1603,42 @@
     }
     function toggleApp(id) { const a = state.installedApps.find(x => x.id === id); if (a) { a.blocked = !a.blocked; save(); renderBlocker(); } }
     function promptAddApp() {
-      const name = prompt('Enter app name to block:');
-      if (!name || !name.trim()) return;
-      state.installedApps.push({ id: 'app_' + Date.now(), name: name.trim(), sub: '', color: '#4f46e5', icon: name.trim().slice(0,2).toUpperCase(), blocked: true });
-      save(); renderBlocker();
+      document.getElementById('addAppInput').value = '';
+      openModal('addAppModal');
+    }
+    function quickSelectApp(name, color, icon) {
+      state.installedApps.push({ id: 'app_' + Date.now(), name, sub: '', color, icon, blocked: true });
+      save(); renderBlocker(); closeModal('addAppModal');
+    }
+    function submitAddApp() {
+      const name = document.getElementById('addAppInput').value.trim();
+      if (!name) return;
+      state.installedApps.push({ id: 'app_' + Date.now(), name, sub: '', color: '#4f46e5', icon: name.slice(0,2).toUpperCase(), blocked: true });
+      save(); renderBlocker(); closeModal('addAppModal');
     }
     function promptAddLink() {
-      const url = prompt('Enter URL or domain to block:');
-      if (!url || !url.trim()) return;
-      state.manualLinks.push({ url: url.trim(), type: 'URL Match' });
-      save(); renderBlocker();
+      document.getElementById('addLinkInput').value = '';
+      openModal('addLinkModal');
+    }
+    function submitAddLink() {
+      const url = document.getElementById('addLinkInput').value.trim();
+      if (!url) return;
+      state.manualLinks.push({ url, type: url.includes('/') ? 'URL Match' : 'Domain Match' });
+      save(); renderBlocker(); closeModal('addLinkModal');
     }
     function removeLink(i) { state.manualLinks.splice(i, 1); save(); renderBlocker(); }
     function promptAddChannel() {
-      const name = prompt('Enter YouTube channel name to allow:');
-      if (!name || !name.trim()) return;
-      const handle = prompt('Enter @handle (optional):', '@' + name.trim().toLowerCase().replace(/\s+/g, '')) || '';
-      state.ytWhitelist.push({ name: name.trim(), handle, cat: 'Study • Whitelisted', color: '#ea580c', icon: name.trim().slice(0,2).toUpperCase() });
-      save(); renderBlocker();
+      document.getElementById('addChannelNameInput').value = '';
+      document.getElementById('addChannelHandleInput').value = '';
+      openModal('addChannelModal');
+    }
+    function submitAddChannel() {
+      const name = document.getElementById('addChannelNameInput').value.trim();
+      if (!name) return;
+      const handleRaw = document.getElementById('addChannelHandleInput').value.trim();
+      const handle = handleRaw || ('@' + name.toLowerCase().replace(/\s+/g, ''));
+      state.ytWhitelist.push({ name, handle, cat: 'Study • Whitelisted', color: '#ea580c', icon: name.slice(0,2).toUpperCase() });
+      save(); renderBlocker(); closeModal('addChannelModal');
     }
     function removeChannel(i) { state.ytWhitelist.splice(i, 1); save(); renderBlocker(); }
 
