@@ -1059,18 +1059,44 @@
       save(); renderPolarChart(); renderAutoReels(); closeModal('settingsModal');
     }
 
-    /* GLOWING 6-PETAL RADIAL SVG CHART (MATCHES 1000213712.jpg) */
+    /* GLOWING 6-PETAL RADIAL SVG CHART — ROUNDED CORNERS & HAIR-THIN GAP */
     function petalPath(cx, cy, innerR, outerR, startAngle, endAngle, cornerR) {
-      const a0 = startAngle, a1 = endAngle;
-      const x1 = cx + innerR * Math.cos(a0), y1 = cy + innerR * Math.sin(a0);
-      const x2 = cx + outerR * Math.cos(a0), y2 = cy + outerR * Math.sin(a0);
-      const x3 = cx + outerR * Math.cos(a1), y3 = cy + outerR * Math.sin(a1);
-      const x4 = cx + innerR * Math.cos(a1), y4 = cy + innerR * Math.sin(a1);
-      return `M ${x1.toFixed(1)} ${y1.toFixed(1)}
-              L ${x2.toFixed(1)} ${y2.toFixed(1)}
-              A ${outerR} ${outerR} 0 0 1 ${x3.toFixed(1)} ${y3.toFixed(1)}
-              L ${x4.toFixed(1)} ${y4.toFixed(1)}
-              A ${innerR} ${innerR} 0 0 0 ${x1.toFixed(1)} ${y1.toFixed(1)} Z`;
+      const span = endAngle - startAngle;
+      const cr = Math.min(cornerR, (outerR - innerR) * 0.35);
+      // Angular inset for rounded corners at inner and outer radii
+      const aIn = Math.min(span * 0.38, cr / Math.max(1, innerR));
+      const aOut = Math.min(span * 0.28, cr / Math.max(1, outerR));
+
+      const pt = (r, a) => ({
+        x: cx + r * Math.cos(a),
+        y: cy + r * Math.sin(a)
+      });
+
+      const iStart = pt(innerR, startAngle);
+      const iStartR = pt(innerR + cr, startAngle);
+      const iStartA = pt(innerR, startAngle + aIn);
+
+      const oStartR = pt(outerR - cr, startAngle);
+      const oStart = pt(outerR, startAngle);
+      const oStartA = pt(outerR, startAngle + aOut);
+
+      const oEndA = pt(outerR, endAngle - aOut);
+      const oEnd = pt(outerR, endAngle);
+      const oEndR = pt(outerR - cr, endAngle);
+
+      const iEndR = pt(innerR + cr, endAngle);
+      const iEnd = pt(innerR, endAngle);
+      const iEndA = pt(innerR, endAngle - aIn);
+
+      return `M ${iStartA.x.toFixed(2)} ${iStartA.y.toFixed(2)}
+              Q ${iStart.x.toFixed(2)} ${iStart.y.toFixed(2)} ${iStartR.x.toFixed(2)} ${iStartR.y.toFixed(2)}
+              L ${oStartR.x.toFixed(2)} ${oStartR.y.toFixed(2)}
+              Q ${oStart.x.toFixed(2)} ${oStart.y.toFixed(2)} ${oStartA.x.toFixed(2)} ${oStartA.y.toFixed(2)}
+              A ${outerR} ${outerR} 0 0 1 ${oEndA.x.toFixed(2)} ${oEndA.y.toFixed(2)}
+              Q ${oEnd.x.toFixed(2)} ${oEnd.y.toFixed(2)} ${oEndR.x.toFixed(2)} ${oEndR.y.toFixed(2)}
+              L ${iEndR.x.toFixed(2)} ${iEndR.y.toFixed(2)}
+              Q ${iEnd.x.toFixed(2)} ${iEnd.y.toFixed(2)} ${iEndA.x.toFixed(2)} ${iEndA.y.toFixed(2)}
+              A ${innerR} ${innerR} 0 0 0 ${iStartA.x.toFixed(2)} ${iStartA.y.toFixed(2)} Z`;
     }
 
     function renderPolarChart() {
@@ -1098,18 +1124,18 @@
         });
       });
 
-      const cx = 170, cy = 170, innerR = 32, maxR = 148, n = slices.length;
-      const gap = 0.08;
+      const cx = 170, cy = 170, innerR = 26, maxR = 152, n = slices.length;
+      const gap = 0.028; // hair-thin gap between petals
       const step = (Math.PI * 2) / n;
 
       let defs = `<defs>
         <filter id="pGlow" x="-25%" y="-25%" width="150%" height="150%">
-          <feGaussianBlur stdDeviation="5" result="b"/>
+          <feGaussianBlur stdDeviation="4.5" result="b"/>
           <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>`;
       slices.forEach((s, i) => {
         defs += `<linearGradient id="pg${i}" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="${s.grad[0]}" stop-opacity="0.95"/>
+          <stop offset="0%" stop-color="${s.grad[0]}" stop-opacity="0.96"/>
           <stop offset="100%" stop-color="${s.grad[1]}" stop-opacity="0.72"/>
         </linearGradient>`;
       });
@@ -1120,17 +1146,17 @@
         const a0 = i * step - Math.PI / 2 + gap / 2;
         const a1 = (i + 1) * step - Math.PI / 2 - gap / 2;
         const mid = (a0 + a1) / 2;
-        const fillR = innerR + Math.max(0.28, s.pct) * (maxR - innerR);
+        const fillR = innerR + Math.max(0.32, s.pct) * (maxR - innerR);
 
-        // Ghost outer petal
-        body += `<path d="${petalPath(cx, cy, innerR, maxR, a0, a1)}" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" stroke-linejoin="round"/>`;
-        // Active glowing petal
-        body += `<path d="${petalPath(cx, cy, innerR, fillR, a0, a1)}" fill="url(#pg${i})" stroke="${s.stroke}" stroke-width="1.6" stroke-linejoin="round" filter="url(#pGlow)"/>`;
+        // Ghost outer rounded petal
+        body += `<path d="${petalPath(cx, cy, innerR, maxR, a0, a1, 18)}" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-linejoin="round"/>`;
+        // Active glowing rounded petal
+        body += `<path d="${petalPath(cx, cy, innerR, fillR, a0, a1, 14)}" fill="url(#pg${i})" stroke="${s.stroke}" stroke-width="1.2" stroke-linejoin="round" filter="url(#pGlow)"/>`;
 
         const lx = cx + 92 * Math.cos(mid);
         const ly = cy + 92 * Math.sin(mid);
         body += `<text x="${lx.toFixed(1)}" y="${(ly - 4).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800" style="text-shadow:0 2px 6px rgba(0,0,0,0.85);">${s.val}</text>`;
-        body += `<text x="${lx.toFixed(1)}" y="${(ly + 12).toFixed(1)}" text-anchor="middle" fill="rgba(255,255,255,0.88)" font-size="11" font-weight="600" style="text-shadow:0 2px 6px rgba(0,0,0,0.85);">${s.label}</text>`;
+        body += `<text x="${lx.toFixed(1)}" y="${(ly + 12).toFixed(1)}" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="11" font-weight="600" style="text-shadow:0 2px 6px rgba(0,0,0,0.85);">${s.label}</text>`;
       });
 
       svg.innerHTML = defs + body;
