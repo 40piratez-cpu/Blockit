@@ -926,6 +926,99 @@
       display: flex; align-items: center; justify-content: center;
     }
 
+  
+    /* === 3D GLASSMORPHIC PODIUM & AVATAR PICKER (SURGICAL UPDATE) === */
+    #page-streaks .podium-3d {
+      display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 8px;
+      align-items: end; margin: 14px 0 16px;
+    }
+    #page-streaks .podium-3d-col {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    #page-streaks .podium-3d-av-wrap {
+      position: relative; width: 54px; height: 54px; border-radius: 50%;
+      padding: 2.5px; margin-bottom: 6px;
+    }
+    #page-streaks .podium-3d-av-wrap.gold {
+      width: 66px; height: 66px;
+      background: linear-gradient(135deg, #fde047, #d97706);
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.48);
+    }
+    #page-streaks .podium-3d-av-wrap.silver {
+      background: linear-gradient(135deg, #e2e8f0, #64748b);
+      box-shadow: 0 0 14px rgba(148, 163, 184, 0.35);
+    }
+    #page-streaks .podium-3d-av-wrap.bronze {
+      background: linear-gradient(135deg, #fdba74, #9a3412);
+      box-shadow: 0 0 14px rgba(251, 146, 60, 0.35);
+    }
+    #page-streaks .podium-3d-trophy {
+      position: absolute; top: -10px; right: -10px; font-size: 20px;
+      filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.7));
+    }
+    #page-streaks .podium-3d-name {
+      font-size: 12px; font-weight: 700; color: #f8fafc; margin-bottom: 6px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+    }
+    #page-streaks .podium-3d-block {
+      width: 100%; border-radius: 12px 12px 8px 8px;
+      padding: 12px 6px 14px; position: relative;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      backdrop-filter: blur(8px);
+    }
+    #page-streaks .podium-3d-block.silver {
+      min-height: 92px;
+      background: linear-gradient(180deg, rgba(148,163,184,0.28) 0%, rgba(30,41,59,0.52) 100%);
+      border: 1px solid rgba(203,213,225,0.45);
+      box-shadow: inset 0 8px 18px rgba(255,255,255,0.08), 0 8px 20px rgba(0,0,0,0.45);
+    }
+    #page-streaks .podium-3d-block.gold {
+      min-height: 118px;
+      background: linear-gradient(180deg, rgba(250,204,21,0.3) 0%, rgba(120,53,15,0.45) 100%);
+      border: 1.5px solid rgba(250,204,21,0.68);
+      box-shadow: inset 0 10px 22px rgba(254,240,138,0.16), 0 0 28px rgba(250,204,21,0.18), 0 10px 24px rgba(0,0,0,0.5);
+    }
+    #page-streaks .podium-3d-block.bronze {
+      min-height: 82px;
+      background: linear-gradient(180deg, rgba(234,88,12,0.28) 0%, rgba(67,20,7,0.52) 100%);
+      border: 1px solid rgba(251,146,60,0.5);
+      box-shadow: inset 0 8px 18px rgba(253,186,116,0.1), 0 8px 20px rgba(0,0,0,0.45);
+    }
+    #page-streaks .podium-3d-badge {
+      width: 24px; height: 24px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; margin-bottom: 6px;
+    }
+    #page-streaks .podium-3d-hrs {
+      font-size: 14px; font-weight: 800; color: #f8fafc;
+    }
+    #page-streaks .podium-3d-block.gold .podium-3d-hrs {
+      font-size: 16.5px; color: #fef9c3;
+    }
+    #page-streaks .podium-3d-pace {
+      font-size: 10px; color: #cbd5e1; margin-top: 2px; opacity: 0.9;
+    }
+    .ava-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+    }
+    .ava-pick-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 6px 4px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .ava-pick-card.active {
+      background: rgba(255,138,30,0.14); border-color: #ff8a1e;
+      box-shadow: 0 0 12px rgba(255,138,30,0.28);
+    }
+    .ava-pick-ring {
+      width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
+      border: 2px solid #475569;
+    }
+    .ava-pick-lbl {
+      font-size: 9px; font-weight: 600; color: #cbd5e1;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+    }
+
   </style>
 </head>
 <body>
@@ -1456,6 +1549,16 @@
         </div>
         <button class="btn btn-ghost btn-pill" onclick="alert('Guardian sync active.')">Manage ›</button>
       </div>
+      <div class="card row" style="cursor:pointer;" onclick="openAvatarModal()">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div id="settingsAvatarPreview" style="width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid #ff8a1e;flex-shrink:0;"></div>
+          <div>
+            <div class="card-title">Choose Avatar</div>
+            <div class="muted" id="settingsAvatarName">The Focus Monk</div>
+          </div>
+        </div>
+        <span class="muted">›</span>
+      </div>
       <div class="card row" style="cursor:pointer;" onclick="openModal('accountModal')">
         <div>
           <div class="card-title">Account</div>
@@ -1505,6 +1608,7 @@
   <script>
     const DEFAULT_STATE = {
       theme: 'dark',
+      avatar: 'ava_b1',
       adultBlocker: true,
       blockImgVidSearch: true,
       blockYtShorts: true,
@@ -1551,6 +1655,87 @@
     if (!Array.isArray(state.ytWhitelist)) state.ytWhitelist = DEFAULT_STATE.ytWhitelist;
     if (state.manualLinks.length && typeof state.manualLinks[0] === 'string') {
       state.manualLinks = state.manualLinks.map(u => ({ url: u, type: 'URL Match' }));
+    }
+
+    
+    /* === PRESET AVATAR LIBRARY (10 AVATARS: 5 BOYS, 5 GIRLS) === */
+    const AVATAR_LIST = [
+      { id: 'ava_b1', group: 'boys', label: 'The Focus Monk', bg: 'linear-gradient(135deg,#3f3f46,#18181b)', ring: '#f59e0b', hair: '#1c1917', skin: '#c68642', shirt: '#27272a', accent: '#f59e0b' },
+      { id: 'ava_b2', group: 'boys', label: 'The Strategist', bg: 'linear-gradient(135deg,#334155,#0f172a)', ring: '#60a5fa', hair: '#27272a', skin: '#e0ac69', shirt: '#1e3a5f', accent: '#60a5fa', glasses: true },
+      { id: 'ava_b3', group: 'boys', label: 'The Hustler', bg: 'linear-gradient(135deg,#431407,#1c1917)', ring: '#fb923c', hair: '#171717', skin: '#d49a6a', shirt: '#111827', accent: '#fb923c', beard: true },
+      { id: 'ava_b4', group: 'boys', label: 'The Athlete', bg: 'linear-gradient(135deg,#374151,#111827)', ring: '#cbd5e1', hair: '#18181b', skin: '#b5733a', shirt: '#1f2937', accent: '#e2e8f0' },
+      { id: 'ava_b5', group: 'boys', label: 'The Night Owl', bg: 'linear-gradient(135deg,#14532d,#0f172a)', ring: '#34d399', hair: '#1f2937', skin: '#f1c27d', shirt: '#3f6212', accent: '#34d399', headphones: true },
+      { id: 'ava_g1', group: 'girls', label: 'The Achiever', bg: 'linear-gradient(135deg,#422006,#1c1917)', ring: '#fbbf24', hair: '#1c1917', skin: '#e0ac69', shirt: '#d6d3d1', accent: '#fbbf24', longHair: true },
+      { id: 'ava_g2', group: 'girls', label: 'The Scholar', bg: 'linear-gradient(135deg,#134e4a,#0f172a)', ring: '#2dd4bf', hair: '#111827', skin: '#f1c27d', shirt: '#4b5563', accent: '#2dd4bf', glasses: true, longHair: true },
+      { id: 'ava_g3', group: 'girls', label: 'The Minimalist', bg: 'linear-gradient(135deg,#334155,#18181b)', ring: '#e2e8f0', hair: '#451a03', skin: '#f5cfa0', shirt: '#09090b', accent: '#e2e8f0', longHair: true },
+      { id: 'ava_g4', group: 'girls', label: 'The Creative', bg: 'linear-gradient(135deg,#7c2d12,#1c1917)', ring: '#ff8a1e', hair: '#292524', skin: '#e6b88a', shirt: '#9a3412', accent: '#ff8a1e', bun: true },
+      { id: 'ava_g5', group: 'girls', label: 'The Sprinter', bg: 'linear-gradient(135deg,#3f3f46,#18181b)', ring: '#fb7185', hair: '#1c1917', skin: '#eab676', shirt: '#27272a', accent: '#fb7185', bun: true }
+    ];
+
+    function getAvatarSVG(id) {
+      const a = AVATAR_LIST.find(x => x.id === id) || AVATAR_LIST[0];
+      const backHair = a.longHair
+        ? `<path d="M18 32c0-11 7-19 14-19s14 8 14 19v16H18V32z" fill="${a.hair}"/>`
+        : a.bun
+        ? `<circle cx="32" cy="14" r="6" fill="${a.hair}"/>`
+        : '';
+      const frontHair = a.longHair
+        ? `<path d="M20 28c2-8 7-11 12-11s10 3 12 11c-2-3-6-5-12-5s-10 2-12 5z" fill="${a.hair}"/>`
+        : `<path d="M20 27c0-9 5-13 12-13s12 4 12 13c-3-4-7-6-12-6s-9 2-12 6z" fill="${a.hair}"/>`;
+      const beard = a.beard ? `<path d="M23 34c0 6 4 9 9 9s9-3 9-9c-2 3-5 4-9 4s-7-1-9-4z" fill="${a.hair}" opacity="0.82"/>` : '';
+      const glasses = a.glasses ? `<g fill="none" stroke="#e2e8f0" stroke-width="1.3"><circle cx="27.5" cy="30" r="3.2"/><circle cx="36.5" cy="30" r="3.2"/><line x1="30.7" y1="30" x2="33.3" y2="30"/></g>` : '';
+      const headphones = a.headphones ? `<path d="M19 32v-3a13 13 0 0 1 26 0v3" fill="none" stroke="#334155" stroke-width="2.6"/><rect x="17" y="30" width="4" height="8" rx="2" fill="#475569"/><rect x="43" y="30" width="4" height="8" rx="2" fill="#475569"/>` : '';
+      return `<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;border-radius:50%;">
+        <defs><radialGradient id="g_${a.id}" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="${a.ring}" stop-opacity="0.32"/><stop offset="100%" stop-color="#0f1115" stop-opacity="0.95"/></radialGradient></defs>
+        <rect width="64" height="64" fill="url(#g_${a.id})"/>
+        ${backHair}
+        <path d="M12 64c2-11 10-16 20-16s18 5 20 16H12z" fill="${a.shirt}"/>
+        <rect x="28" y="40" width="8" height="10" rx="4" fill="${a.skin}"/>
+        <circle cx="32" cy="30" r="11" fill="${a.skin}"/>
+        ${frontHair}
+        ${beard}
+        <circle cx="28" cy="30" r="1.2" fill="#18181b"/>
+        <circle cx="36" cy="30" r="1.2" fill="#18181b"/>
+        <path d="M29 35.5c1.5 1.4 4.5 1.4 6 0" fill="none" stroke="#7c2d12" stroke-width="1.3" stroke-linecap="round"/>
+        ${glasses}
+        ${headphones}
+      </svg>`;
+    }
+
+    function openAvatarModal() {
+      renderAvatarGrid();
+      openModal('avatarModal');
+    }
+
+    function selectAvatar(id) {
+      state.avatar = id;
+      save();
+      renderAvatarGrid();
+      updateSettingsAvatarPreview();
+      if (typeof renderLeaderboard === 'function') updateSettingsAvatarPreview();
+      renderLeaderboard();
+    }
+
+    function updateSettingsAvatarPreview() {
+      const el = document.getElementById('settingsAvatarPreview');
+      if (el) el.innerHTML = getAvatarSVG(state.avatar || 'ava_b1');
+      const lbl = document.getElementById('settingsAvatarName');
+      const a = AVATAR_LIST.find(x => x.id === (state.avatar || 'ava_b1')) || AVATAR_LIST[0];
+      if (lbl) lbl.textContent = a.label;
+    }
+
+    function renderAvatarGrid() {
+      const current = state.avatar || 'ava_b1';
+      const boysEl = document.getElementById('avatarGridBoys');
+      const girlsEl = document.getElementById('avatarGridGirls');
+      if (!boysEl || !girlsEl) return;
+      const card = a => `
+        <button class="ava-pick-card ${current === a.id ? 'active' : ''}" onclick="selectAvatar('${a.id}')">
+          <div class="ava-pick-ring" style="border-color:${current === a.id ? '#ff8a1e' : a.ring};">${getAvatarSVG(a.id)}</div>
+          <div class="ava-pick-lbl">${a.label.replace('The ', '')}</div>
+        </button>`;
+      boysEl.innerHTML = AVATAR_LIST.filter(x => x.group === 'boys').map(card).join('');
+      girlsEl.innerHTML = AVATAR_LIST.filter(x => x.group === 'girls').map(card).join('');
     }
 
     let lbMode = 'weekly';
@@ -2017,40 +2202,44 @@
       const list = LB_DATA[lbMode];
       const q = (document.getElementById('lbSearch').value || '').toLowerCase();
       const [first, second, third] = list;
+      const myAva = state.avatar || 'ava_b1';
+      const avaFor = (u, fallback) => (u.name && u.name.startsWith('You')) ? getAvatarSVG(myAva) : getAvatarSVG(fallback);
+
+      document.getElementById('podiumContainer').className = 'podium-3d';
       document.getElementById('podiumContainer').innerHTML = `
-        <div class="podium-col-ref">
-          <div class="podium-av-ref silver-av">${second.initials}</div>
-          <div class="podium-box-ref silver-box">
-            <span class="podium-rank-pill" style="background:rgba(226,232,240,0.9);color:#0f172a;">2nd</span>
-            <div style="font-size:12.5px;font-weight:700;color:#f8fafc;">${second.name}</div>
-            <div style="font-size:10px;color:#94a3b8;">${second.code}</div>
-            <div style="font-size:16px;font-weight:800;color:#f8fafc;margin-top:5px;">${second.hours}h</div>
-            <span class="podium-pace-pill" style="background:rgba(148,163,184,0.2);color:#cbd5e1;">${second.pace}</span>
+        <div class="podium-3d-col">
+          <div class="podium-3d-av-wrap silver">${avaFor(second, 'ava_g1')}</div>
+          <div class="podium-3d-name">${second.name}</div>
+          <div class="podium-3d-block silver">
+            <span class="podium-3d-badge" style="background:linear-gradient(135deg,#e2e8f0,#64748b);color:#0f172a;">2</span>
+            <div class="podium-3d-hrs">${second.hours} hrs</div>
+            <div class="podium-3d-pace">${second.pace}</div>
           </div>
         </div>
-        <div class="podium-col-ref">
-          <div class="crown-slot-ref">👑</div>
-          <div class="podium-av-ref gold-av">${first.initials}</div>
-          <div class="podium-box-ref gold-box">
-            <span class="podium-rank-pill" style="background:#fde047;color:#422006;">1st</span>
-            <div style="font-size:13px;font-weight:800;color:#fef9c3;">${first.name}</div>
-            <div style="font-size:10px;color:#fde68a;opacity:0.85;">${first.code}</div>
-            <div style="font-size:19px;font-weight:800;color:#fbbf24;margin-top:5px;">${first.hours}h</div>
-            <span class="podium-pace-pill" style="background:rgba(250,204,21,0.22);color:#fde68a;">${first.pace}</span>
+        <div class="podium-3d-col">
+          <div class="podium-3d-av-wrap gold">
+            ${avaFor(first, myAva)}
+            <span class="podium-3d-trophy">🏆</span>
+          </div>
+          <div class="podium-3d-name">${first.name}</div>
+          <div class="podium-3d-block gold">
+            <span class="podium-3d-badge" style="background:linear-gradient(135deg,#fde047,#d97706);color:#422006;">1</span>
+            <div class="podium-3d-hrs">${first.hours} hrs</div>
+            <div class="podium-3d-pace">${first.pace}</div>
           </div>
         </div>
-        <div class="podium-col-ref">
-          <div class="podium-av-ref bronze-av">${third.initials}</div>
-          <div class="podium-box-ref bronze-box">
-            <span class="podium-rank-pill" style="background:#fdba74;color:#431407;">3rd</span>
-            <div style="font-size:12.5px;font-weight:700;color:#f8fafc;">${third.name}</div>
-            <div style="font-size:10px;color:#cbd5e1;opacity:0.8;">${third.code}</div>
-            <div style="font-size:16px;font-weight:800;color:#fed7aa;margin-top:5px;">${third.hours}h</div>
-            <span class="podium-pace-pill" style="background:rgba(251,146,60,0.22);color:#fed7aa;">${third.pace}</span>
+        <div class="podium-3d-col">
+          <div class="podium-3d-av-wrap bronze">${avaFor(third, 'ava_b2')}</div>
+          <div class="podium-3d-name">${third.name}</div>
+          <div class="podium-3d-block bronze">
+            <span class="podium-3d-badge" style="background:linear-gradient(135deg,#fdba74,#b45309);color:#431407;">3</span>
+            <div class="podium-3d-hrs">${third.hours} hrs</div>
+            <div class="podium-3d-pace">${third.pace}</div>
           </div>
         </div>`;
 
       const rest = list.slice(3).filter(u => u.name.toLowerCase().includes(q) || u.code.toLowerCase().includes(q));
+      const fallbackAvas = ['ava_b3', 'ava_b4', 'ava_g2', 'ava_b5', 'ava_g3', 'ava_g4', 'ava_g5'];
       document.getElementById('lbListContainer').innerHTML = rest.map((u, idx) => {
         const bg = u.status.toLowerCase().includes('up') ? 'rgba(59,130,246,0.18)'
           : u.status.toLowerCase().includes('steady') ? 'rgba(148,163,184,0.18)'
@@ -2062,7 +2251,7 @@
         <div class="lb-row-ref">
           <div style="display:flex;align-items:center;gap:10px;">
             <strong style="width:14px;font-size:12.5px;color:#94a3b8;">${idx + 4}</strong>
-            <div class="lb-av-ref">${u.initials}</div>
+            <div class="lb-av-ref" style="overflow:hidden;padding:0;border-width:1.5px;">${avaFor(u, fallbackAvas[idx % fallbackAvas.length])}</div>
             <div style="font-size:13px;font-weight:700;color:#f1f5f9;">${u.name} <span style="font-weight:500;color:#64748b;font-size:11.5px;">• ${u.code}</span></div>
           </div>
           <div style="display:flex;align-items:center;gap:10px;">
@@ -2134,5 +2323,22 @@
       renderMoreSettings();
     });
   </script>
+
+  <!-- CHOOSE AVATAR MODAL -->
+  <div id="avatarModal" class="modal-backdrop modal-center" style="z-index:95;">
+    <div class="modal-sheet" style="max-width:420px;border:1px solid rgba(255,138,30,0.35);">
+      <div class="row" style="margin-bottom:10px;">
+        <div class="card-title">Choose Your Avatar</div>
+        <button class="icon-btn" onclick="closeModal('avatarModal')">✕</button>
+      </div>
+      <div class="muted" style="font-size:12px;margin-bottom:12px;">Pick a preset avatar for the live leaderboard podium.</div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;color:#94a3b8;text-transform:uppercase;margin-bottom:6px;">Boys</div>
+      <div id="avatarGridBoys" class="ava-grid"></div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;color:#94a3b8;text-transform:uppercase;margin:12px 0 6px;">Girls</div>
+      <div id="avatarGridGirls" class="ava-grid"></div>
+      <button class="btn" style="width:100%;margin-top:14px;border-radius:12px;" onclick="closeModal('avatarModal')">Done</button>
+    </div>
+  </div>
+
 </body>
 </html>
