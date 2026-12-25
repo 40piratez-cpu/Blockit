@@ -1646,6 +1646,173 @@
       color: #e2e8f0;
       cursor: pointer;
     }
+
+    /* === SURGICAL v25: BLOCKLIST PAGE & INSTALLED APP PICKER === */
+    #blocklistPageModal .modal-sheet.v25-page {
+      width: 100% !important;
+      max-width: 480px !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      border-radius: 0 !important;
+      background: #0d1117 !important;
+      padding: 16px 16px 28px !important;
+      overflow-y: auto !important;
+    }
+    .v25-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .v25-back {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #f1f5f9;
+      border-radius: 11px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .v25-shield {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255,138,30,0.14);
+      border: 1px solid rgba(255,138,30,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ff8a1e;
+      font-size: 15px;
+    }
+    .v25-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 16px;
+    }
+    .v25-tab {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .v25-tab.active {
+      background: linear-gradient(135deg, #ff8a1e, #ea580c);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(255,138,30,0.3);
+    }
+    .v25-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .v25-sec-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .v25-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .v25-add-app-btn {
+      background: linear-gradient(135deg, #ff8a1e, #ea580c);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(255,138,30,0.28);
+    }
+    .v25-card {
+      background: rgba(20, 25, 34, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .v25-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      gap: 10px;
+    }
+    .v25-row:last-child { border-bottom: none; }
+    .v25-app-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .v25-url-bar {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(13,17,23,0.5);
+    }
+    .v25-url-bar input {
+      flex: 1;
+      background: rgba(13,17,23,0.9);
+      border: 1px solid rgba(255,138,30,0.35);
+      border-radius: 10px;
+      padding: 9px 11px;
+      color: #f8fafc;
+      font-size: 13px;
+      outline: none;
+    }
+    .v25-save-btn {
+      background: linear-gradient(135deg, #ff8a1e, #ea580c);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .v25-banner {
+      background: rgba(255,138,30,0.08);
+      border: 1px solid rgba(255,138,30,0.3);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 12px;
+      color: #fde68a;
+      line-height: 1.45;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
 </style>
 </head>
 <body>
@@ -1944,6 +2111,23 @@
               <input type="checkbox" id="blockUnsupBrowsersToggle" onchange="toggleMoreSetting('blockUnsupportedBrowsers', this.checked)" />
               <span class="slider"></span>
             </label>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Block newly installed apps</div>
+              <div class="setting-sub">Hard-blocks any new app installed on this phone</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="blockNewlyInstalledToggle" onchange="toggleMoreSetting('blockNewlyInstalled', this.checked)" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-row" style="cursor:pointer;" onclick="openBlocklistPage()">
+            <div>
+              <div class="setting-label">Blocklist</div>
+              <div class="setting-sub" id="blocklistSummarySub">Manage hard-blocked apps &amp; links</div>
+            </div>
+            <span class="s21-chevron" style="font-size:18px;color:#94a3b8;">›</span>
           </div>
         </div>
 
@@ -2304,6 +2488,17 @@
       disableAttemptsLeft: 7,
       disableAttemptsDate: null,
       blockUnsupportedBrowsers: true,
+      blockNewlyInstalled: false,
+      blocklistApps: [
+        { id: 'ig', name: 'Instagram', icon: 'IG', color: '#e1306c', blocked: true },
+        { id: 'yt', name: 'YouTube', icon: 'YT', color: '#ff0000', blocked: true },
+        { id: 'rd', name: 'Reddit', icon: 'RD', color: '#ff4500', blocked: true }
+      ],
+      blocklistUrls: [
+        { url: 'instagram.com/reels', blocked: true },
+        { url: 'youtube.com/shorts', blocked: true },
+        { url: 'twitter.com', blocked: true }
+      ],
       blockedCountdown: 3,
       redirectUrl: 'https://google.com',
       autoTrack: false,
@@ -2484,6 +2679,23 @@
       badge.style.display = 'inline-block';
     }
     function applyToggleOff(key) {
+      if (key && key.startsWith('bl_app:')) {
+        const id = key.slice(7);
+        const app = (state.blocklistApps || []).find(a => a.id === id);
+        if (app) app.blocked = false;
+        save();
+        renderBlocklistPage();
+        renderMoreSettings();
+        return;
+      }
+      if (key && key.startsWith('bl_url:')) {
+        const idx = parseInt(key.slice(7), 10);
+        if (state.blocklistUrls && state.blocklistUrls[idx]) state.blocklistUrls[idx].blocked = false;
+        save();
+        renderBlocklistPage();
+        renderMoreSettings();
+        return;
+      }
       if (key === 'adultBlocker') {
         state.adultBlocker = false;
         state.adultBlockerStartDate = null;
@@ -2519,7 +2731,8 @@
         blockYtShorts: 'Block YouTube Shorts',
         blockWaChannels: 'Block WhatsApp channels',
         uninstallProtection: 'Uninstall protection',
-        blockUnsupportedBrowsers: 'Block unsupported browsers'
+        blockUnsupportedBrowsers: 'Block unsupported browsers',
+        blockNewlyInstalled: 'Block newly installed apps'
       };
       if (key === 'uninstallProtection' && val) {
         // Keep OFF until user confirms inside Set Uninstall Protection modal
@@ -2560,6 +2773,14 @@
         }
       }
       document.getElementById('blockUnsupBrowsersToggle').checked = !!state.blockUnsupportedBrowsers;
+      const bni = document.getElementById('blockNewlyInstalledToggle');
+      if (bni) bni.checked = !!state.blockNewlyInstalled;
+      const blSub = document.getElementById('blocklistSummarySub');
+      if (blSub) {
+        const aCount = (Array.isArray(state.blocklistApps) ? state.blocklistApps.filter(a => a.blocked).length : 0);
+        const uCount = (Array.isArray(state.blocklistUrls) ? state.blocklistUrls.filter(u => u.blocked).length : 0);
+        blSub.textContent = `${aCount} apps • ${uCount} links hard-blocked`;
+      }
       const cdSub = document.getElementById('blockedCountdownSub');
       if (cdSub) {
         const secs = Number(state.blockedCountdown);
@@ -3454,6 +3675,201 @@
       if (t) t.textContent = title || 'Request Sent';
       if (m) m.innerHTML = htmlMsg || '';
       if (typeof openModal === 'function') openModal('partnerRequestModal');
+    }
+  </script>
+
+  <!-- SURGICAL v25: BLOCKLIST PAGE MODAL -->
+  <div id="blocklistPageModal" class="modal-backdrop">
+    <div class="modal-sheet v25-page">
+      <div class="v25-header">
+        <button class="v25-back" onclick="closeModal('blocklistPageModal')">← Back</button>
+        <div style="font-size:18px;font-weight:800;color:#fff;">Blocklist</div>
+        <div class="v25-shield">🛡</div>
+      </div>
+
+      <div class="v25-tabs">
+        <button id="blTabApps" class="v25-tab active" onclick="scrollBlocklistSection('apps')">⊞ Apps</button>
+        <button id="blTabUrls" class="v25-tab" onclick="scrollBlocklistSection('urls')">🌐 URLs</button>
+      </div>
+
+      <div id="blSectionApps">
+        <div class="v25-sec-head">
+          <div class="v25-sec-title">⊞ Blocked Apps <span class="v25-count" id="blAppsCount">0</span></div>
+          <button class="v25-add-app-btn" onclick="openAppPickerModal()">+ Add App</button>
+        </div>
+        <div class="v25-card" id="blAppsList"></div>
+      </div>
+
+      <div id="blSectionUrls">
+        <div class="v25-sec-head">
+          <div class="v25-sec-title">🌐 Blocked URLs <span class="v25-count" id="blUrlsCount">0</span></div>
+        </div>
+        <div class="v25-card">
+          <div class="v25-url-bar">
+            <input type="url" id="blUrlInput" placeholder="Enter link to block (e.g. tiktok.com)" />
+            <button class="v25-save-btn" onclick="saveBlocklistUrl()">Save</button>
+          </div>
+          <div id="blUrlsList"></div>
+        </div>
+      </div>
+
+      <div class="v25-banner">
+        <span style="font-size:15px;">ⓘ</span>
+        <span>Hard blocked until uninstalled, 1-min challenge passed, or Partner approves.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SURGICAL v25: SELECT INSTALLED PHONE APP MODAL -->
+  <div id="appPickerModal" class="modal-backdrop modal-center" onclick="if(event.target===this) closeModal('appPickerModal')">
+    <div class="modal-sheet v23-modal" style="max-width:360px;">
+      <div class="row" style="margin-bottom:10px;">
+        <div style="font-size:16px;font-weight:800;color:#fff;">Select Installed App</div>
+        <button class="icon-btn" onclick="closeModal('appPickerModal')">✕</button>
+      </div>
+      <div class="muted" style="font-size:12px;margin-bottom:10px;">Choose an app from your phone system to hard-block:</div>
+      <div id="appPickerList" style="max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+  <script>
+    const PHONE_SYSTEM_APPS = [
+      { id: 'ig', name: 'Instagram', icon: 'IG', color: '#e1306c' },
+      { id: 'yt', name: 'YouTube', icon: 'YT', color: '#ff0000' },
+      { id: 'rd', name: 'Reddit', icon: 'RD', color: '#ff4500' },
+      { id: 'tt', name: 'TikTok', icon: 'TT', color: '#111827' },
+      { id: 'sc', name: 'Snapchat', icon: 'SC', color: '#ca8a04' },
+      { id: 'fb', name: 'Facebook', icon: 'FB', color: '#2563eb' },
+      { id: 'tw', name: 'X (Twitter)', icon: 'X', color: '#334155' },
+      { id: 'tg', name: 'Telegram', icon: 'TG', color: '#0ea5e9' },
+      { id: 'ch', name: 'Chrome', icon: 'CH', color: '#16a34a' }
+    ];
+
+    function openBlocklistPage() {
+      renderBlocklistPage();
+      openModal('blocklistPageModal');
+    }
+    function scrollBlocklistSection(which) {
+      document.getElementById('blTabApps').classList.toggle('active', which === 'apps');
+      document.getElementById('blTabUrls').classList.toggle('active', which === 'urls');
+      const el = document.getElementById(which === 'apps' ? 'blSectionApps' : 'blSectionUrls');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function renderBlocklistPage() {
+      const apps = Array.isArray(state.blocklistApps) ? state.blocklistApps : [];
+      const urls = Array.isArray(state.blocklistUrls) ? state.blocklistUrls : [];
+      document.getElementById('blAppsCount').textContent = apps.length;
+      document.getElementById('blUrlsCount').textContent = urls.length;
+
+      const appsEl = document.getElementById('blAppsList');
+      if (!apps.length) {
+        appsEl.innerHTML = `<div class="muted" style="text-align:center;padding:18px;font-size:12.5px;">No apps blocked yet. Tap + Add App.</div>`;
+      } else {
+        appsEl.innerHTML = apps.map(a => `
+          <div class="v25-row">
+            <div style="display:flex;align-items:center;gap:11px;">
+              <div class="v25-app-ico" style="background:${a.color || '#334155'};">${a.icon || 'AP'}</div>
+              <div>
+                <div style="font-size:14px;font-weight:700;color:#fff;">${a.name}</div>
+                <div style="font-size:11.5px;color:${a.blocked ? '#fb923c' : '#64748b'};">${a.blocked ? 'Protected • Hard Lock active' : 'Paused • Tap switch to block'}</div>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" ${a.blocked ? 'checked' : ''} onchange="toggleBlocklistApp('${a.id}', this.checked)" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        `).join('');
+      }
+
+      const urlsEl = document.getElementById('blUrlsList');
+      if (!urls.length) {
+        urlsEl.innerHTML = `<div class="muted" style="text-align:center;padding:18px;font-size:12.5px;">No URLs blocked yet. Enter a link and tap Save.</div>`;
+      } else {
+        urlsEl.innerHTML = urls.map((u, idx) => `
+          <div class="v25-row">
+            <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+              <div class="v25-app-ico" style="background:rgba(255,255,255,0.06);color:#94a3b8;font-size:14px;">🌐</div>
+              <div style="min-width:0;">
+                <div style="font-size:13.5px;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${u.url}</div>
+                <div style="font-size:11.5px;color:${u.blocked ? '#94a3b8' : '#64748b'};">${u.blocked ? 'Hard blocked • Switch off requires confirmation' : 'Paused • Tap switch to block'}</div>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" ${u.blocked ? 'checked' : ''} onchange="toggleBlocklistUrl(${idx}, this.checked)" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        `).join('');
+      }
+    }
+    function openAppPickerModal() {
+      const existing = new Set((state.blocklistApps || []).map(a => a.id));
+      const listEl = document.getElementById('appPickerList');
+      listEl.innerHTML = PHONE_SYSTEM_APPS.map(app => {
+        const added = existing.has(app.id);
+        return `
+          <div class="v25-row" style="border:1px solid rgba(255,255,255,0.08);border-radius:12px;background:rgba(255,255,255,0.03);padding:9px 11px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="v25-app-ico" style="width:32px;height:32px;background:${app.color};font-size:11px;">${app.icon}</div>
+              <span style="font-size:13.5px;font-weight:600;color:#fff;">${app.name}</span>
+            </div>
+            <button class="btn btn-pill" style="padding:5px 12px;font-size:12px;${added ? 'opacity:0.45;pointer-events:none;' : ''}" onclick="addPhoneAppToBlocklist('${app.id}')">${added ? 'Added' : 'Block'}</button>
+          </div>
+        `;
+      }).join('');
+      openModal('appPickerModal');
+    }
+    function addPhoneAppToBlocklist(id) {
+      const app = PHONE_SYSTEM_APPS.find(a => a.id === id);
+      if (!app) return;
+      if (!Array.isArray(state.blocklistApps)) state.blocklistApps = [];
+      if (!state.blocklistApps.some(a => a.id === id)) {
+        state.blocklistApps.push({ id: app.id, name: app.name, icon: app.icon, color: app.color, blocked: true });
+        save();
+      }
+      renderBlocklistPage();
+      renderMoreSettings();
+      closeModal('appPickerModal');
+    }
+    function saveBlocklistUrl() {
+      const inp = document.getElementById('blUrlInput');
+      let url = (inp.value || '').trim().replace(/^https?:\/\//i, '');
+      if (!url) return;
+      if (!Array.isArray(state.blocklistUrls)) state.blocklistUrls = [];
+      if (!state.blocklistUrls.some(u => u.url.toLowerCase() === url.toLowerCase())) {
+        state.blocklistUrls.unshift({ url, blocked: true });
+        save();
+      }
+      inp.value = '';
+      renderBlocklistPage();
+      renderMoreSettings();
+    }
+    function toggleBlocklistApp(id, checked) {
+      const app = (state.blocklistApps || []).find(a => a.id === id);
+      if (!app) return;
+      if (!checked) {
+        renderBlocklistPage();
+        openDisableConfirm('bl_app:' + id, app.name);
+        return;
+      }
+      app.blocked = true;
+      save();
+      renderBlocklistPage();
+      renderMoreSettings();
+    }
+    function toggleBlocklistUrl(idx, checked) {
+      const u = (state.blocklistUrls || [])[idx];
+      if (!u) return;
+      if (!checked) {
+        renderBlocklistPage();
+        openDisableConfirm('bl_url:' + idx, u.url);
+        return;
+      }
+      u.blocked = true;
+      save();
+      renderBlocklistPage();
+      renderMoreSettings();
     }
   </script>
 </body>
