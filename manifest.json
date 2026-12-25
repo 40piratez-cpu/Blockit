@@ -4,7 +4,7 @@
   "description": "Mobile-first deep focus, distraction blocking, and accountability PWA.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0c0d10",
+  "background_color": "#08090c",
   "theme_color": "#f97316",
   "orientation": "portrait"
 }

@@ -8,40 +8,47 @@
   <title>Blockit — Deep Focus &amp; Accountability</title>
   <style>
     :root {
-      --bg: #0c0d10;
-      --surface: #14161c;
-      --surface-2: #1b1e26;
+      --bg: #08090c;
+      --surface: #13151c;
+      --surface-2: #1a1d26;
+      --surface-3: #222633;
       --border: rgba(255, 255, 255, 0.08);
-      --text: #f4f5f7;
-      --muted: #8b92a2;
+      --border-glow: rgba(249, 115, 22, 0.35);
+      --text: #f5f6f8;
+      --muted: #949ba8;
       --accent: #f97316;
+      --accent-2: #fb923c;
       --accent-soft: rgba(249, 115, 22, 0.14);
-      --danger: #f87171;
       --success: #34d399;
+      --danger: #f87171;
       --gold: #f5b942;
       --silver: #cbd5e1;
       --bronze: #d97745;
-      --nav-bg: rgba(16, 18, 24, 0.94);
+      --nav-bg: rgba(14, 16, 22, 0.96);
     }
     [data-theme="light"] {
-      --bg: #f6f3ed;
+      --bg: #f6f2ea;
       --surface: #fffdf9;
-      --surface-2: #efeae0;
+      --surface-2: #efe9de;
+      --surface-3: #e5ddd0;
       --border: rgba(28, 25, 23, 0.1);
+      --border-glow: rgba(234, 88, 12, 0.35);
       --text: #1c1917;
       --muted: #6b655c;
       --accent: #ea580c;
+      --accent-2: #f97316;
       --accent-soft: rgba(234, 88, 12, 0.12);
-      --nav-bg: rgba(255, 253, 249, 0.95);
+      --nav-bg: rgba(255, 253, 249, 0.96);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
+      background-image: radial-gradient(circle at 50% 0%, rgba(249, 115, 22, 0.09) 0%, transparent 45%);
     }
     .app {
       width: 100%;
@@ -49,65 +56,77 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding-bottom: 84px;
+      padding-bottom: 86px;
       position: relative;
     }
     /* Header */
     header {
-      position: sticky; top: 0; z-index: 20;
+      position: sticky; top: 0; z-index: 25;
       background: var(--nav-bg);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
       display: flex; align-items: center; justify-content: space-between;
     }
-    .brand { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 6px; }
-    .brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+    .brand {
+      font-size: 21px; font-weight: 800; letter-spacing: -0.6px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .brand .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(249, 115, 22, 0.9);
+      display: inline-block;
+    }
     .header-actions { display: flex; align-items: center; gap: 8px; }
     .clean-pill {
       font-size: 11px; font-weight: 700; letter-spacing: 0.4px;
-      padding: 6px 10px; border-radius: 999px;
-      background: var(--accent-soft); color: #fb923c;
-      border: 1px solid rgba(249, 115, 22, 0.35);
+      padding: 6px 11px; border-radius: 999px;
+      background: rgba(249, 115, 22, 0.14);
+      color: #fdba74;
+      border: 1px solid rgba(249, 115, 22, 0.42);
+      box-shadow: 0 0 14px rgba(249, 115, 22, 0.18);
       white-space: nowrap;
     }
     .icon-btn {
       width: 36px; height: 36px; border-radius: 50%;
       background: var(--surface-2); border: 1px solid var(--border);
       color: var(--text); display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
+      cursor: pointer; flex-shrink: 0;
     }
-    .icon-btn svg { width: 18px; height: 18px; }
-    main { padding: 16px; flex: 1; }
+    .icon-btn svg { width: 17px; height: 17px; }
+    main { padding: 14px 16px 20px; flex: 1; }
     .page { display: none; }
     .page.active { display: block; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 16px;
       margin-bottom: 14px;
     }
-    .card-title { font-size: 16px; font-weight: 700; }
+    .card-glow {
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(249, 115, 22, 0.12) inset;
+    }
+    .card-title { font-size: 15.5px; font-weight: 700; }
     .muted { color: var(--muted); font-size: 12.5px; }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    /* Buttons & Inputs */
+
+    /* Buttons */
     .btn {
-      border: none; border-radius: 12px; padding: 10px 16px;
-      font-size: 13.5px; font-weight: 600; cursor: pointer;
-      background: var(--accent); color: #fff;
+      border: none; border-radius: 14px; padding: 12px 16px;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.35);
     }
     .btn-ghost {
       background: var(--surface-2); color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border); box-shadow: none;
     }
-    .btn-pill { border-radius: 999px; padding: 7px 14px; font-size: 12.5px; }
-    input[type="text"], input[type="number"] {
-      background: var(--surface-2); color: var(--text);
-      border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; font-size: 13.5px; width: 100%; outline: none;
-    }
-    /* Toggle */
+    .btn-pill { border-radius: 999px; padding: 7px 14px; font-size: 12px; }
+
+    /* Toggle Switch */
     .switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
     .slider {
@@ -118,183 +137,231 @@
       content: ""; position: absolute; width: 20px; height: 20px;
       left: 3px; top: 3px; border-radius: 50%; background: #fff; transition: 0.2s;
     }
-    .switch input:checked + .slider { background: var(--accent); }
+    .switch input:checked + .slider {
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      box-shadow: 0 0 12px rgba(249, 115, 22, 0.45);
+    }
     .switch input:checked + .slider::before { transform: translateX(20px); }
-    /* More Page — Section Groups */
-    .section-group {
+
+    /* Inputs */
+    input[type="text"], input[type="number"] {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; font-size: 13.5px; width: 100%; outline: none;
+    }
+
+    /* HOME PAGE */
+    .home-chart-wrap {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 8px 0 6px;
+    }
+    .cta-card {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px; border-radius: 20px;
+      background: linear-gradient(135deg, rgba(25,28,36,0.96), rgba(18,20,27,0.96));
+      border: 1px solid rgba(255,255,255,0.09);
+      margin-bottom: 12px; cursor: pointer;
+    }
+    [data-theme="light"] .cta-card {
+      background: var(--surface);
+      border-color: var(--border);
+    }
+    .cta-play {
+      width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 22px rgba(249, 115, 22, 0.55);
+      color: #fff; font-size: 18px;
+    }
+    .shield-bar {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 14px; border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      margin-bottom: 14px;
+      font-size: 12.5px; font-weight: 600; color: var(--text);
     }
-    .section-banner {
-      display: inline-flex; align-items: center; gap: 7px;
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      border-bottom-right-radius: 12px;
-      padding: 8px 14px;
-      font-size: 13px; font-weight: 700; color: var(--text);
-    }
-    .section-banner svg { width: 15px; height: 15px; color: var(--accent); }
-    .setting-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .setting-row:last-child { border-bottom: none; }
-    .setting-label { font-size: 14px; font-weight: 500; color: var(--text); }
-    .setting-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .setting-controls { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .crown-icon { width: 18px; height: 18px; color: var(--gold); flex-shrink: 0; }
-    .info-btn, .edit-btn {
-      width: 24px; height: 24px; border-radius: 50%;
-      border: 1px solid var(--border); background: transparent;
-      color: var(--muted); font-size: 12px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; flex-shrink: 0;
-    }
-    .edit-btn { border: none; font-size: 14px; color: var(--text); }
-    /* Distraction Blocker Full Modal (Approved Design) */
-    .blocker-status-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 11.5px; font-weight: 600; color: #34d399;
-      background: rgba(52, 211, 153, 0.1);
-      border: 1px solid rgba(52, 211, 153, 0.28);
-      padding: 5px 11px; border-radius: 999px; margin-bottom: 14px;
-    }
-    .blocker-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-    .blocker-card-head {
+    .shield-bar .hl { color: #fbbf24; font-weight: 800; }
+
+    /* FOCUS PAGE */
+    .focus-top {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
     }
-    .blocker-card-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
-    .count-chip {
-      font-size: 11px; font-weight: 600; color: var(--muted);
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 3px 9px; border-radius: 999px;
-    }
-    .add-orange-btn {
-      font-size: 11.5px; font-weight: 700; color: #fff;
-      background: linear-gradient(135deg, #f97316, #ea580c);
-      border: none; border-radius: 999px; padding: 5px 11px; cursor: pointer;
-    }
-    .blocker-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px 14px; border-bottom: 1px solid var(--border);
-    }
-    .blocker-item:last-child { border-bottom: none; }
-    .app-badge-icon {
-      width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 13px; font-weight: 800; color: #fff;
-    }
-    .allowed-pill {
-      font-size: 11px; font-weight: 700; color: #fb923c;
-      background: rgba(249, 115, 22, 0.14);
+    .strict-pill {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.4px;
+      padding: 6px 11px; border-radius: 999px;
+      background: rgba(249, 115, 22, 0.12); color: #fdba74;
       border: 1px solid rgba(249, 115, 22, 0.35);
-      padding: 3px 9px; border-radius: 999px;
+      cursor: pointer;
     }
-    .yt-info-banner {
-      display: flex; gap: 8px; align-items: flex-start;
-      margin: 10px 14px; padding: 10px 12px; border-radius: 12px;
-      background: rgba(249, 115, 22, 0.08);
-      border: 1px solid rgba(249, 115, 22, 0.25);
-      font-size: 11.5px; color: #d1d5db; line-height: 1.4;
+    .dur-pills {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin-bottom: 16px;
     }
-    /* Home Chart */
-    .chart-wrap { display: flex; flex-direction: column; align-items: center; }
-    .chart-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
-    .legend-chip {
-      font-size: 11.5px; padding: 5px 10px; border-radius: 999px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      display: flex; align-items: center; gap: 6px;
+    .dur-pill {
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); border-radius: 999px;
+      padding: 7px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
-    /* Focus */
-    .timer-display {
-      font-size: 48px; font-weight: 800; text-align: center;
-      letter-spacing: -1px; margin: 16px 0; font-variant-numeric: tabular-nums;
+    .dur-pill.active {
+      background: rgba(249, 115, 22, 0.16); color: #fdba74;
+      border-color: var(--accent);
+      box-shadow: 0 0 14px rgba(249, 115, 22, 0.3);
+    }
+    .ring-wrap {
+      display: flex; justify-content: center; align-items: center;
+      margin: 6px 0 18px; position: relative;
+    }
+    .ring-center {
+      position: absolute; text-align: center; pointer-events: none;
+    }
+    .ring-time {
+      font-size: 46px; font-weight: 800; letter-spacing: -1.5px;
+      font-variant-numeric: tabular-nums; line-height: 1.05;
+    }
+    .task-box {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 14px; margin-bottom: 14px;
+    }
+    .task-box input {
+      background: transparent; border: none; padding: 0;
+      font-size: 14px; font-weight: 600; text-align: center;
+    }
+    .focus-btns {
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px;
+      margin-bottom: 14px;
     }
     .milestone-track {
       display: flex; align-items: center; justify-content: space-between;
-      margin-top: 12px; position: relative;
+      margin-top: 14px; position: relative;
+    }
+    .milestone-track::before {
+      content: ""; position: absolute; left: 16px; right: 16px; top: 14px;
+      height: 2px; background: rgba(255,255,255,0.09); z-index: 0;
     }
     .milestone-node {
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
       font-size: 11px; color: var(--muted); z-index: 1;
     }
     .milestone-dot {
-      width: 24px; height: 24px; border-radius: 50%;
-      background: var(--surface-2); border: 1px solid var(--border);
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--surface-3); border: 1px solid var(--border);
       display: flex; align-items: center; justify-content: center;
-      font-size: 11px; font-weight: 700; color: var(--text);
+      font-size: 12px; font-weight: 700; color: var(--text);
     }
-    /* Streaks & Leaderboard */
-    .live-badge {
-      font-size: 11px; font-weight: 700; color: #fb923c;
-      background: var(--accent-soft); border: 1px solid rgba(249,115,22,0.4);
+    .milestone-dot.active {
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      border-color: #fb923c; color: #fff;
+      box-shadow: 0 0 14px rgba(249, 115, 22, 0.55);
+    }
+    .filter-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px; margin: 12px 0;
+    }
+    .filter-tabs button {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 600; padding: 7px; border-radius: 999px; cursor: pointer;
+    }
+    .filter-tabs button.active {
+      background: rgba(249, 115, 22, 0.18); color: #fdba74;
+    }
+    .session-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px; border-radius: 14px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .session-badge {
+      font-size: 10.5px; font-weight: 700; color: #34d399;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 2px 8px; border-radius: 999px; display: inline-block; margin-top: 3px;
+    }
+
+    /* STREAKS & LEADERBOARD — FIXED IN-FLOW CROWN SLOT */
+    .live-pill {
+      font-size: 11px; font-weight: 700; color: #fdba74;
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.4);
       padding: 3px 9px; border-radius: 999px;
     }
-    .pill-toggle {
-      display: inline-flex; background: var(--surface-2);
-      border: 1px solid var(--border); border-radius: 999px; padding: 3px;
+    .lb-toggle {
+      display: grid; grid-template-columns: 1fr 1fr;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 3px; margin: 12px 0 14px;
     }
-    .pill-toggle button {
+    .lb-toggle button {
       border: none; background: transparent; color: var(--muted);
-      font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+      font-size: 13px; font-weight: 700; padding: 8px; border-radius: 9px; cursor: pointer;
     }
-    .pill-toggle button.active { background: var(--accent); color: #fff; }
+    .lb-toggle button.active {
+      background: rgba(249, 115, 22, 0.22); color: #fdba74;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+    }
     .podium {
-      display: flex; align-items: flex-end; justify-content: center; gap: 10px;
-      margin: 26px 0 18px;
+      display: grid; grid-template-columns: 1fr 1.12fr 1fr;
+      align-items: end; gap: 8px; margin-bottom: 16px;
     }
-    .podium-card {
-      flex: 1; border-radius: 16px; padding: 28px 8px 12px;
-      text-align: center; position: relative; background: var(--surface-2);
-      border: 1px solid var(--border);
+    .podium-col {
+      display: flex; flex-direction: column; align-items: center;
     }
-    .podium-card.gold {
-      min-height: 158px; border-color: rgba(245, 185, 66, 0.55);
-      background: linear-gradient(180deg, rgba(245,185,66,0.18), rgba(20,22,28,0.95));
+    .crown-slot {
+      height: 28px; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; line-height: 1; margin-bottom: 4px;
+      filter: drop-shadow(0 0 8px rgba(245, 185, 66, 0.75));
     }
-    .podium-card.silver {
-      min-height: 138px; border-color: rgba(203, 213, 225, 0.45);
-      background: linear-gradient(180deg, rgba(203,213,225,0.14), rgba(20,22,28,0.95));
-    }
-    .podium-card.bronze {
-      min-height: 122px; border-color: rgba(217, 119, 69, 0.45);
-      background: linear-gradient(180deg, rgba(217,119,69,0.15), rgba(20,22,28,0.95));
-    }
-    .avatar-circle {
+    .podium-avatar {
       width: 44px; height: 44px; border-radius: 50%;
-      position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
       display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 14px; color: #0c0d10;
+      font-size: 14px; font-weight: 800; color: #fff;
+      margin-bottom: -14px; z-index: 2;
       border: 2px solid var(--surface);
     }
-    .rank-tag {
+    .podium-box {
+      width: 100%; border-radius: 16px; padding: 22px 6px 12px;
+      text-align: center; border: 1px solid var(--border);
+    }
+    .podium-box.gold {
+      min-height: 144px;
+      background: linear-gradient(180deg, rgba(245,185,66,0.22), rgba(20,22,28,0.95));
+      border-color: rgba(245, 185, 66, 0.55);
+      box-shadow: 0 0 24px rgba(245, 185, 66, 0.14);
+    }
+    .podium-box.silver {
+      min-height: 124px;
+      background: linear-gradient(180deg, rgba(148,163,184,0.2), rgba(20,22,28,0.95));
+      border-color: rgba(203, 213, 225, 0.35);
+    }
+    .podium-box.bronze {
+      min-height: 112px;
+      background: linear-gradient(180deg, rgba(217,119,69,0.22), rgba(20,22,28,0.95));
+      border-color: rgba(217, 119, 69, 0.4);
+    }
+    .rank-chip {
       display: inline-block; font-size: 10px; font-weight: 800;
-      padding: 2px 7px; border-radius: 999px; margin-bottom: 4px;
+      padding: 2px 8px; border-radius: 999px; margin-bottom: 5px;
     }
     .lb-row {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 12px; border-radius: 12px; background: var(--surface-2);
-      border: 1px solid var(--border); margin-bottom: 8px;
+      padding: 11px 12px; border-radius: 13px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      margin-bottom: 8px;
     }
-    .status-pill { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+    .lb-av {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--surface-3); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; color: var(--text);
+    }
     .progress-track {
       height: 7px; border-radius: 999px; background: #262933; overflow: hidden; margin: 10px 0 6px;
     }
-    .progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.25s; }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, #ea580c, #fbbf24);
+      border-radius: 999px; transition: width 0.25s;
+    }
     .habit-row {
       display: flex; align-items: center; gap: 10px;
       padding: 11px 12px; border-radius: 14px;
@@ -309,33 +376,114 @@
     }
     .habit-check.done { background: var(--accent); border-color: var(--accent); }
     .del-btn {
-      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
-      border: 1px solid rgba(248, 113, 113, 0.3);
-      background: rgba(248, 113, 113, 0.12);
-      color: var(--danger); font-size: 15px; line-height: 1;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      border: 1px solid var(--border); background: transparent;
+      color: var(--muted); font-size: 15px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
     }
+
+    /* MORE PAGE — NO SHIELD ICON ON BLOCK ADULT CONTENT */
+    .section-group {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden; margin-bottom: 14px;
+    }
+    .section-banner {
+      display: flex; align-items: center; gap: 8px;
+      padding: 11px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px; font-weight: 700; color: var(--text);
+    }
+    .setting-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+    }
+    .setting-row:last-child { border-bottom: none; }
+    .setting-label { font-size: 14px; font-weight: 700; }
+    .setting-sub { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+
+    /* DISTRACTION BLOCKER MODAL */
+    .blocker-status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 600; color: #34d399;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      padding: 5px 11px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .blocker-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; margin-bottom: 14px;
+    }
+    .blocker-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 12px 14px; border-bottom: 1px solid var(--border);
+    }
+    .blocker-card-title { font-size: 13.5px; font-weight: 700; }
+    .count-chip {
+      font-size: 11px; font-weight: 600; color: var(--muted);
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 3px 8px; border-radius: 999px;
+    }
+    .add-orange-btn {
+      font-size: 11.5px; font-weight: 700; color: #fff;
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      border: none; border-radius: 999px; padding: 5px 11px; cursor: pointer;
+    }
+    .blocker-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; border-bottom: 1px solid var(--border);
+    }
+    .blocker-item:last-child { border-bottom: none; }
+    .app-badge-icon {
+      width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; color: #fff;
+    }
+    .allowed-pill {
+      font-size: 10.5px; font-weight: 700; color: #fdba74;
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      padding: 3px 8px; border-radius: 999px;
+    }
+    .yt-info-banner {
+      display: flex; gap: 8px; align-items: flex-start;
+      margin: 10px 14px; padding: 10px 12px; border-radius: 12px;
+      background: rgba(249, 115, 22, 0.08);
+      border: 1px solid rgba(249, 115, 22, 0.28);
+      font-size: 11.5px; color: #d1d5db; line-height: 1.4;
+    }
+
     /* Bottom Nav */
     nav {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: 430px; z-index: 20;
-      background: var(--nav-bg); backdrop-filter: blur(12px);
+      width: 100%; max-width: 430px; z-index: 25;
+      background: var(--nav-bg); backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 8px 10px 10px; gap: 6px;
+      padding: 8px 10px 12px; gap: 6px;
     }
     nav button {
       border: none; background: transparent; color: var(--muted);
       display: flex; flex-direction: column; align-items: center; gap: 4px;
-      padding: 8px 4px; border-radius: 12px; font-size: 11px; font-weight: 600;
-      cursor: pointer;
+      padding: 8px 4px; border-radius: 14px; font-size: 11px; font-weight: 600;
+      cursor: pointer; position: relative;
     }
-    nav button.active { background: var(--accent-soft); color: var(--accent); }
+    nav button.active {
+      background: rgba(249, 115, 22, 0.14);
+      color: var(--accent-2);
+    }
+    nav button.active::before {
+      content: ""; position: absolute; top: -8px; width: 28px; height: 3px;
+      border-radius: 999px; background: var(--accent);
+      box-shadow: 0 0 8px rgba(249, 115, 22, 0.9);
+    }
     nav svg { width: 20px; height: 20px; }
+
     /* Modals */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
-      display: none; align-items: flex-end; justify-content: center; z-index: 50;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
+      display: none; align-items: flex-end; justify-content: center; z-index: 60;
+      backdrop-filter: blur(4px);
     }
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
@@ -344,10 +492,10 @@
       border: 1px solid var(--border); padding: 18px 16px 24px;
     }
     .modal-center { align-items: center; padding: 16px; }
-    .modal-center .modal-sheet { border-radius: 20px; max-width: 390px; }
+    .modal-center .modal-sheet { border-radius: 22px; max-width: 380px; }
     .detail-row {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13.5px;
+      padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 13.5px;
     }
     .detail-row:last-child { border-bottom: none; }
   </style>
@@ -370,48 +518,92 @@
     <main>
       <!-- HOME -->
       <section id="page-home" class="page active">
-        <div class="card chart-wrap">
-          <div class="row" style="width:100%;margin-bottom:8px;">
-            <div>
-              <div class="card-title">Daily Balance</div>
-              <div class="muted">Live Radial Petal Chart</div>
-            </div>
-            <span class="live-badge" id="homeScoreBadge">78%</span>
-          </div>
+        <div class="home-chart-wrap">
           <svg id="polarChart" width="340" height="340" viewBox="0 0 340 340"></svg>
-          <div id="chartLegend" class="chart-legend"></div>
+        </div>
+
+        <div class="cta-card" onclick="switchPage('focus', document.querySelector('nav button[data-page=focus]'))">
+          <div class="cta-play">▶</div>
+          <div style="flex:1;">
+            <div style="font-size:10.5px;font-weight:700;letter-spacing:0.6px;color:var(--muted);text-transform:uppercase;">Start Study Session</div>
+            <div style="font-size:16px;font-weight:800;margin:2px 0;">Start Deep Focus Session • <span id="homeDurLbl">50</span>m</div>
+            <div style="font-size:12px;color:var(--muted);">🔒 Temporary lock active during timer</div>
+          </div>
+          <span style="color:var(--muted);font-size:20px;">›</span>
+        </div>
+
+        <div class="shield-bar" onclick="openBlockerModal()" style="cursor:pointer;">
+          <span style="color:#34d399;">✔</span>
+          Shield Armed • <span class="hl">142</span> Attempts Blocked • <span class="hl" id="homeBlockedCount">16</span> Apps Restricted
         </div>
       </section>
 
       <!-- FOCUS -->
       <section id="page-focus" class="page">
-        <div class="card" style="text-align:center;">
-          <div class="card-title">Deep Focus Session</div>
-          <div class="muted" id="focusStatusText">Ready to lock distractions</div>
-          <div class="timer-display" id="timerDisplay">50:00</div>
-          <div class="row" style="justify-content:center;">
-            <button class="btn" id="focusToggleBtn" onclick="toggleFocus()">Start Focus</button>
-            <button class="btn btn-ghost" onclick="openModal('addTimeModal')">+ Add Time</button>
-            <button class="btn btn-ghost" onclick="resetFocus()">Reset</button>
+        <div class="focus-top">
+          <button class="icon-btn" onclick="switchPage('home', document.querySelector('nav button[data-page=home]'))">‹</button>
+          <h2 style="font-size:17px;font-weight:800;">Deep Focus Session</h2>
+          <button class="strict-pill" onclick="openModal('strictModal')">🔒 STRICT LOCK</button>
+        </div>
+
+        <div class="dur-pills">
+          <button class="dur-pill" data-min="25" onclick="setFocusDuration(25, this)">25m</button>
+          <button class="dur-pill active" data-min="50" onclick="setFocusDuration(50, this)">50m</button>
+          <button class="dur-pill" data-min="90" onclick="setFocusDuration(90, this)">90m</button>
+          <button class="dur-pill" onclick="openModal('addTimeModal')">+</button>
+        </div>
+
+        <div class="ring-wrap">
+          <svg width="236" height="236" viewBox="0 0 236 236">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fbbf24"/>
+                <stop offset="50%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#ea580c"/>
+              </linearGradient>
+              <filter id="ringGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <circle cx="118" cy="118" r="98" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>
+            <circle id="focusRingCircle" cx="118" cy="118" r="98" fill="none" stroke="url(#ringGrad)" stroke-width="10"
+              stroke-linecap="round" stroke-dasharray="615.75" stroke-dashoffset="0"
+              transform="rotate(-90 118 118)" filter="url(#ringGlow)"/>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-time" id="timerDisplay">50:00</div>
+            <div class="muted" id="timerSubText">remaining of 50 minutes</div>
           </div>
+        </div>
+
+        <div class="task-box">
+          <span style="color:#fbbf24;">▤</span>
+          <input type="text" id="focusTaskInput" value="Physics Exam Preparation" />
+          <span style="color:var(--muted);font-size:14px;">✎</span>
+        </div>
+
+        <div class="focus-btns">
+          <button class="btn" id="focusToggleBtn" onclick="toggleFocus()">▶ Start Focus</button>
+          <button class="btn btn-ghost" onclick="openModal('addTimeModal')">+ Add Time</button>
         </div>
 
         <!-- SESSION MILESTONES -->
         <div class="card">
           <div class="row">
-            <div class="card-title" style="font-size:13px;letter-spacing:0.4px;text-transform:uppercase;">Session Milestones</div>
-            <span style="font-size:12px;font-weight:700;color:var(--accent);" id="milestonePct">0% Complete</span>
+            <div style="font-size:12px;font-weight:800;letter-spacing:0.5px;color:var(--muted);text-transform:uppercase;">Session Milestones</div>
+            <span style="font-size:12px;font-weight:700;color:#fbbf24;" id="milestonePct">0% Complete</span>
           </div>
           <div class="milestone-track">
-            <div class="milestone-node"><div class="milestone-dot">✓</div>Start</div>
-            <div class="milestone-node"><div class="milestone-dot">1</div>13m</div>
-            <div class="milestone-node"><div class="milestone-dot">2</div>25m</div>
-            <div class="milestone-node"><div class="milestone-dot">3</div>38m</div>
+            <div class="milestone-node"><div class="milestone-dot active">✓</div>Start</div>
+            <div class="milestone-node"><div class="milestone-dot" id="ms1">1</div><span id="ms1t">13m</span></div>
+            <div class="milestone-node"><div class="milestone-dot" id="ms2">2</div><span id="ms2t">25m</span></div>
+            <div class="milestone-node"><div class="milestone-dot" id="ms3">3</div><span id="ms3t">38m</span></div>
             <div class="milestone-node"><div class="milestone-dot">☕</div>Break</div>
           </div>
         </div>
 
-        <!-- DISTRACTION BLOCKER (MOVED FROM MORE PAGE — BELOW MILESTONES, ABOVE SESSION HISTORY) -->
+        <!-- DISTRACTION BLOCKER (PLACED BETWEEN MILESTONES AND HISTORY) -->
         <div class="card row" style="cursor:pointer;" onclick="openBlockerModal()">
           <div>
             <div class="card-title">Distraction Blocker</div>
@@ -420,11 +612,16 @@
           <button class="btn btn-pill" onclick="event.stopPropagation(); openBlockerModal();">Manage List ›</button>
         </div>
 
-        <!-- RECORDED SESSION HISTORY -->
+        <!-- SESSION HISTORY -->
         <div class="card">
-          <div class="row" style="margin-bottom:10px;">
+          <div class="row">
             <div class="card-title">Session History</div>
-            <span class="live-badge" id="historyCountBadge">3 Logged</span>
+            <span class="live-pill" id="historyBadge">2 Sessions • 2h 20m</span>
+          </div>
+          <div class="filter-tabs">
+            <button class="active" onclick="setHistoryFilter('today', this)">Today</button>
+            <button onclick="setHistoryFilter('week', this)">This Week</button>
+            <button onclick="setHistoryFilter('month', this)">Month</button>
           </div>
           <div id="sessionHistoryList"></div>
         </div>
@@ -436,23 +633,29 @@
           <div>
             <div style="display:flex;align-items:center;gap:8px;">
               <h2 style="font-size:20px;font-weight:800;">Streaks &amp; Leaderboard</h2>
-              <span class="live-badge">● Live</span>
+              <span class="live-pill">● Live</span>
             </div>
             <div class="muted">Track habits, automated reel limits &amp; compete live</div>
           </div>
         </div>
 
         <div class="card">
-          <div class="row" style="margin-bottom:10px;">
-            <div class="pill-toggle">
-              <button id="lbWeeklyBtn" class="active" onclick="setLbMode('weekly')">Weekly</button>
-              <button id="lbMonthlyBtn" onclick="setLbMode('monthly')">Monthly</button>
+          <div class="row">
+            <div>
+              <div class="card-title">Live Leaderboard</div>
+              <div class="muted" style="font-size:11.5px;">Weekly winners announced: Sunday 12:00 PM</div>
             </div>
-            <button class="btn btn-ghost btn-pill" onclick="alert('Ranks update automatically based on verified focus hours.')">i Ranks</button>
+            <button class="btn btn-ghost btn-pill" onclick="alert('Ranks update automatically based on verified deep focus hours.')">i Ranks</button>
           </div>
+
+          <div class="lb-toggle">
+            <button id="lbWeeklyBtn" class="active" onclick="setLbMode('weekly')">Weekly</button>
+            <button id="lbMonthlyBtn" onclick="setLbMode('monthly')">Monthly</button>
+          </div>
+
           <div id="podiumContainer" class="podium"></div>
           <div id="lbListContainer"></div>
-          <input type="text" id="lbSearch" placeholder="Search user by name or code (e.g. BLK-104)..." oninput="renderLeaderboard()" style="margin-top:6px;" />
+          <input type="text" id="lbSearch" placeholder="Search user by name or code (e.g. BLK-104)..." oninput="renderLeaderboard()" style="margin-top:4px;" />
         </div>
 
         <div class="card">
@@ -477,157 +680,86 @@
         <div class="card">
           <div class="row" style="margin-bottom:10px;">
             <div class="card-title">Habit Tracker</div>
-            <div class="muted">🔥 Linked to Home slices</div>
+            <div style="font-size:11.5px;color:#fbbf24;font-weight:600;">🔥 Linked to Home slices</div>
           </div>
           <div class="row" style="margin-bottom:12px;">
             <input type="text" id="newHabitName" placeholder="Add new habit..." />
-            <input type="number" id="newHabitDays" value="21" min="1" max="365" style="width:74px;text-align:center;" />
-            <button class="btn" onclick="addHabit()" style="white-space:nowrap;">+ Add</button>
+            <input type="number" id="newHabitDays" value="21" min="1" max="365" style="width:70px;text-align:center;" />
+            <button class="btn btn-pill" onclick="addHabit()" style="white-space:nowrap;padding:10px 14px;">+ Add</button>
           </div>
           <div id="habitList"></div>
         </div>
       </section>
 
-      <!-- MORE (DISTRACTION BLOCKER REMOVED) -->
+      <!-- MORE (NO SHIELD ICON ON BLOCK ADULT CONTENT, NO DISTRACTION BLOCKER CARD) -->
       <section id="page-more" class="page">
-        <h2 style="font-size:20px;font-weight:800;margin-bottom:12px;">More</h2>
+        <h2 style="font-size:22px;font-weight:800;margin-bottom:14px;">More</h2>
 
-        <!-- Content Blocking -->
         <div class="section-group">
-          <div class="section-banner">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            Content Blocking
+          <div class="section-banner">🌐 Content Blocking</div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Block adult content</div>
+              <div class="setting-sub">When OFF, Fap Control slice hides on Home and chart redistributes to 360°.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="adultBlockerToggle" onchange="toggleAdultBlocker(this.checked)" />
+              <span class="slider"></span>
+            </label>
           </div>
           <div class="setting-row">
-            <div class="setting-label">Block adult content</div>
-            <div class="setting-controls">
-              <label class="switch">
-                <input type="checkbox" id="adultBlockerToggle" onchange="toggleAdultBlocker(this.checked)" />
-                <span class="slider"></span>
-              </label>
-              <button class="info-btn" onclick="alert('Blocks adult websites and controls the Fap Control slice on Home.')">i</button>
+            <div>
+              <div class="setting-label">Block image &amp; video search</div>
+              <div class="setting-sub">Filters explicit image/video search results</div>
             </div>
+            <label class="switch">
+              <input type="checkbox" id="blockImgVidToggle" onchange="toggleMoreSetting('blockImgVidSearch', this.checked)" />
+              <span class="slider"></span>
+            </label>
           </div>
           <div class="setting-row">
-            <div class="setting-label">Block image &amp; video search</div>
-            <div class="setting-controls">
-              <label class="switch">
-                <input type="checkbox" id="blockImgVidToggle" onchange="toggleMoreSetting('blockImgVidSearch', this.checked)" />
-                <span class="slider"></span>
-              </label>
-              <button class="info-btn" onclick="alert('Filters out explicit image and video search results across browsers.')">i</button>
+            <div>
+              <div class="setting-label">Block YouTube Shorts</div>
+              <div class="setting-sub">Auto-redirects away from Shorts feed</div>
             </div>
+            <label class="switch">
+              <input type="checkbox" id="blockYtShortsToggle" onchange="toggleMoreSetting('blockYtShorts', this.checked)" />
+              <span class="slider"></span>
+            </label>
           </div>
           <div class="setting-row">
-            <div class="setting-label">Block Youtube Shorts</div>
-            <div class="setting-controls">
-              <label class="switch">
-                <input type="checkbox" id="blockYtShortsToggle" onchange="toggleMoreSetting('blockYtShorts', this.checked)" />
-                <span class="slider"></span>
-              </label>
-              <button class="info-btn" onclick="alert('Automatically redirects away from the YouTube Shorts feed.')">i</button>
+            <div>
+              <div class="setting-label">Block WhatsApp channels</div>
+              <div class="setting-sub">Hides Channels tab to curb mindless scrolling</div>
             </div>
-          </div>
-          <div class="setting-row">
-            <div class="setting-label">Block WhatsApp channels</div>
-            <div class="setting-controls">
-              <svg class="crown-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M2 19h20v2H2v-2zM2 6l5 4 5-6 5 6 5-4-2 11H4L2 6z"/></svg>
-              <label class="switch">
-                <input type="checkbox" id="blockWaChannelsToggle" onchange="toggleMoreSetting('blockWaChannels', this.checked)" />
-                <span class="slider"></span>
-              </label>
-              <button class="info-btn" onclick="alert('Premium: Hides WhatsApp Channels to stop mindless scrolling.')">i</button>
-            </div>
-          </div>
-          <div class="setting-row">
-            <div class="setting-label">Block Telegram search</div>
-            <div class="setting-controls">
-              <label class="switch">
-                <input type="checkbox" id="blockTgSearchToggle" onchange="toggleMoreSetting('blockTgSearch', this.checked)" />
-                <span class="slider"></span>
-              </label>
-              <button class="info-btn" onclick="alert('Blocks Telegram global search to prevent discovering NSFW/distracting channels.')">i</button>
-            </div>
+            <label class="switch">
+              <input type="checkbox" id="blockWaChannelsToggle" onchange="toggleMoreSetting('blockWaChannels', this.checked)" />
+              <span class="slider"></span>
+            </label>
           </div>
         </div>
 
-        <!-- Advanced Blocking -->
         <div class="section-group">
-          <div class="section-banner">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
-            Advanced Blocking
-          </div>
+          <div class="section-banner">⊘ Advanced Blocking</div>
           <div class="setting-row">
-            <div class="setting-label">Uninstall protection</div>
-            <div class="setting-controls">
-              <label class="switch">
-                <input type="checkbox" id="uninstallProtToggle" onchange="toggleMoreSetting('uninstallProtection', this.checked)" />
-                <span class="slider"></span>
-              </label>
-              <button class="info-btn" onclick="alert('Requires Device Admin permission to prevent easy uninstall during streaks.')">i</button>
+            <div>
+              <div class="setting-label">Uninstall protection</div>
+              <div class="setting-sub">Requires Device Admin during active streaks</div>
             </div>
-          </div>
-          <div class="setting-row">
-            <div class="setting-label">Block unsupported browsers</div>
-            <div class="setting-controls">
-              <label class="switch">
-                <input type="checkbox" id="blockUnsupBrowsersToggle" onchange="toggleMoreSetting('blockUnsupportedBrowsers', this.checked)" />
-                <span class="slider"></span>
-              </label>
-              <button class="info-btn" onclick="alert('Prevents bypassing blocks using unsupported or incognito browsers.')">i</button>
-            </div>
-          </div>
-          <div class="setting-row">
-            <div class="setting-label">Block newly installed apps</div>
-            <div class="setting-controls">
-              <svg class="crown-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M2 19h20v2H2v-2zM2 6l5 4 5-6 5 6 5-4-2 11H4L2 6z"/></svg>
-              <label class="switch">
-                <input type="checkbox" id="blockNewAppsToggle" onchange="toggleMoreSetting('blockNewApps', this.checked)" />
-                <span class="slider"></span>
-              </label>
-              <button class="info-btn" onclick="alert('Premium: Automatically blocks newly installed apps until approved.')">i</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Customize Blocked screen -->
-        <div class="section-group">
-          <div class="section-banner">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
-            Customize Blocked screen
+            <label class="switch">
+              <input type="checkbox" id="uninstallProtToggle" onchange="toggleMoreSetting('uninstallProtection', this.checked)" />
+              <span class="slider"></span>
+            </label>
           </div>
           <div class="setting-row">
             <div>
-              <div class="setting-label">Blocked screen message</div>
-              <div class="setting-sub" id="blockedMsgSub">This page is blocked.</div>
+              <div class="setting-label">Block unsupported browsers</div>
+              <div class="setting-sub">Prevents bypassing blocks via incognito browsers</div>
             </div>
-            <div class="setting-controls">
-              <svg class="crown-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M2 19h20v2H2v-2zM2 6l5 4 5-6 5 6 5-4-2 11H4L2 6z"/></svg>
-              <button class="edit-btn" aria-label="Edit message" onclick="editCustomBlocked('blockedMessage')">✎</button>
-              <button class="info-btn" onclick="alert('Premium: Customize the message displayed when a blocked page opens.')">i</button>
-            </div>
-          </div>
-          <div class="setting-row">
-            <div>
-              <div class="setting-label">Blocked screen countdown</div>
-              <div class="setting-sub" id="blockedCountdownSub">3 seconds</div>
-            </div>
-            <div class="setting-controls">
-              <svg class="crown-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M2 19h20v2H2v-2zM2 6l5 4 5-6 5 6 5-4-2 11H4L2 6z"/></svg>
-              <button class="edit-btn" aria-label="Edit countdown" onclick="editCustomBlocked('blockedCountdown')">✎</button>
-              <button class="info-btn" onclick="alert('Premium: Set how long the blocked screen waits before closing.')">i</button>
-            </div>
-          </div>
-          <div class="setting-row">
-            <div>
-              <div class="setting-label">Redirect after closing (any URL)</div>
-              <div class="setting-sub" id="redirectUrlSub">https://google.com</div>
-            </div>
-            <div class="setting-controls">
-              <svg class="crown-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M2 19h20v2H2v-2zM2 6l5 4 5-6 5 6 5-4-2 11H4L2 6z"/></svg>
-              <button class="edit-btn" aria-label="Edit redirect URL" onclick="editCustomBlocked('redirectUrl')">✎</button>
-              <button class="info-btn" onclick="alert('Premium: Choose where users are redirected after a blocked page closes.')">i</button>
-            </div>
+            <label class="switch">
+              <input type="checkbox" id="blockUnsupBrowsersToggle" onchange="toggleMoreSetting('blockUnsupportedBrowsers', this.checked)" />
+              <span class="slider"></span>
+            </label>
           </div>
         </div>
       </section>
@@ -656,26 +788,37 @@
   <!-- ADD TIME MODAL -->
   <div id="addTimeModal" class="modal-backdrop modal-center">
     <div class="modal-sheet">
-      <div class="row" style="margin-bottom:12px;">
+      <div class="row" style="margin-bottom:14px;">
         <div class="card-title">Add Extra Time</div>
         <button class="icon-btn" onclick="closeModal('addTimeModal')">✕</button>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
-        <button class="btn btn-ghost" onclick="addFocusMinutes(5)">+5 min</button>
-        <button class="btn btn-ghost" onclick="addFocusMinutes(7)">+7 min</button>
-        <button class="btn btn-ghost" onclick="addFocusMinutes(15)">+15 min</button>
+        <button class="btn btn-ghost" onclick="addFocusMinutes(5)">+5m</button>
+        <button class="btn btn-ghost" onclick="addFocusMinutes(7)">+7m</button>
+        <button class="btn btn-ghost" onclick="addFocusMinutes(15)">+15m</button>
       </div>
     </div>
   </div>
 
-  <!-- DISTRACTION BLOCKER MODAL (MATCHES APPROVED DESIGN) -->
+  <!-- STRICT LOCK ESCAPE MODAL -->
+  <div id="strictModal" class="modal-backdrop modal-center">
+    <div class="modal-sheet">
+      <div class="card-title" style="margin-bottom:8px;">Strict Lock Active</div>
+      <div class="muted" style="margin-bottom:14px;">Are you sure you want to exit? Waiting 60 seconds helps prevent impulsive breaks.</div>
+      <div class="row">
+        <button class="btn btn-ghost" style="flex:1;" onclick="closeModal('strictModal')">Stay Focused</button>
+        <button class="btn" style="flex:1;background:var(--danger);box-shadow:none;" onclick="resetFocus();closeModal('strictModal');">End Session</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISTRACTION BLOCKER MODAL -->
   <div id="blockerModal" class="modal-backdrop">
-    <div class="modal-sheet" style="padding-bottom:20px;">
+    <div class="modal-sheet">
       <button class="btn btn-ghost btn-pill" onclick="closeModal('blockerModal')" style="margin-bottom:10px;">← Back</button>
       <h2 style="font-size:21px;font-weight:800;margin-bottom:8px;">Distraction Blocker</h2>
       <div class="blocker-status-pill" id="blockerModalStatus">● Active during Focus Sessions • 5 Apps &amp; Links Restricted</div>
 
-      <!-- 1. Blocked Apps -->
       <div class="blocker-card">
         <div class="blocker-card-head">
           <div class="blocker-card-title">⊞ Blocked Apps</div>
@@ -688,7 +831,6 @@
         <div style="text-align:center;padding:10px;font-size:12px;color:var(--muted);">View all installed apps (16)</div>
       </div>
 
-      <!-- 2. Blocked Links -->
       <div class="blocker-card">
         <div class="blocker-card-head">
           <div class="blocker-card-title">🔗 Blocked Links</div>
@@ -700,7 +842,6 @@
         <div id="manualLinksList"></div>
       </div>
 
-      <!-- 3. YouTube Channel Whitelist -->
       <div class="blocker-card">
         <div class="blocker-card-head">
           <div class="blocker-card-title">▶ YouTube Channel Whitelist</div>
@@ -716,7 +857,7 @@
         <div id="ytWhitelistList"></div>
       </div>
 
-      <button class="btn" style="width:100%;padding:13px;font-size:14.5px;font-weight:700;border-radius:14px;background:linear-gradient(135deg,#f97316,#ea580c);" onclick="saveAndCloseBlocker()">Save Distraction List</button>
+      <button class="btn" style="width:100%;" onclick="saveAndCloseBlocker()">Save Distraction List</button>
     </div>
   </div>
 
@@ -729,24 +870,24 @@
         <div style="width:62px;"></div>
       </div>
       <div class="card">
-        <div class="card-title" style="margin-bottom:10px;">Daily Goals</div>
+        <div class="card-title" style="margin-bottom:10px;">⚙ Daily Goals</div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-          <div><div class="muted">Study (h)</div><input type="number" id="goalStudy" value="6" /></div>
-          <div><div class="muted">Fap (d)</div><input type="number" id="goalFap" value="30" /></div>
-          <div><div class="muted">Reels</div><input type="number" id="goalReels" value="20" /></div>
+          <div><div class="muted" style="margin-bottom:4px;">Study (h)</div><input type="number" id="goalStudy" value="6" /></div>
+          <div><div class="muted" style="margin-bottom:4px;">Fap (d)</div><input type="number" id="goalFap" value="30" /></div>
+          <div><div class="muted" style="margin-bottom:4px;">Reel Limit</div><input type="number" id="goalReels" value="20" /></div>
         </div>
       </div>
       <div class="card row">
         <div>
-          <div class="card-title">Appearance</div>
+          <div class="card-title">🖌 Appearance</div>
           <div class="muted">Obsidian Dark / Warm Ivory Day</div>
         </div>
-        <button class="btn btn-pill" onclick="toggleTheme()">Switch Theme</button>
+        <button class="btn btn-pill" onclick="toggleTheme()">Switch Theme ›</button>
       </div>
       <div class="card row">
         <div>
-          <div class="card-title">Accountability Guardian</div>
-          <div class="muted">Sarah M. • <span style="color:var(--success);">● Synced</span></div>
+          <div class="card-title">🛡 Accountability Guardian</div>
+          <div class="muted">Sarah M. • <span style="color:#34d399;">● Synced</span></div>
         </div>
         <button class="btn btn-ghost btn-pill" onclick="alert('Guardian sync active.')">Manage ›</button>
       </div>
@@ -771,7 +912,7 @@
   <!-- ACCOUNT DETAILS MODAL -->
   <div id="accountModal" class="modal-backdrop modal-center">
     <div class="modal-sheet">
-      <div class="row" style="margin-bottom:12px;">
+      <div class="row" style="margin-bottom:14px;">
         <div class="card-title">Account details</div>
         <button class="icon-btn" onclick="closeModal('accountModal')">✕</button>
       </div>
@@ -780,7 +921,7 @@
       <div class="detail-row"><span class="muted">Premium status</span><span class="clean-pill">inactive</span></div>
       <div class="detail-row"><span class="muted">Logged-in at</span><strong>18-Jul-2026 12:56:30 am</strong></div>
       <div class="detail-row"><span class="muted">App version</span><strong>1.6.0 (192)</strong></div>
-      <button class="btn btn-ghost" style="width:100%;margin-top:12px;" onclick="closeModal('accountModal')">Close</button>
+      <button class="btn btn-ghost" style="width:100%;margin-top:14px;" onclick="closeModal('accountModal')">Close</button>
     </div>
   </div>
 
@@ -788,7 +929,7 @@
   <div id="permModal" class="modal-backdrop modal-center">
     <div class="modal-sheet">
       <div class="card-title" style="margin-bottom:8px;">AccessibilityService Permission</div>
-      <div class="muted" style="margin-bottom:14px;">Allow Blockit to automatically detect and count Reels &amp; Shorts scrolls in the background. No manual taps needed.</div>
+      <div class="muted" style="margin-bottom:14px;">Allow Blockit to automatically detect and count Reels &amp; Shorts scrolls in the background.</div>
       <div class="row">
         <button class="btn btn-ghost" style="flex:1;" onclick="denyAutoTrack()">Cancel</button>
         <button class="btn" style="flex:1;" onclick="allowAutoTrack()">Allow &amp; Enable</button>
@@ -800,20 +941,17 @@
     const DEFAULT_STATE = {
       theme: 'dark',
       adultBlocker: true,
-      blockImgVidSearch: false,
+      blockImgVidSearch: true,
       blockYtShorts: true,
       blockWaChannels: false,
-      blockTgSearch: false,
       uninstallProtection: false,
       blockUnsupportedBrowsers: true,
-      blockNewApps: false,
-      blockedMessage: 'This page is blocked.',
-      blockedCountdown: '3 seconds',
-      redirectUrl: 'https://google.com',
       autoTrack: false,
       reels: 6,
       reelLimit: 20,
+      studyDone: 4.2,
       studyGoal: 6,
+      fapDays: 14,
       fapGoal: 30,
       habits: [
         { id: 1, name: 'Deep Focus', streak: 15, target: 21, done: true },
@@ -823,7 +961,7 @@
       installedApps: [
         { id: 'ig', name: 'Instagram', sub: '', color: '#e1306c', icon: 'IG', blocked: true },
         { id: 'yt', name: 'YouTube', sub: 'Restricted except Whitelist below', color: '#ff0000', icon: 'YT', blocked: true },
-        { id: 'tt', name: 'TikTok', sub: '', color: '#111827', icon: 'TT', blocked: false },
+        { id: 'tt', name: 'TikTok', sub: '', color: '#111827', icon: 'TT', blocked: true },
         { id: 'rd', name: 'Reddit', sub: '', color: '#ff4500', icon: 'RD', blocked: true }
       ],
       manualLinks: [
@@ -832,13 +970,13 @@
       ],
       ytWhitelist: [
         { name: 'MIT OpenCourseWare', handle: '@mitocw', cat: 'Educational • Science', color: '#a31f34', icon: 'MIT' },
-        { name: 'freeCodeCamp.org', handle: '@freecodecamp', cat: 'Programming • Tech', color: '#0a0a23', icon: 'fCC' },
+        { name: 'freeCodeCamp.org', handle: '@freecodecamp', cat: 'Programming • Tech', color: '#1e293b', icon: 'fCC' },
         { name: 'Huberman Lab', handle: '@hubermanlab', cat: 'Health • Focus', color: '#374151', icon: 'HL' }
       ],
       sessions: [
-        { title: 'Physics Exam Preparation', duration: '50 min', status: 'Completed', time: 'Today, 09:15 AM' },
-        { title: 'Economy Revision', duration: '25 min', status: 'Completed', time: 'Today, 07:30 AM' },
-        { title: 'Deep Reading', duration: '40 min', status: 'Completed', time: 'Yesterday' }
+        { title: 'Physics Exam Preparation', duration: '50m', status: 'Completed', time: 'Today • 4:15 PM', period: 'today' },
+        { title: 'Economics — Monetary Policy', duration: '90m', status: 'Completed', time: 'Today • 1:30 PM', period: 'today' },
+        { title: 'UPSC Current Affairs', duration: '45m', status: 'Completed', time: 'Yesterday', period: 'week' }
       ]
     };
 
@@ -851,160 +989,224 @@
     }
 
     let lbMode = 'weekly';
-    let focusSec = 3000, focusTimer = null;
+    let historyFilter = 'today';
+    let totalFocusSec = 3000;
+    let focusSec = 3000;
+    let focusTimer = null;
+    const RING_CIRC = 2 * Math.PI * 98;
 
     const LB_DATA = {
       weekly: [
-        { name: 'You (OJ)', code: 'BLK-101', hours: 58.4, badge: '+32% pace', initials: 'OJ' },
-        { name: 'Sarah M.', code: 'BLK-102', hours: 52.1, badge: '+15% pace', initials: 'SM' },
-        { name: 'Alex K.', code: 'BLK-103', hours: 49.8, badge: '+18% pace', initials: 'AK' },
-        { name: 'Marcus T.', code: 'BLK-104', hours: 47.2, status: 'On fire', color: '#34d399' },
-        { name: 'Liam Chen', code: 'BLK-105', hours: 45.0, status: '↑ Up 2', color: '#60a5fa' },
-        { name: 'Elena Rostova', code: 'BLK-106', hours: 43.8, status: 'Steady', color: '#94a3b8' },
-        { name: 'Dev Patel', code: 'BLK-107', hours: 41.2, status: 'Rising', color: '#34d399' }
+        { name: 'You (OJ)', code: 'BLK-101', hours: 58.4, pace: '+32% pace', initials: 'OJ' },
+        { name: 'Sarah M.', code: 'BLK-102', hours: 52.1, pace: '+15% pace', initials: 'SM' },
+        { name: 'Alex K.', code: 'BLK-103', hours: 49.8, pace: '+18% pace', initials: 'AK' },
+        { name: 'Marcus T.', code: 'BLK-104', hours: 47.2, status: 'On fire', color: '#34d399', initials: 'MT' },
+        { name: 'Liam Chen', code: 'BLK-105', hours: 45.0, status: '↑ Up 2', color: '#60a5fa', initials: 'LC' },
+        { name: 'Elena Rostova', code: 'BLK-106', hours: 43.8, status: 'Steady', color: '#94a3b8', initials: 'ER' },
+        { name: 'Dev Patel', code: 'BLK-107', hours: 41.2, status: 'Rising', color: '#34d399', initials: 'DP' }
       ],
       monthly: [
-        { name: 'You (OJ)', code: 'BLK-101', hours: 214.0, badge: '+28% pace', initials: 'OJ' },
-        { name: 'Sarah M.', code: 'BLK-102', hours: 198.5, badge: '+12% pace', initials: 'SM' },
-        { name: 'Marcus T.', code: 'BLK-104', hours: 185.2, badge: '+9% pace', initials: 'MT' },
-        { name: 'Alex K.', code: 'BLK-103', hours: 174.6, status: 'On fire', color: '#34d399' },
-        { name: 'Elena Rostova', code: 'BLK-106', hours: 162.1, status: 'Steady', color: '#94a3b8' },
-        { name: 'Liam Chen', code: 'BLK-105', hours: 158.4, status: '↑ Up 1', color: '#60a5fa' },
-        { name: 'Dev Patel', code: 'BLK-107', hours: 149.9, status: 'Rising', color: '#34d399' }
+        { name: 'You (OJ)', code: 'BLK-101', hours: 214.0, pace: '+28% pace', initials: 'OJ' },
+        { name: 'Sarah M.', code: 'BLK-102', hours: 198.5, pace: '+12% pace', initials: 'SM' },
+        { name: 'Marcus T.', code: 'BLK-104', hours: 185.2, pace: '+9% pace', initials: 'MT' },
+        { name: 'Alex K.', code: 'BLK-103', hours: 174.6, status: 'On fire', color: '#34d399', initials: 'AK' },
+        { name: 'Elena Rostova', code: 'BLK-106', hours: 162.1, status: 'Steady', color: '#94a3b8', initials: 'ER' },
+        { name: 'Liam Chen', code: 'BLK-105', hours: 158.4, status: '↑ Up 1', color: '#60a5fa', initials: 'LC' },
+        { name: 'Dev Patel', code: 'BLK-107', hours: 149.9, status: 'Rising', color: '#34d399', initials: 'DP' }
       ]
     };
 
     function save() { localStorage.setItem('blockit_v3', JSON.stringify(state)); }
-
-    function switchPage(page, btn) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + page).classList.add('active');
-      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      if (page === 'home') renderPolarChart();
-      if (page === 'focus') { renderBlocker(); renderSessions(); }
-      if (page === 'streaks') { renderLeaderboard(); renderAutoReels(); renderHabits(); }
-      if (page === 'more') { renderMoreSettings(); }
-    }
-
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function openBlockerModal() { renderBlocker(); openModal('blockerModal'); }
     function saveAndCloseBlocker() { save(); renderBlocker(); closeModal('blockerModal'); }
 
+    function switchPage(page, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (page === 'home') renderPolarChart();
+      if (page === 'focus') { renderBlocker(); renderSessions(); updateTimerUI(); }
+      if (page === 'streaks') { renderLeaderboard(); renderAutoReels(); renderHabits(); }
+      if (page === 'more') { renderMoreSettings(); }
+    }
+
     function toggleTheme() {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', state.theme);
-      save();
+      save(); renderPolarChart();
     }
-
     function toggleAdultBlocker(val) {
       state.adultBlocker = val;
       document.getElementById('cleanBadge').style.display = val ? 'inline-block' : 'none';
       save(); renderPolarChart();
     }
-
     function toggleMoreSetting(key, val) { state[key] = val; save(); }
-
-    function editCustomBlocked(key) {
-      const labels = {
-        blockedMessage: 'Enter blocked screen message:',
-        blockedCountdown: 'Enter countdown (e.g. 5 seconds):',
-        redirectUrl: 'Enter redirect URL after closing:'
-      };
-      const next = prompt(labels[key], state[key]);
-      if (next !== null && next.trim() !== '') {
-        state[key] = next.trim(); save(); renderMoreSettings();
-      }
-    }
-
     function renderMoreSettings() {
       document.getElementById('adultBlockerToggle').checked = !!state.adultBlocker;
       document.getElementById('blockImgVidToggle').checked = !!state.blockImgVidSearch;
       document.getElementById('blockYtShortsToggle').checked = !!state.blockYtShorts;
       document.getElementById('blockWaChannelsToggle').checked = !!state.blockWaChannels;
-      document.getElementById('blockTgSearchToggle').checked = !!state.blockTgSearch;
       document.getElementById('uninstallProtToggle').checked = !!state.uninstallProtection;
       document.getElementById('blockUnsupBrowsersToggle').checked = !!state.blockUnsupportedBrowsers;
-      document.getElementById('blockNewAppsToggle').checked = !!state.blockNewApps;
-      document.getElementById('blockedMsgSub').textContent = state.blockedMessage;
-      document.getElementById('blockedCountdownSub').textContent = state.blockedCountdown;
-      document.getElementById('redirectUrlSub').textContent = state.redirectUrl;
     }
-
     function saveGoals() {
       state.studyGoal = Number(document.getElementById('goalStudy').value) || 6;
       state.fapGoal = Number(document.getElementById('goalFap').value) || 30;
       state.reelLimit = Number(document.getElementById('goalReels').value) || 20;
-      save(); renderAutoReels(); closeModal('settingsModal');
+      save(); renderPolarChart(); renderAutoReels(); closeModal('settingsModal');
+    }
+
+    /* GLOWING 6-PETAL RADIAL SVG CHART (MATCHES 1000213712.jpg) */
+    function petalPath(cx, cy, innerR, outerR, startAngle, endAngle, cornerR) {
+      const a0 = startAngle, a1 = endAngle;
+      const x1 = cx + innerR * Math.cos(a0), y1 = cy + innerR * Math.sin(a0);
+      const x2 = cx + outerR * Math.cos(a0), y2 = cy + outerR * Math.sin(a0);
+      const x3 = cx + outerR * Math.cos(a1), y3 = cy + outerR * Math.sin(a1);
+      const x4 = cx + innerR * Math.cos(a1), y4 = cy + innerR * Math.sin(a1);
+      return `M ${x1.toFixed(1)} ${y1.toFixed(1)}
+              L ${x2.toFixed(1)} ${y2.toFixed(1)}
+              A ${outerR} ${outerR} 0 0 1 ${x3.toFixed(1)} ${y3.toFixed(1)}
+              L ${x4.toFixed(1)} ${y4.toFixed(1)}
+              A ${innerR} ${innerR} 0 0 0 ${x1.toFixed(1)} ${y1.toFixed(1)} Z`;
     }
 
     function renderPolarChart() {
       const svg = document.getElementById('polarChart');
-      const legend = document.getElementById('chartLegend');
-      const items = state.habits.map((h, i) => ({
-        label: h.name,
-        pct: Math.min(100, Math.round((h.streak / Math.max(1, h.target)) * 100)),
-        color: ['#f97316', '#38bdf8', '#34d399', '#a78bfa', '#f59e0b'][i % 5]
-      }));
-      if (state.adultBlocker) items.push({ label: 'Fap Control', pct: 47, color: '#fb7185' });
-      const cx = 170, cy = 170, maxR = 128, n = items.length;
-      const step = (Math.PI * 2) / n;
-      let html = '<circle cx="170" cy="170" r="128" fill="none" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>';
-      items.forEach((it, idx) => {
-        const r = Math.max(24, (it.pct / 100) * maxR);
-        const a0 = idx * step - Math.PI / 2;
-        const a1 = (idx + 1) * step - Math.PI / 2;
-        const x1 = cx + r * Math.cos(a0), y1 = cy + r * Math.sin(a0);
-        const x2 = cx + r * Math.cos(a1), y2 = cy + r * Math.sin(a1);
-        const large = step > Math.PI ? 1 : 0;
-        html += `<path d="M${cx},${cy} L${x1.toFixed(1)},${y1.toFixed(1)} A${r.toFixed(1)},${r.toFixed(1)} 0 ${large},1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${it.color}" fill-opacity="0.78" stroke="rgba(12,13,16,0.7)" stroke-width="2"/>`;
+      const slices = [
+        { val: `${state.studyDone}h / ${state.studyGoal}h`, label: 'Study Hours', pct: Math.min(1, state.studyDone / Math.max(1, state.studyGoal)), grad: ['#fb923c', '#c2410c'], stroke: '#fdba74' }
+      ];
+      if (state.adultBlocker) {
+        slices.push({ val: `${state.fapDays}d / ${state.fapGoal}d`, label: 'Fap Control', pct: Math.min(1, state.fapDays / Math.max(1, state.fapGoal)), grad: ['#ea580c', '#9a3412'], stroke: '#fb923c' });
+      }
+      slices.push({ val: `${state.reels} / ${state.reelLimit}`, label: 'Reel Control', pct: Math.min(1, state.reels / Math.max(1, state.reelLimit)), grad: ['#d97706', '#92400e'], stroke: '#fcd34d' });
+
+      state.habits.slice(0, 3).forEach((h, i) => {
+        const palettes = [
+          { grad: ['#f59e0b', '#b45309'], stroke: '#fde68a' },
+          { grad: ['#c2410c', '#7c2d12'], stroke: '#fdba74' },
+          { grad: ['#fbbf24', '#b45309'], stroke: '#fef08a' }
+        ];
+        slices.push({
+          val: `${h.streak}d / ${h.target}d`,
+          label: h.name,
+          pct: Math.min(1, h.streak / Math.max(1, h.target)),
+          grad: palettes[i % 3].grad,
+          stroke: palettes[i % 3].stroke
+        });
       });
-      const avg = Math.round(items.reduce((a, b) => a + b.pct, 0) / Math.max(1, items.length));
-      html += `<circle cx="${cx}" cy="${cy}" r="36" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/><text x="${cx}" y="${cy+6}" text-anchor="middle" fill="var(--text)" font-size="18" font-weight="800">${avg}%</text>`;
-      svg.innerHTML = html;
-      document.getElementById('homeScoreBadge').textContent = avg + '%';
-      legend.innerHTML = items.map(it => `<div class="legend-chip"><span class="legend-dot" style="background:${it.color}"></span>${it.label} ${it.pct}%</div>`).join('');
+
+      const cx = 170, cy = 170, innerR = 32, maxR = 148, n = slices.length;
+      const gap = 0.08;
+      const step = (Math.PI * 2) / n;
+
+      let defs = `<defs>
+        <filter id="pGlow" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>`;
+      slices.forEach((s, i) => {
+        defs += `<linearGradient id="pg${i}" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="${s.grad[0]}" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="${s.grad[1]}" stop-opacity="0.72"/>
+        </linearGradient>`;
+      });
+      defs += `</defs>`;
+
+      let body = '';
+      slices.forEach((s, i) => {
+        const a0 = i * step - Math.PI / 2 + gap / 2;
+        const a1 = (i + 1) * step - Math.PI / 2 - gap / 2;
+        const mid = (a0 + a1) / 2;
+        const fillR = innerR + Math.max(0.28, s.pct) * (maxR - innerR);
+
+        // Ghost outer petal
+        body += `<path d="${petalPath(cx, cy, innerR, maxR, a0, a1)}" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" stroke-linejoin="round"/>`;
+        // Active glowing petal
+        body += `<path d="${petalPath(cx, cy, innerR, fillR, a0, a1)}" fill="url(#pg${i})" stroke="${s.stroke}" stroke-width="1.6" stroke-linejoin="round" filter="url(#pGlow)"/>`;
+
+        const lx = cx + 92 * Math.cos(mid);
+        const ly = cy + 92 * Math.sin(mid);
+        body += `<text x="${lx.toFixed(1)}" y="${(ly - 4).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800" style="text-shadow:0 2px 6px rgba(0,0,0,0.85);">${s.val}</text>`;
+        body += `<text x="${lx.toFixed(1)}" y="${(ly + 12).toFixed(1)}" text-anchor="middle" fill="rgba(255,255,255,0.88)" font-size="11" font-weight="600" style="text-shadow:0 2px 6px rgba(0,0,0,0.85);">${s.label}</text>`;
+      });
+
+      svg.innerHTML = defs + body;
     }
 
+    /* FOCUS TIMER */
+    function setFocusDuration(mins, btn) {
+      if (focusTimer) { clearInterval(focusTimer); focusTimer = null; document.getElementById('focusToggleBtn').textContent = '▶ Start Focus'; }
+      totalFocusSec = mins * 60;
+      focusSec = totalFocusSec;
+      document.getElementById('homeDurLbl').textContent = mins;
+      document.querySelectorAll('.dur-pill[data-min]').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('ms1t').textContent = Math.round(mins * 0.25) + 'm';
+      document.getElementById('ms2t').textContent = Math.round(mins * 0.5) + 'm';
+      document.getElementById('ms3t').textContent = Math.round(mins * 0.75) + 'm';
+      updateTimerUI();
+    }
     function updateTimerUI() {
       const m = String(Math.floor(focusSec / 60)).padStart(2, '0');
       const s = String(focusSec % 60).padStart(2, '0');
       document.getElementById('timerDisplay').textContent = m + ':' + s;
+      const totalMins = Math.round(totalFocusSec / 60);
+      document.getElementById('timerSubText').textContent = `remaining of ${totalMins} minutes`;
+      const pct = Math.max(0, Math.min(1, 1 - focusSec / Math.max(1, totalFocusSec)));
+      document.getElementById('focusRingCircle').style.strokeDashoffset = (RING_CIRC * (1 - pct)).toFixed(2);
+      document.getElementById('milestonePct').textContent = Math.round(pct * 100) + '% Complete';
     }
     function toggleFocus() {
       const btn = document.getElementById('focusToggleBtn');
       if (focusTimer) {
-        clearInterval(focusTimer); focusTimer = null; btn.textContent = 'Resume Focus';
-        document.getElementById('focusStatusText').textContent = 'Paused';
+        clearInterval(focusTimer); focusTimer = null; btn.textContent = '▶ Resume';
       } else {
-        btn.textContent = 'Pause';
-        document.getElementById('focusStatusText').textContent = 'Deep focus locked';
-        focusTimer = setInterval(() => { if (focusSec > 0) focusSec--; updateTimerUI(); }, 1000);
+        btn.textContent = '❚❚ Pause';
+        focusTimer = setInterval(() => {
+          if (focusSec > 0) { focusSec--; updateTimerUI(); }
+          else { clearInterval(focusTimer); focusTimer = null; btn.textContent = '▶ Start Focus'; }
+        }, 1000);
       }
     }
-    function addFocusMinutes(mins) { focusSec += mins * 60; updateTimerUI(); closeModal('addTimeModal'); }
+    function addFocusMinutes(mins) {
+      totalFocusSec += mins * 60;
+      focusSec += mins * 60;
+      updateTimerUI();
+      closeModal('addTimeModal');
+    }
     function resetFocus() {
-      clearInterval(focusTimer); focusTimer = null; focusSec = 3000; updateTimerUI();
-      document.getElementById('focusToggleBtn').textContent = 'Start Focus';
-      document.getElementById('focusStatusText').textContent = 'Ready to lock distractions';
+      clearInterval(focusTimer); focusTimer = null;
+      focusSec = totalFocusSec;
+      document.getElementById('focusToggleBtn').textContent = '▶ Start Focus';
+      updateTimerUI();
     }
 
+    function setHistoryFilter(f, btn) {
+      historyFilter = f;
+      document.querySelectorAll('.filter-tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSessions();
+    }
     function renderSessions() {
-      document.getElementById('historyCountBadge').textContent = `${state.sessions.length} Logged`;
-      document.getElementById('sessionHistoryList').innerHTML = state.sessions.map(s => `
-        <div class="lb-row">
+      const filtered = state.sessions.filter(s => historyFilter === 'month' ? true : (historyFilter === 'week' ? true : s.period === 'today'));
+      document.getElementById('historyBadge').textContent = `${filtered.length} Sessions`;
+      document.getElementById('sessionHistoryList').innerHTML = filtered.map(s => `
+        <div class="session-item">
           <div>
             <div style="font-size:13.5px;font-weight:700;">${s.title}</div>
-            <div class="muted" style="font-size:11px;">${s.time}</div>
+            <div class="muted" style="font-size:11.5px;margin-top:2px;">${s.time}</div>
           </div>
           <div style="text-align:right;">
-            <div style="font-size:13px;font-weight:700;">${s.duration}</div>
-            <span class="status-pill" style="background:rgba(52,211,153,0.16);color:#34d399;">${s.status}</span>
+            <div style="font-size:13.5px;font-weight:800;">${s.duration}</div>
+            <span class="session-badge">${s.status}</span>
           </div>
         </div>`).join('');
     }
 
+    /* DISTRACTION BLOCKER */
     function renderBlocker() {
       const blockedApps = state.installedApps.filter(a => a.blocked).length;
       const linksCount = state.manualLinks.length;
@@ -1013,6 +1215,7 @@
 
       document.getElementById('blockedSummary').textContent = `${total} Apps & Links Restricted • ${ytCount} YouTube Channels Allowed`;
       document.getElementById('blockerModalStatus').textContent = `● Active during Focus Sessions • ${total} Apps & Links Restricted`;
+      document.getElementById('homeBlockedCount').textContent = blockedApps + 12;
       document.getElementById('appsCountChip').textContent = `${blockedApps} restricted`;
       document.getElementById('linksCountChip').textContent = `${linksCount} links`;
       document.getElementById('ytCountChip').textContent = `${ytCount} Allowed`;
@@ -1041,7 +1244,7 @@
       document.getElementById('ytWhitelistList').innerHTML = state.ytWhitelist.map((c, i) => `
         <div class="blocker-item">
           <div class="row" style="gap:10px;">
-            <div class="app-badge-icon" style="background:${c.color};border-radius:50%;font-size:10px;">${c.icon}</div>
+            <div class="app-badge-icon" style="background:${c.color};border-radius:50%;font-size:9.5px;">${c.icon}</div>
             <div>
               <div style="font-size:13px;font-weight:700;">${c.name} <span class="muted" style="font-weight:500;">${c.handle}</span></div>
               <div class="muted" style="font-size:11px;">${c.cat}</div>
@@ -1053,10 +1256,7 @@
           </div>
         </div>`).join('');
     }
-    function toggleApp(id) {
-      const a = state.installedApps.find(x => x.id === id);
-      if (a) { a.blocked = !a.blocked; save(); renderBlocker(); }
-    }
+    function toggleApp(id) { const a = state.installedApps.find(x => x.id === id); if (a) { a.blocked = !a.blocked; save(); renderBlocker(); } }
     function promptAddApp() {
       const name = prompt('Enter app name to block:');
       if (!name || !name.trim()) return;
@@ -1064,7 +1264,7 @@
       save(); renderBlocker();
     }
     function promptAddLink() {
-      const url = prompt('Enter URL or domain to block (e.g. reddit.com/r/all):');
+      const url = prompt('Enter URL or domain to block:');
       if (!url || !url.trim()) return;
       state.manualLinks.push({ url: url.trim(), type: 'URL Match' });
       save(); renderBlocker();
@@ -1079,6 +1279,7 @@
     }
     function removeChannel(i) { state.ytWhitelist.splice(i, 1); save(); renderBlocker(); }
 
+    /* LEADERBOARD (FIXED CROWN SLOT — NEVER OVERLAPS) */
     function setLbMode(m) {
       lbMode = m;
       document.getElementById('lbWeeklyBtn').classList.toggle('active', m === 'weekly');
@@ -1090,43 +1291,59 @@
       const q = (document.getElementById('lbSearch').value || '').toLowerCase();
       const [first, second, third] = list;
       document.getElementById('podiumContainer').innerHTML = `
-        <div class="podium-card silver">
-          <div class="avatar-circle" style="background:var(--silver);">${second.initials}</div>
-          <span class="rank-tag" style="background:rgba(203,213,225,0.2);color:var(--silver);">2nd</span>
-          <div style="font-size:12.5px;font-weight:700;">${second.name}</div>
-          <div class="muted" style="font-size:10px;">${second.code}</div>
-          <div style="font-size:15px;font-weight:800;margin-top:4px;">${second.hours}h</div>
+        <div class="podium-col">
+          <div class="crown-slot"></div>
+          <div class="podium-avatar" style="background:#64748b;">${second.initials}</div>
+          <div class="podium-box silver">
+            <span class="rank-chip" style="background:rgba(203,213,225,0.22);color:#e2e8f0;">2nd</span>
+            <div style="font-size:12.5px;font-weight:700;">${second.name}</div>
+            <div class="muted" style="font-size:10px;">${second.code}</div>
+            <div style="font-size:15px;font-weight:800;margin-top:4px;">${second.hours}h</div>
+            <div class="muted" style="font-size:10px;margin-top:2px;">${second.pace}</div>
+          </div>
         </div>
-        <div class="podium-card gold">
-          <div class="avatar-circle" style="background:var(--gold);">👑</div>
-          <span class="rank-tag" style="background:rgba(245,185,66,0.22);color:var(--gold);">1st</span>
-          <div style="font-size:13px;font-weight:800;">${first.name}</div>
-          <div class="muted" style="font-size:10px;">${first.code}</div>
-          <div style="font-size:17px;font-weight:800;color:var(--gold);margin-top:4px;">${first.hours}h</div>
+        <div class="podium-col">
+          <div class="crown-slot">👑</div>
+          <div class="podium-avatar" style="background:linear-gradient(135deg,#fbbf24,#d97706);box-shadow:0 0 16px rgba(245,185,66,0.55);">${first.initials}</div>
+          <div class="podium-box gold">
+            <span class="rank-chip" style="background:rgba(245,185,66,0.25);color:#fde68a;">1st</span>
+            <div style="font-size:13px;font-weight:800;">${first.name}</div>
+            <div class="muted" style="font-size:10px;">${first.code}</div>
+            <div style="font-size:17px;font-weight:800;color:#fbbf24;margin-top:4px;">${first.hours}h</div>
+            <div class="muted" style="font-size:10px;margin-top:2px;">${first.pace}</div>
+          </div>
         </div>
-        <div class="podium-card bronze">
-          <div class="avatar-circle" style="background:var(--bronze);">${third.initials}</div>
-          <span class="rank-tag" style="background:rgba(217,119,69,0.22);color:var(--bronze);">3rd</span>
-          <div style="font-size:12.5px;font-weight:700;">${third.name}</div>
-          <div class="muted" style="font-size:10px;">${third.code}</div>
-          <div style="font-size:15px;font-weight:800;margin-top:4px;">${third.hours}h</div>
+        <div class="podium-col">
+          <div class="crown-slot"></div>
+          <div class="podium-avatar" style="background:#b45309;">${third.initials}</div>
+          <div class="podium-box bronze">
+            <span class="rank-chip" style="background:rgba(217,119,69,0.25);color:#fed7aa;">3rd</span>
+            <div style="font-size:12.5px;font-weight:700;">${third.name}</div>
+            <div class="muted" style="font-size:10px;">${third.code}</div>
+            <div style="font-size:15px;font-weight:800;margin-top:4px;">${third.hours}h</div>
+            <div class="muted" style="font-size:10px;margin-top:2px;">${third.pace}</div>
+          </div>
         </div>`;
+
       const rest = list.slice(3).filter(u => u.name.toLowerCase().includes(q) || u.code.toLowerCase().includes(q));
       document.getElementById('lbListContainer').innerHTML = rest.map((u, idx) => `
         <div class="lb-row">
-          <div class="row">
-            <strong class="muted" style="width:16px;">${idx + 4}</strong>
+          <div class="row" style="gap:10px;">
+            <strong class="muted" style="width:14px;">${idx + 4}</strong>
+            <div class="lb-av">${u.initials}</div>
             <div>
               <div style="font-size:13.5px;font-weight:700;">${u.name}</div>
               <div class="muted" style="font-size:11px;">${u.code}</div>
             </div>
           </div>
           <div style="text-align:right;">
-            <div style="font-size:13.5px;font-weight:700;">${u.hours}h</div>
-            <span class="status-pill" style="background:${u.color}22;color:${u.color};">${u.status}</span>
+            <div style="font-size:13.5px;font-weight:800;">${u.hours}h</div>
+            <span style="font-size:10.5px;font-weight:700;color:${u.color};">${u.status}</span>
           </div>
         </div>`).join('');
     }
+
+    /* AUTO REELS & HABITS */
     function handleAutoTrackToggle(el) {
       if (el.checked) { el.checked = false; openModal('permModal'); }
       else { state.autoTrack = false; save(); renderAutoReels(); }
@@ -1151,11 +1368,11 @@
           <div style="flex:1;">
             <div class="row">
               <strong style="font-size:13.5px;">${h.name}</strong>
-              <span class="muted">🔥 ${h.streak}d / ${h.target}d (${pct}%)</span>
+              <span class="muted" style="font-size:11.5px;">🔥 ${h.streak}d / ${h.target}d (${pct}%)</span>
             </div>
             <div class="progress-track" style="margin:6px 0 0;height:5px;"><div class="progress-fill" style="width:${pct}%"></div></div>
           </div>
-          <button class="del-btn" aria-label="Delete" onclick="deleteHabit(${h.id})">×</button>
+          <button class="del-btn" onclick="deleteHabit(${h.id})">×</button>
         </div>`;
       }).join('');
     }
@@ -1180,6 +1397,7 @@
       document.getElementById('goalFap').value = state.fapGoal;
       document.getElementById('goalReels').value = state.reelLimit;
       renderPolarChart();
+      updateTimerUI();
       renderSessions();
       renderLeaderboard();
       renderAutoReels();
