@@ -696,6 +696,236 @@
       box-shadow: 0 0 10px rgba(16, 185, 129, 0.12);
     }
 
+  
+    /* === SURGICAL STREAK PAGE DESIGN (EXACT MATCH TO REFERENCE) === */
+    #page-streaks .live-pill-ref {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; color: #ff9a3c;
+      background: rgba(255, 138, 30, 0.14);
+      border: 1px solid rgba(255, 138, 30, 0.3);
+    }
+    #page-streaks .live-dot-ref {
+      width: 6px; height: 6px; border-radius: 50%; background: #ff8a1e;
+      box-shadow: 0 0 8px #ff8a1e;
+    }
+
+    /* 1. Leaderboard Card & Toggle */
+    #page-streaks .lb-card-ref {
+      background: linear-gradient(180deg, #16181e 0%, #111318 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px; padding: 14px;
+    }
+    #page-streaks .lb-toggle-ref {
+      display: inline-flex; background: #0c0d11; padding: 3px; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    #page-streaks .lb-toggle-ref button {
+      border: none; background: transparent; color: #9ca3af;
+      font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 8px; cursor: pointer;
+    }
+    #page-streaks .lb-toggle-ref button.active {
+      background: linear-gradient(135deg, #ff8a1e, #ea580c);
+      color: #fff; font-weight: 700;
+      box-shadow: 0 2px 10px rgba(255, 138, 30, 0.35);
+    }
+    #page-streaks .ranks-info-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1; font-size: 11.5px; font-weight: 600;
+      padding: 5px 11px; border-radius: 999px; cursor: pointer;
+    }
+    #page-streaks .info-circle-i {
+      width: 15px; height: 15px; border-radius: 50%;
+      background: #9ca3af; color: #111; font-size: 10px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; font-style: italic;
+    }
+
+    /* Podium */
+    #page-streaks .podium-ref {
+      display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 8px;
+      align-items: end; margin: 10px 0 14px;
+    }
+    #page-streaks .podium-col-ref {
+      display: flex; flex-direction: column; align-items: center; position: relative;
+    }
+    #page-streaks .crown-slot-ref {
+      font-size: 20px; line-height: 1; margin-bottom: 4px;
+      filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.6));
+    }
+    #page-streaks .podium-av-ref {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 15px; color: #fff;
+      position: relative; z-index: 2; margin-bottom: -18px;
+      border: 2px solid rgba(255,255,255,0.28);
+    }
+    #page-streaks .podium-av-ref.gold-av {
+      width: 50px; height: 50px; font-size: 17px; margin-bottom: -20px;
+      background: linear-gradient(135deg, #fde047, #d97706);
+      border-color: #fef08a; box-shadow: 0 0 22px rgba(250, 204, 21, 0.45);
+    }
+    #page-streaks .podium-av-ref.silver-av {
+      background: linear-gradient(135deg, #cbd5e1, #475569);
+      border-color: #e2e8f0;
+    }
+    #page-streaks .podium-av-ref.bronze-av {
+      background: linear-gradient(135deg, #fb923c, #9a3412);
+      border-color: #fdba74;
+    }
+    #page-streaks .podium-box-ref {
+      width: 100%; border-radius: 14px; padding: 24px 6px 12px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    #page-streaks .podium-box-ref.silver-box {
+      background: linear-gradient(180deg, rgba(148, 163, 184, 0.16) 0%, rgba(30, 41, 59, 0.45) 100%);
+      border: 1px solid rgba(203, 213, 225, 0.3);
+    }
+    #page-streaks .podium-box-ref.gold-box {
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.22) 0%, rgba(120, 53, 15, 0.25) 100%);
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.14);
+      padding-top: 28px; padding-bottom: 14px;
+    }
+    #page-streaks .podium-box-ref.bronze-box {
+      background: linear-gradient(180deg, rgba(234, 88, 12, 0.18) 0%, rgba(67, 20, 7, 0.38) 100%);
+      border: 1px solid rgba(251, 146, 60, 0.35);
+    }
+    #page-streaks .podium-rank-pill {
+      display: inline-block; font-size: 10px; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px; margin-bottom: 5px;
+    }
+    #page-streaks .podium-pace-pill {
+      display: inline-block; font-size: 10px; font-weight: 600;
+      padding: 2px 8px; border-radius: 999px; margin-top: 6px;
+    }
+
+    /* 2. Leaderboard List */
+    #page-streaks .lb-list-ref { display: flex; flex-direction: column; }
+    #page-streaks .lb-row-ref {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    #page-streaks .lb-row-ref:last-child { border-bottom: none; }
+    #page-streaks .lb-av-ref {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 1px solid rgba(255, 138, 30, 0.45);
+      background: rgba(255, 138, 30, 0.12);
+      color: #fdba74; font-size: 10.5px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #page-streaks .lb-status-pill {
+      font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      min-width: 54px; text-align: center;
+    }
+
+    /* 3. Search Bar */
+    #page-streaks .lb-search-wrap {
+      position: relative; margin-top: 10px;
+    }
+    #page-streaks .lb-search-icon {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      color: #64748b; pointer-events: none;
+    }
+    #page-streaks .lb-search-input {
+      width: 100%; background: #0d0f14; border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px; padding: 10px 12px 10px 36px;
+      font-size: 12.5px; color: #f1f5f9; outline: none;
+    }
+    #page-streaks .lb-search-input:focus {
+      border-color: rgba(255, 138, 30, 0.5);
+    }
+
+    /* 4. Shorts & Reels Auto-Counter Banner */
+    #page-streaks .reel-card-ref {
+      background: linear-gradient(145deg, rgba(40, 28, 18, 0.65), rgba(18, 20, 26, 0.96));
+      border: 1px solid rgba(255, 138, 30, 0.28);
+      border-radius: 18px; padding: 15px;
+      box-shadow: inset 0 1px 0 rgba(255, 180, 90, 0.08);
+    }
+    #page-streaks .reel-icon-box {
+      width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255, 138, 30, 0.14);
+      border: 1px solid rgba(255, 138, 30, 0.35);
+    }
+    #page-streaks .reel-track-ref {
+      height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.09);
+      margin-top: 8px; overflow: hidden;
+    }
+    #page-streaks .reel-fill-ref {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #ff8a1e, #fbbf24);
+      box-shadow: 0 0 10px rgba(255, 138, 30, 0.45);
+    }
+    #page-streaks .reel-footer-note {
+      display: flex; align-items: center; gap: 6px;
+      margin-top: 12px; padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 11px; color: #9ca3af;
+    }
+
+    /* 5. Habit Tracker Card */
+    #page-streaks .habit-card-ref {
+      background: linear-gradient(180deg, #16181e 0%, #111318 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px; padding: 15px;
+    }
+    #page-streaks .habit-input-row {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+    }
+    #page-streaks .habit-name-input {
+      flex: 1; min-width: 0; background: #0d0f14;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px; padding: 9px 12px; font-size: 12.5px; color: #f1f5f9;
+    }
+    #page-streaks .habit-days-box {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #0d0f14; border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px; padding: 8px 9px; font-size: 12px; color: #cbd5e1;
+      flex-shrink: 0;
+    }
+    #page-streaks .habit-days-box input {
+      width: 28px; background: transparent; border: none; color: #f8fafc;
+      font-weight: 700; font-size: 12px; text-align: center; padding: 0; outline: none;
+    }
+    #page-streaks .habit-add-btn {
+      background: linear-gradient(135deg, #ff9a3c, #ea580c);
+      color: #fff; border: none; border-radius: 10px;
+      padding: 9px 14px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      box-shadow: 0 3px 12px rgba(255, 138, 30, 0.3);
+    }
+    #page-streaks .habit-list-ref { display: flex; flex-direction: column; gap: 10px; }
+    #page-streaks .habit-row-ref {
+      display: flex; align-items: center; gap: 11px;
+      padding: 11px 12px; border-radius: 13px;
+      background: linear-gradient(90deg, rgba(255, 138, 30, 0.08) 0%, rgba(20, 22, 28, 0.96) 100%);
+      border: 1px solid rgba(255, 138, 30, 0.22);
+    }
+    #page-streaks .habit-row-ref.done-row {
+      background: linear-gradient(90deg, rgba(255, 138, 30, 0.16) 0%, rgba(30, 22, 16, 0.96) 100%);
+      border-color: rgba(255, 138, 30, 0.42);
+    }
+    #page-streaks .habit-check-ref {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      border: 1.8px solid rgba(255, 255, 255, 0.25); background: transparent;
+      color: #fff; font-size: 12px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #page-streaks .habit-check-ref.done {
+      background: linear-gradient(135deg, #ff9a3c, #ea580c);
+      border-color: #fb923c;
+      box-shadow: 0 0 10px rgba(255, 138, 30, 0.5);
+    }
+    #page-streaks .habit-del-ref {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      background: rgba(248, 113, 113, 0.08);
+      color: #fca5a5; font-size: 14px; line-height: 1; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+
   </style>
 </head>
 <body>
@@ -832,65 +1062,96 @@
 
       <!-- STREAKS & LEADERBOARD -->
       <section id="page-streaks" class="page">
-        <div class="row" style="margin-bottom:12px;">
+        <div class="row" style="margin-bottom:14px;">
           <div>
             <div style="display:flex;align-items:center;gap:8px;">
-              <h2 style="font-size:20px;font-weight:800;">Streaks &amp; Leaderboard</h2>
-              <span class="live-pill">● Live</span>
+              <h2 style="font-size:21px;font-weight:800;letter-spacing:-0.02em;color:#f8fafc;">Streaks &amp; Leaderboard</h2>
+              <span class="live-pill-ref"><span class="live-dot-ref"></span>Live</span>
             </div>
-            <div class="muted">Track habits, automated reel limits &amp; compete live</div>
+            <div class="muted" style="font-size:12.5px;margin-top:2px;">Track habits, automated reel limits &amp; compete live</div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="row">
+        <!-- 1, 2, 3: LIVE LEADERBOARD CARD -->
+        <div class="card lb-card-ref">
+          <div class="row" style="margin-bottom:14px;">
+            <div class="lb-toggle-ref">
+              <button id="lbWeeklyBtn" class="active" onclick="setLbMode('weekly')">Weekly</button>
+              <button id="lbMonthlyBtn" onclick="setLbMode('monthly')">Monthly</button>
+            </div>
+            <button class="ranks-info-btn" onclick="alert('Ranks update automatically based on verified deep focus hours.')">
+              <span class="info-circle-i">i</span> Ranks
+            </button>
+          </div>
+
+          <div id="podiumContainer" class="podium-ref"></div>
+          <div id="lbListContainer" class="lb-list-ref"></div>
+
+          <div class="lb-search-wrap">
+            <svg class="lb-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="lbSearch" class="lb-search-input" placeholder="Search user by name or code (e.g. BLK-104)..." oninput="renderLeaderboard()" />
+          </div>
+        </div>
+
+        <!-- 4: SHORTS & REELS AUTO-COUNTER BANNER -->
+        <div class="card reel-card-ref">
+          <div class="row" style="align-items:center;gap:12px;">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+              <div class="reel-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff9a3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="#ff9a3c" stroke="none"/></svg>
+              </div>
+              <div style="min-width:0;">
+                <div class="card-title" style="font-size:14.5px;font-weight:700;color:#f8fafc;">Shorts &amp; Reels Auto-Counter</div>
+                <div class="muted" style="font-size:11.5px;color:#9ca3af;margin-top:2px;">AccessibilityService</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+              <div style="text-align:right;line-height:1.25;">
+                <div style="font-size:11.5px;font-weight:600;color:#f1f5f9;">Auto-Track</div>
+                <div id="autoReelSub" style="font-size:10.5px;font-weight:600;color:#34d399;white-space:nowrap;">● Auto-Counting Active</div>
+              </div>
+              <label class="switch switch-ref">
+                <input type="checkbox" id="autoTrackToggle" onchange="handleAutoTrackToggle(this)" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:16px;align-items:baseline;">
             <div>
-              <div class="card-title">Live Leaderboard</div>
-              <div class="muted" style="font-size:11.5px;">Weekly winners announced: Sunday 12:00 PM</div>
+              <span id="reelCount" style="font-size:28px;font-weight:800;color:#f8fafc;letter-spacing:-0.02em;">6</span>
+              <span style="font-size:14px;color:#9ca3af;font-weight:500;"> / <span id="reelLimitLbl">20</span></span>
             </div>
-            <button class="btn btn-ghost btn-pill" onclick="alert('Ranks update automatically based on verified deep focus hours.')">i Ranks</button>
+            <div style="font-size:11.5px;color:#9ca3af;">Reels Watched Today</div>
           </div>
 
-          <div class="lb-toggle">
-            <button id="lbWeeklyBtn" class="active" onclick="setLbMode('weekly')">Weekly</button>
-            <button id="lbMonthlyBtn" onclick="setLbMode('monthly')">Monthly</button>
+          <div class="progress-track reel-track-ref">
+            <div id="reelProgressFill" class="progress-fill reel-fill-ref" style="width:30%;"></div>
           </div>
+          <div id="reelRemainingTxt" style="font-size:11.5px;color:#9ca3af;margin-top:8px;">14 Reels remaining before daily limit • Safe Zone</div>
 
-          <div id="podiumContainer" class="podium"></div>
-          <div id="lbListContainer"></div>
-          <input type="text" id="lbSearch" placeholder="Search user by name or code (e.g. BLK-104)..." oninput="renderLeaderboard()" style="margin-top:4px;" />
+          <div class="reel-footer-note">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#d97706" stroke="none"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6z"/></svg>
+            <span>Accessibility Service armed • Tracking scrolling &amp; view limits in background automatically.</span>
+          </div>
         </div>
 
-        <div class="card">
-          <div class="row">
-            <div>
-              <div class="card-title">Shorts &amp; Reels Auto-Counter</div>
-              <div class="muted" id="autoReelSub">AccessibilityService • Auto-Tracking Off</div>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="autoTrackToggle" onchange="handleAutoTrackToggle(this)" />
-              <span class="slider"></span>
-            </label>
-          </div>
-          <div class="row" style="margin-top:12px;align-items:baseline;">
-            <div><span id="reelCount" style="font-size:26px;font-weight:800;">6</span> <span class="muted">/ <span id="reelLimitLbl">20</span></span></div>
-            <div class="muted">Reels Watched Today</div>
-          </div>
-          <div class="progress-track"><div id="reelProgressFill" class="progress-fill" style="width:30%;"></div></div>
-          <div class="muted" id="reelRemainingTxt">14 Reels remaining before daily limit • Safe Zone</div>
-        </div>
-
-        <div class="card">
-          <div class="row" style="margin-bottom:10px;">
-            <div class="card-title">Habit Tracker</div>
-            <div style="font-size:11.5px;color:#fbbf24;font-weight:600;">🔥 Linked to Home slices</div>
-          </div>
+        <!-- 5: HABIT TRACKER SECTION -->
+        <div class="card habit-card-ref">
           <div class="row" style="margin-bottom:12px;">
-            <input type="text" id="newHabitName" placeholder="Add new habit..." />
-            <input type="number" id="newHabitDays" value="21" min="1" max="365" style="width:70px;text-align:center;" />
-            <button class="btn btn-pill" onclick="addHabit()" style="white-space:nowrap;padding:10px 14px;">+ Add</button>
+            <div class="card-title" style="font-size:15px;font-weight:700;color:#f8fafc;">Habit Tracker</div>
+            <div style="font-size:11.5px;color:#cbd5e1;font-weight:500;display:flex;align-items:center;gap:4px;"><span>🔥</span>Linked to Home slices</div>
           </div>
-          <div id="habitList"></div>
+          <div class="habit-input-row">
+            <input type="text" id="newHabitName" class="habit-name-input" placeholder="Add new habit..." />
+            <div class="habit-days-box">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <input type="number" id="newHabitDays" value="21" min="1" max="365" />
+              <span>Days</span>
+            </div>
+            <button class="habit-add-btn" onclick="addHabit()">+ Add</button>
+          </div>
+          <div id="habitList" class="habit-list-ref"></div>
         </div>
       </section>
 
@@ -1757,59 +2018,60 @@
       const q = (document.getElementById('lbSearch').value || '').toLowerCase();
       const [first, second, third] = list;
       document.getElementById('podiumContainer').innerHTML = `
-        <div class="podium-col">
-          <div class="crown-slot"></div>
-          <div class="podium-avatar" style="background:#64748b;">${second.initials}</div>
-          <div class="podium-box silver">
-            <span class="rank-chip" style="background:rgba(203,213,225,0.22);color:#e2e8f0;">2nd</span>
-            <div style="font-size:12.5px;font-weight:700;">${second.name}</div>
-            <div class="muted" style="font-size:10px;">${second.code}</div>
-            <div style="font-size:15px;font-weight:800;margin-top:4px;">${second.hours}h</div>
-            <div class="muted" style="font-size:10px;margin-top:2px;">${second.pace}</div>
+        <div class="podium-col-ref">
+          <div class="podium-av-ref silver-av">${second.initials}</div>
+          <div class="podium-box-ref silver-box">
+            <span class="podium-rank-pill" style="background:rgba(226,232,240,0.9);color:#0f172a;">2nd</span>
+            <div style="font-size:12.5px;font-weight:700;color:#f8fafc;">${second.name}</div>
+            <div style="font-size:10px;color:#94a3b8;">${second.code}</div>
+            <div style="font-size:16px;font-weight:800;color:#f8fafc;margin-top:5px;">${second.hours}h</div>
+            <span class="podium-pace-pill" style="background:rgba(148,163,184,0.2);color:#cbd5e1;">${second.pace}</span>
           </div>
         </div>
-        <div class="podium-col">
-          <div class="crown-slot">👑</div>
-          <div class="podium-avatar" style="background:linear-gradient(135deg,#fbbf24,#d97706);box-shadow:0 0 16px rgba(245,185,66,0.55);">${first.initials}</div>
-          <div class="podium-box gold">
-            <span class="rank-chip" style="background:rgba(245,185,66,0.25);color:#fde68a;">1st</span>
-            <div style="font-size:13px;font-weight:800;">${first.name}</div>
-            <div class="muted" style="font-size:10px;">${first.code}</div>
-            <div style="font-size:17px;font-weight:800;color:#fbbf24;margin-top:4px;">${first.hours}h</div>
-            <div class="muted" style="font-size:10px;margin-top:2px;">${first.pace}</div>
+        <div class="podium-col-ref">
+          <div class="crown-slot-ref">👑</div>
+          <div class="podium-av-ref gold-av">${first.initials}</div>
+          <div class="podium-box-ref gold-box">
+            <span class="podium-rank-pill" style="background:#fde047;color:#422006;">1st</span>
+            <div style="font-size:13px;font-weight:800;color:#fef9c3;">${first.name}</div>
+            <div style="font-size:10px;color:#fde68a;opacity:0.85;">${first.code}</div>
+            <div style="font-size:19px;font-weight:800;color:#fbbf24;margin-top:5px;">${first.hours}h</div>
+            <span class="podium-pace-pill" style="background:rgba(250,204,21,0.22);color:#fde68a;">${first.pace}</span>
           </div>
         </div>
-        <div class="podium-col">
-          <div class="crown-slot"></div>
-          <div class="podium-avatar" style="background:#b45309;">${third.initials}</div>
-          <div class="podium-box bronze">
-            <span class="rank-chip" style="background:rgba(217,119,69,0.25);color:#fed7aa;">3rd</span>
-            <div style="font-size:12.5px;font-weight:700;">${third.name}</div>
-            <div class="muted" style="font-size:10px;">${third.code}</div>
-            <div style="font-size:15px;font-weight:800;margin-top:4px;">${third.hours}h</div>
-            <div class="muted" style="font-size:10px;margin-top:2px;">${third.pace}</div>
+        <div class="podium-col-ref">
+          <div class="podium-av-ref bronze-av">${third.initials}</div>
+          <div class="podium-box-ref bronze-box">
+            <span class="podium-rank-pill" style="background:#fdba74;color:#431407;">3rd</span>
+            <div style="font-size:12.5px;font-weight:700;color:#f8fafc;">${third.name}</div>
+            <div style="font-size:10px;color:#cbd5e1;opacity:0.8;">${third.code}</div>
+            <div style="font-size:16px;font-weight:800;color:#fed7aa;margin-top:5px;">${third.hours}h</div>
+            <span class="podium-pace-pill" style="background:rgba(251,146,60,0.22);color:#fed7aa;">${third.pace}</span>
           </div>
         </div>`;
 
       const rest = list.slice(3).filter(u => u.name.toLowerCase().includes(q) || u.code.toLowerCase().includes(q));
-      document.getElementById('lbListContainer').innerHTML = rest.map((u, idx) => `
-        <div class="lb-row">
-          <div class="row" style="gap:10px;">
-            <strong class="muted" style="width:14px;">${idx + 4}</strong>
-            <div class="lb-av">${u.initials}</div>
-            <div>
-              <div style="font-size:13.5px;font-weight:700;">${u.name}</div>
-              <div class="muted" style="font-size:11px;">${u.code}</div>
-            </div>
+      document.getElementById('lbListContainer').innerHTML = rest.map((u, idx) => {
+        const bg = u.status.toLowerCase().includes('up') ? 'rgba(59,130,246,0.18)'
+          : u.status.toLowerCase().includes('steady') ? 'rgba(148,163,184,0.18)'
+          : 'rgba(16,185,129,0.16)';
+        const col = u.status.toLowerCase().includes('up') ? '#60a5fa'
+          : u.status.toLowerCase().includes('steady') ? '#cbd5e1'
+          : '#34d399';
+        return `
+        <div class="lb-row-ref">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <strong style="width:14px;font-size:12.5px;color:#94a3b8;">${idx + 4}</strong>
+            <div class="lb-av-ref">${u.initials}</div>
+            <div style="font-size:13px;font-weight:700;color:#f1f5f9;">${u.name} <span style="font-weight:500;color:#64748b;font-size:11.5px;">• ${u.code}</span></div>
           </div>
-          <div style="text-align:right;">
-            <div style="font-size:13.5px;font-weight:800;">${u.hours}h</div>
-            <span style="font-size:10.5px;font-weight:700;color:${u.color};">${u.status}</span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="font-size:13px;font-weight:700;color:#f8fafc;">${u.hours}h</div>
+            <span class="lb-status-pill" style="background:${bg};color:${col};">${u.status}</span>
           </div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     }
-
-    /* AUTO REELS & HABITS */
     function handleAutoTrackToggle(el) {
       if (el.checked) { el.checked = false; openModal('permModal'); }
       else { state.autoTrack = false; save(); renderAutoReels(); }
@@ -1818,7 +2080,7 @@
     function denyAutoTrack() { state.autoTrack = false; closeModal('permModal'); renderAutoReels(); }
     function renderAutoReels() {
       document.getElementById('autoTrackToggle').checked = state.autoTrack;
-      document.getElementById('autoReelSub').textContent = state.autoTrack ? 'AccessibilityService • Auto-Counting Active' : 'AccessibilityService • Auto-Tracking Off';
+      document.getElementById('autoReelSub').textContent = state.autoTrack ? '● Auto-Counting Active' : '● Auto-Tracking Off';
       document.getElementById('reelCount').textContent = state.reels;
       document.getElementById('reelLimitLbl').textContent = state.reelLimit;
       const pct = Math.min(100, Math.round((state.reels / Math.max(1, state.reelLimit)) * 100));
@@ -1829,16 +2091,16 @@
     function renderHabits() {
       document.getElementById('habitList').innerHTML = state.habits.map(h => {
         const pct = Math.min(100, Math.round((h.streak / Math.max(1, h.target)) * 100));
-        return `<div class="habit-row">
-          <button class="habit-check ${h.done ? 'done' : ''}" onclick="toggleHabit(${h.id})">${h.done ? '✓' : ''}</button>
-          <div style="flex:1;">
-            <div class="row">
-              <strong style="font-size:13.5px;">${h.name}</strong>
-              <span class="muted" style="font-size:11.5px;">🔥 ${h.streak}d / ${h.target}d (${pct}%)</span>
+        return `<div class="habit-row-ref ${h.done ? 'done-row' : ''}">
+          <button class="habit-check-ref ${h.done ? 'done' : ''}" onclick="toggleHabit(${h.id})">${h.done ? '✓' : ''}</button>
+          <div style="flex:1;min-width:0;">
+            <div class="row" style="align-items:center;">
+              <strong style="font-size:13.5px;color:#f8fafc;">${h.name}</strong>
+              <span style="font-size:11.5px;font-weight:700;color:#fb923c;">🔥 ${h.streak}d / ${h.target}d <span style="color:#9ca3af;font-weight:500;">(${pct}%)</span></span>
             </div>
-            <div class="progress-track" style="margin:6px 0 0;height:5px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <div class="progress-track" style="margin:7px 0 0;height:5px;background:rgba(255,255,255,0.08);"><div class="progress-fill" style="width:${pct}%;background:linear-gradient(90deg,#ff8a1e,#fbbf24);"></div></div>
           </div>
-          <button class="del-btn" onclick="deleteHabit(${h.id})">×</button>
+          <button class="habit-del-ref" onclick="deleteHabit(${h.id})">×</button>
         </div>`;
       }).join('');
     }
