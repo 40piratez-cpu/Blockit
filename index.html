@@ -1371,6 +1371,159 @@
       from { opacity: 0; transform: translateY(-6px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
+
+    /* === SURGICAL v21: PREMIUM SETTINGS PAGE REDESIGN === */
+    .settings-v21 {
+      background: #0d1117 !important;
+      border-top: 1px solid rgba(255,255,255,0.08) !important;
+      padding: 18px 16px 24px !important;
+    }
+    .settings-v21-header {
+      margin-bottom: 18px !important;
+      padding-bottom: 14px !important;
+      border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+    }
+    .settings-v21-close {
+      background: rgba(255,255,255,0.05) !important;
+      border: 1px solid rgba(255,255,255,0.12) !important;
+      color: #e2e8f0 !important;
+      font-size: 13px !important;
+      padding: 7px 14px !important;
+    }
+    .settings-v21-title {
+      font-size: 20px !important;
+      font-weight: 700 !important;
+      color: #ffffff !important;
+      letter-spacing: -0.3px !important;
+    }
+    .settings-v21-card {
+      background: rgba(20, 25, 34, 0.88) !important;
+      border: 1px solid rgba(255, 255, 255, 0.09) !important;
+      border-radius: 16px !important;
+      padding: 15px 16px !important;
+      margin-bottom: 12px !important;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
+    }
+    .settings-v21-card-head {
+      display: flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      font-size: 15.5px !important;
+      font-weight: 700 !important;
+      color: #f8fafc !important;
+    }
+    .settings-v21-card-title {
+      font-size: 15.5px !important;
+      font-weight: 700 !important;
+      color: #f8fafc !important;
+    }
+    .s21-icon {
+      width: 17px !important;
+      height: 17px !important;
+      color: #94a3b8 !important;
+      flex-shrink: 0 !important;
+    }
+    .settings-v21-logout .s21-icon {
+      color: #f87171 !important;
+    }
+    .s21-sub {
+      font-size: 13px !important;
+      margin-top: 3px !important;
+      color: #94a3b8 !important;
+    }
+    .settings-v21-goals-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 10px !important;
+      margin-top: 12px !important;
+    }
+    .s21-goal-label {
+      font-size: 12px !important;
+      font-weight: 500 !important;
+      color: #94a3b8 !important;
+      margin-bottom: 6px !important;
+    }
+    .s21-input-wrap {
+      position: relative !important;
+      display: flex !important;
+      align-items: center !important;
+      background: rgba(13, 17, 23, 0.85) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      border-radius: 12px !important;
+      padding: 0 10px !important;
+    }
+    .s21-input-wrap:focus-within {
+      border-color: rgba(255, 138, 30, 0.65) !important;
+      box-shadow: 0 0 0 3px rgba(255, 138, 30, 0.14) !important;
+    }
+    .s21-input-wrap input {
+      width: 100% !important;
+      background: transparent !important;
+      border: none !important;
+      color: #f8fafc !important;
+      font-size: 15px !important;
+      font-weight: 700 !important;
+      padding: 10px 0 !important;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+    .s21-unit {
+      font-size: 11.5px !important;
+      color: #64748b !important;
+      font-weight: 600 !important;
+      margin-left: 4px !important;
+      flex-shrink: 0 !important;
+    }
+    .s21-amber-btn {
+      background: linear-gradient(135deg, #ff8a1e, #ea580c) !important;
+      color: #fff !important;
+      border: none !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      padding: 9px 15px !important;
+      box-shadow: 0 4px 16px rgba(255, 138, 30, 0.35) !important;
+      white-space: nowrap !important;
+    }
+    .s21-ghost-btn {
+      background: rgba(255,255,255,0.06) !important;
+      border: 1px solid rgba(255,255,255,0.14) !important;
+      color: #f1f5f9 !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      padding: 9px 15px !important;
+      white-space: nowrap !important;
+    }
+    .s21-avatar-ring {
+      width: 44px !important;
+      height: 44px !important;
+      border-radius: 50% !important;
+      overflow: hidden !important;
+      border: 2px solid #ff8a1e !important;
+      box-shadow: 0 0 14px rgba(255, 138, 30, 0.32) !important;
+      flex-shrink: 0 !important;
+      background: #0f172a !important;
+    }
+    .s21-chevron {
+      font-size: 18px !important;
+      color: #64748b !important;
+      font-weight: 400 !important;
+    }
+    .settings-v21-logout {
+      background: rgba(45, 18, 22, 0.65) !important;
+      border: 1px solid rgba(248, 113, 113, 0.32) !important;
+    }
+    .s21-save-btn {
+      width: 100% !important;
+      padding: 13px 16px !important;
+      border-radius: 14px !important;
+      font-size: 15px !important;
+      font-weight: 700 !important;
+      background: linear-gradient(135deg, #ff8a1e, #ea580c) !important;
+      color: #fff !important;
+      border: none !important;
+      box-shadow: 0 8px 24px rgba(255, 138, 30, 0.35) !important;
+      margin-top: 6px !important;
+    }
 </style>
 </head>
 <body>
@@ -1382,7 +1535,7 @@
         <button class="icon-btn" aria-label="Notifications" onclick="alert('All accountability checks are synced.')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         </button>
-        <button class="icon-btn" aria-label="Settings" onclick="openModal('settingsModal')">
+        <button class="icon-btn" aria-label="Settings" onclick="if(typeof updateSettingsAvatarPreview==='function') updateSettingsAvatarPreview(); openModal('settingsModal')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.26 1.3.73 1.77.47.47 1.11.73 1.77.73H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
@@ -1889,61 +2042,99 @@
     </div>
   </div>
 
-  <!-- SETTINGS MODAL -->
-  <div id="settingsModal" class="modal-backdrop">
-    <div class="modal-sheet">
-      <div class="row" style="margin-bottom:14px;">
-        <button class="btn btn-ghost btn-pill" onclick="closeModal('settingsModal')">✕ Close</button>
-        <div class="card-title">Settings</div>
-        <div style="width:62px;"></div>
+<div id="settingsModal" class="modal-backdrop">
+    <div class="modal-sheet settings-v21">
+      <div class="row settings-v21-header">
+        <button class="btn btn-ghost btn-pill settings-v21-close" onclick="closeModal('settingsModal')">✕ Close</button>
+        <div class="settings-v21-title">Settings</div>
+        <div style="width:72px;"></div>
       </div>
-      <div class="card">
-        <div class="card-title" style="margin-bottom:10px;">⚙ Daily Goals</div>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-          <div><div class="muted" style="margin-bottom:4px;">Study (h)</div><input type="number" id="goalStudy" value="6" /></div>
-          <div><div class="muted" style="margin-bottom:4px;">Fap (d)</div><input type="number" id="goalFap" value="30" /></div>
-          <div><div class="muted" style="margin-bottom:4px;">Reel Limit</div><input type="number" id="goalReels" value="20" /></div>
+
+      <div class="card settings-v21-card">
+        <div class="settings-v21-card-head">
+          <svg class="s21-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+          <span>Daily Goals</span>
         </div>
-      </div>
-      <div class="card row">
-        <div>
-          <div class="card-title">🖌 Appearance</div>
-          <div class="muted">Obsidian Dark / Warm Ivory Day</div>
-        </div>
-        <button class="btn btn-pill" onclick="toggleTheme()">Switch Theme ›</button>
-      </div>
-      <div class="card row">
-        <div>
-          <div class="card-title">🛡 Accountability Guardian</div>
-          <div class="muted">Sarah M. • <span style="color:#34d399;">● Synced</span></div>
-        </div>
-        <button class="btn btn-ghost btn-pill" onclick="alert('Guardian sync active.')">Manage ›</button>
-      </div>
-      <div class="card row" style="cursor:pointer;" onclick="openAvatarModal()">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div id="settingsAvatarPreview" style="width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid #ff8a1e;flex-shrink:0;"></div>
-          <div>
-            <div class="card-title">Choose Avatar</div>
-            <div class="muted" id="settingsAvatarName">The Focus Monk</div>
+        <div class="settings-v21-goals-grid">
+          <div class="s21-goal-field">
+            <div class="s21-goal-label">Study (h)</div>
+            <div class="s21-input-wrap">
+              <input type="number" id="goalStudy" value="0" step="0.1" />
+              <span class="s21-unit">hrs</span>
+            </div>
+          </div>
+          <div class="s21-goal-field">
+            <div class="s21-goal-label">Fap (d)</div>
+            <div class="s21-input-wrap">
+              <input type="number" id="goalFap" value="0" />
+              <span class="s21-unit">days</span>
+            </div>
+          </div>
+          <div class="s21-goal-field">
+            <div class="s21-goal-label">Reel Limit</div>
+            <div class="s21-input-wrap">
+              <input type="number" id="goalReels" value="0" />
+            </div>
           </div>
         </div>
-        <span class="muted">›</span>
       </div>
-      <div class="card row" style="cursor:pointer;" onclick="openModal('accountModal')">
+
+      <div class="card row settings-v21-card settings-v21-row">
         <div>
-          <div class="card-title">Account</div>
-          <div class="muted">Mohd. Sartaj</div>
+          <div class="settings-v21-card-head">
+            <svg class="s21-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span>Appearance</span>
+          </div>
+          <div class="muted s21-sub">Obsidian Dark / Warm Ivory Day</div>
         </div>
-        <span class="muted">›</span>
+        <button class="btn btn-pill s21-amber-btn" onclick="toggleTheme()">Switch Theme ›</button>
       </div>
-      <div class="card row" style="cursor:pointer;border-color:rgba(248,113,113,0.35);" onclick="alert('Logged out of Blockit demo session.')">
+
+      <div class="card row settings-v21-card settings-v21-row">
         <div>
-          <div class="card-title" style="color:var(--danger);">Log Out</div>
-          <div class="muted">Sign out of Blockit</div>
+          <div class="settings-v21-card-head">
+            <svg class="s21-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Accountability Guardian</span>
+          </div>
+          <div class="muted s21-sub">Sarah M. • <span style="color:#34d399;font-weight:600;">● Synced</span></div>
         </div>
-        <span style="color:var(--danger);">›</span>
+        <button class="btn btn-ghost btn-pill s21-ghost-btn" onclick="alert('Guardian sync active.')">Manage ›</button>
       </div>
-      <button class="btn" style="width:100%;" onclick="saveGoals()">Save &amp; Close</button>
+
+      <div class="card row settings-v21-card settings-v21-row" style="cursor:pointer;" onclick="openAvatarModal()">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div id="settingsAvatarPreview" class="s21-avatar-ring"></div>
+          <div>
+            <div class="settings-v21-card-title">Choose Avatar</div>
+            <div class="muted s21-sub" id="settingsAvatarName">The Focus Monk</div>
+          </div>
+        </div>
+        <span class="s21-chevron">›</span>
+      </div>
+
+      <div class="card row settings-v21-card settings-v21-row" style="cursor:pointer;" onclick="openModal('accountModal')">
+        <div>
+          <div class="settings-v21-card-head">
+            <svg class="s21-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Account</span>
+          </div>
+          <div class="muted s21-sub">Mohd. Sartaj</div>
+        </div>
+        <span class="s21-chevron">›</span>
+      </div>
+
+      <div class="card row settings-v21-card settings-v21-logout" style="cursor:pointer;" onclick="alert('Logged out of Blockit demo session.')">
+        <div>
+          <div class="settings-v21-card-head" style="color:#f87171;">
+            <svg class="s21-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span>Log Out</span>
+          </div>
+          <div class="muted s21-sub">Sign out of Blockit</div>
+        </div>
+        <span class="s21-chevron" style="color:#f87171;">›</span>
+      </div>
+
+      <button class="btn s21-save-btn" onclick="saveGoals()">Save &amp; Close</button>
     </div>
   </div>
 
@@ -2072,8 +2263,7 @@
       save();
       renderAvatarGrid();
       updateSettingsAvatarPreview();
-      if (typeof renderLeaderboard === 'function') updateSettingsAvatarPreview();
-      renderLeaderboard();
+      if (typeof renderLeaderboard === 'function') renderLeaderboard();
     }
 
     function updateSettingsAvatarPreview() {
@@ -2176,6 +2366,7 @@
         state.fapDays = 0;
       }
       updateCleanBadge();
+      if (typeof updateSettingsAvatarPreview === 'function') updateSettingsAvatarPreview();
       save(); renderPolarChart();
     }
     function toggleMoreSetting(key, val) { state[key] = val; save(); }
