@@ -1,15 +1,13 @@
-# Blockit PWA
+# Blockit — Deep Focus & Accountability
 
-Single-file, zero-dependency productivity & accountability PWA prototype (`localStorage` key: `blockit_v3`).
+Mobile-first PWA for deep focus, distraction blocking (including YouTube Channel Whitelist), habit streaks, and accountability.
 
-## Locked Screens
-- **Home:** 340×340 Radial Petal (Polar Area) Chart synced to habits & Adult Content Blocker.
-- **Focus:** Deep work timer with dynamic milestones & 60s anti-bypass challenge.
-- **Streaks & Leaderboard:** Stepped Gold/Silver/Bronze podium, Weekly/Monthly rankings, Shorts & Reels Auto-Counter (`AccessibilityService` permission flow), and Habit Tracker.
-- **More:** Adult Content Blocker (controls the Home Fap Control slice & header badge) and Distraction Blocker with installed app toggles & manual link blocking.
-- **Settings (Top-right Gear Icon):** Daily Goals, Appearance (Obsidian Dark / Warm Ivory Day), Accountability Guardian, Account Details popup, and Log Out.
+## Files Included
+- `index.html` — Complete app UI, styles, state persistence (`localStorage` key `blockit_v3`), and interactive logic (kept intact verbatim).
+- `manifest.json` — PWA web app manifest.
+- `sw.js` — Service worker for offline caching.
 
-## Next Milestones
-1. Add `icons/icon-192.png` and `icons/icon-512.png`.
-2. Connect Firebase or Supabase for Auth, live Leaderboard, and Cloud Functions.
-3. Integrate Google Play Billing (15% service fee tier) for Premium subscriptions.
+## Deploy to GitHub Pages
+1. Upload all files in this folder to your GitHub repository (`40piratez-cpu/Blockit`).
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/ (root)`, and click **Save**.

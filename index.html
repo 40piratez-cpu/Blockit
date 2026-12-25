@@ -120,6 +120,96 @@
     }
     .switch input:checked + .slider { background: var(--accent); }
     .switch input:checked + .slider::before { transform: translateX(20px); }
+    /* More Page — Section Groups */
+    .section-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .section-banner {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom-right-radius: 12px;
+      padding: 8px 14px;
+      font-size: 13px; font-weight: 700; color: var(--text);
+    }
+    .section-banner svg { width: 15px; height: 15px; color: var(--accent); }
+    .setting-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .setting-row:last-child { border-bottom: none; }
+    .setting-label { font-size: 14px; font-weight: 500; color: var(--text); }
+    .setting-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .setting-controls { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .crown-icon { width: 18px; height: 18px; color: var(--gold); flex-shrink: 0; }
+    .info-btn, .edit-btn {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 1px solid var(--border); background: transparent;
+      color: var(--muted); font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .edit-btn { border: none; font-size: 14px; color: var(--text); }
+    /* Distraction Blocker Full Modal (Approved Design) */
+    .blocker-status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 600; color: #34d399;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      padding: 5px 11px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .blocker-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .blocker-card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .blocker-card-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+    .count-chip {
+      font-size: 11px; font-weight: 600; color: var(--muted);
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 3px 9px; border-radius: 999px;
+    }
+    .add-orange-btn {
+      font-size: 11.5px; font-weight: 700; color: #fff;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      border: none; border-radius: 999px; padding: 5px 11px; cursor: pointer;
+    }
+    .blocker-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; border-bottom: 1px solid var(--border);
+    }
+    .blocker-item:last-child { border-bottom: none; }
+    .app-badge-icon {
+      width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; color: #fff;
+    }
+    .allowed-pill {
+      font-size: 11px; font-weight: 700; color: #fb923c;
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      padding: 3px 9px; border-radius: 999px;
+    }
+    .yt-info-banner {
+      display: flex; gap: 8px; align-items: flex-start;
+      margin: 10px 14px; padding: 10px 12px; border-radius: 12px;
+      background: rgba(249, 115, 22, 0.08);
+      border: 1px solid rgba(249, 115, 22, 0.25);
+      font-size: 11.5px; color: #d1d5db; line-height: 1.4;
+    }
     /* Home Chart */
     .chart-wrap { display: flex; flex-direction: column; align-items: center; }
     .chart-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
@@ -133,6 +223,20 @@
     .timer-display {
       font-size: 48px; font-weight: 800; text-align: center;
       letter-spacing: -1px; margin: 16px 0; font-variant-numeric: tabular-nums;
+    }
+    .milestone-track {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 12px; position: relative;
+    }
+    .milestone-node {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-size: 11px; color: var(--muted); z-index: 1;
+    }
+    .milestone-dot {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: var(--text);
     }
     /* Streaks & Leaderboard */
     .live-badge {
@@ -186,9 +290,7 @@
       padding: 10px 12px; border-radius: 12px; background: var(--surface-2);
       border: 1px solid var(--border); margin-bottom: 8px;
     }
-    .status-pill {
-      font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
-    }
+    .status-pill { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
     .progress-track {
       height: 7px; border-radius: 999px; background: #262933; overflow: hidden; margin: 10px 0 6px;
     }
@@ -232,12 +334,12 @@
     nav svg { width: 20px; height: 20px; }
     /* Modals */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.68);
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
       display: none; align-items: flex-end; justify-content: center; z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
-      width: 100%; max-width: 430px; max-height: 88vh; overflow-y: auto;
+      width: 100%; max-width: 430px; max-height: 92vh; overflow-y: auto;
       background: var(--surface); border-top-left-radius: 24px; border-top-right-radius: 24px;
       border: 1px solid var(--border); padding: 18px 16px 24px;
     }
@@ -286,15 +388,45 @@
         <div class="card" style="text-align:center;">
           <div class="card-title">Deep Focus Session</div>
           <div class="muted" id="focusStatusText">Ready to lock distractions</div>
-          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-display" id="timerDisplay">50:00</div>
           <div class="row" style="justify-content:center;">
             <button class="btn" id="focusToggleBtn" onclick="toggleFocus()">Start Focus</button>
+            <button class="btn btn-ghost" onclick="openModal('addTimeModal')">+ Add Time</button>
             <button class="btn btn-ghost" onclick="resetFocus()">Reset</button>
           </div>
         </div>
+
+        <!-- SESSION MILESTONES -->
         <div class="card">
-          <div class="card-title" style="margin-bottom:6px;">Anti-Bypass Protection</div>
-          <div class="muted">Active focus locks require a 60-second challenge before exiting early.</div>
+          <div class="row">
+            <div class="card-title" style="font-size:13px;letter-spacing:0.4px;text-transform:uppercase;">Session Milestones</div>
+            <span style="font-size:12px;font-weight:700;color:var(--accent);" id="milestonePct">0% Complete</span>
+          </div>
+          <div class="milestone-track">
+            <div class="milestone-node"><div class="milestone-dot">✓</div>Start</div>
+            <div class="milestone-node"><div class="milestone-dot">1</div>13m</div>
+            <div class="milestone-node"><div class="milestone-dot">2</div>25m</div>
+            <div class="milestone-node"><div class="milestone-dot">3</div>38m</div>
+            <div class="milestone-node"><div class="milestone-dot">☕</div>Break</div>
+          </div>
+        </div>
+
+        <!-- DISTRACTION BLOCKER (MOVED FROM MORE PAGE — BELOW MILESTONES, ABOVE SESSION HISTORY) -->
+        <div class="card row" style="cursor:pointer;" onclick="openBlockerModal()">
+          <div>
+            <div class="card-title">Distraction Blocker</div>
+            <div class="muted" id="blockedSummary">5 Apps &amp; Links Restricted • 3 YouTube Channels Allowed</div>
+          </div>
+          <button class="btn btn-pill" onclick="event.stopPropagation(); openBlockerModal();">Manage List ›</button>
+        </div>
+
+        <!-- RECORDED SESSION HISTORY -->
+        <div class="card">
+          <div class="row" style="margin-bottom:10px;">
+            <div class="card-title">Session History</div>
+            <span class="live-badge" id="historyCountBadge">3 Logged</span>
+          </div>
+          <div id="sessionHistoryList"></div>
         </div>
       </section>
 
@@ -356,26 +488,147 @@
         </div>
       </section>
 
-      <!-- MORE -->
+      <!-- MORE (DISTRACTION BLOCKER REMOVED) -->
       <section id="page-more" class="page">
         <h2 style="font-size:20px;font-weight:800;margin-bottom:12px;">More</h2>
-        <div class="card row">
-          <div>
-            <div class="card-title">Adult Content Blocker</div>
-            <div class="muted">When OFF, Fap Control slice hides on Home and chart redistributes to 360°.</div>
+
+        <!-- Content Blocking -->
+        <div class="section-group">
+          <div class="section-banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Content Blocking
           </div>
-          <label class="switch">
-            <input type="checkbox" id="adultBlockerToggle" onchange="toggleAdultBlocker(this.checked)" />
-            <span class="slider"></span>
-          </label>
+          <div class="setting-row">
+            <div class="setting-label">Block adult content</div>
+            <div class="setting-controls">
+              <label class="switch">
+                <input type="checkbox" id="adultBlockerToggle" onchange="toggleAdultBlocker(this.checked)" />
+                <span class="slider"></span>
+              </label>
+              <button class="info-btn" onclick="alert('Blocks adult websites and controls the Fap Control slice on Home.')">i</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">Block image &amp; video search</div>
+            <div class="setting-controls">
+              <label class="switch">
+                <input type="checkbox" id="blockImgVidToggle" onchange="toggleMoreSetting('blockImgVidSearch', this.checked)" />
+                <span class="slider"></span>
+              </label>
+              <button class="info-btn" onclick="alert('Filters out explicit image and video search results across browsers.')">i</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">Block Youtube Shorts</div>
+            <div class="setting-controls">
+              <label class="switch">
+                <input type="checkbox" id="blockYtShortsToggle" onchange="toggleMoreSetting('blockYtShorts', this.checked)" />
+                <span class="slider"></span>
+              </label>
+              <button class="info-btn" onclick="alert('Automatically redirects away from the YouTube Shorts feed.')">i</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">Block WhatsApp channels</div>
+            <div class="setting-controls">
+              <svg class="crown-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M2 19h20v2H2v-2zM2 6l5 4 5-6 5 6 5-4-2 11H4L2 6z"/></svg>
+              <label class="switch">
+                <input type="checkbox" id="blockWaChannelsToggle" onchange="toggleMoreSetting('blockWaChannels', this.checked)" />
+                <span class="slider"></span>
+              </label>
+              <button class="info-btn" onclick="alert('Premium: Hides WhatsApp Channels to stop mindless scrolling.')">i</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">Block Telegram search</div>
+            <div class="setting-controls">
+              <label class="switch">
+                <input type="checkbox" id="blockTgSearchToggle" onchange="toggleMoreSetting('blockTgSearch', this.checked)" />
+                <span class="slider"></span>
+              </label>
+              <button class="info-btn" onclick="alert('Blocks Telegram global search to prevent discovering NSFW/distracting channels.')">i</button>
+            </div>
+          </div>
         </div>
 
-        <div class="card row">
-          <div>
-            <div class="card-title">Distraction Blocker</div>
-            <div class="muted" id="blockedSummary">4 Apps &amp; Links Blocked</div>
+        <!-- Advanced Blocking -->
+        <div class="section-group">
+          <div class="section-banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            Advanced Blocking
           </div>
-          <button class="btn btn-pill" onclick="openModal('blockerModal')">Manage List ›</button>
+          <div class="setting-row">
+            <div class="setting-label">Uninstall protection</div>
+            <div class="setting-controls">
+              <label class="switch">
+                <input type="checkbox" id="uninstallProtToggle" onchange="toggleMoreSetting('uninstallProtection', this.checked)" />
+                <span class="slider"></span>
+              </label>
+              <button class="info-btn" onclick="alert('Requires Device Admin permission to prevent easy uninstall during streaks.')">i</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">Block unsupported browsers</div>
+            <div class="setting-controls">
+              <label class="switch">
+                <input type="checkbox" id="blockUnsupBrowsersToggle" onchange="toggleMoreSetting('blockUnsupportedBrowsers', this.checked)" />
+                <span class="slider"></span>
+              </label>
+              <button class="info-btn" onclick="alert('Prevents bypassing blocks using unsupported or incognito browsers.')">i</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">Block newly installed apps</div>
+            <div class="setting-controls">
+              <svg class="crown-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M2 19h20v2H2v-2zM2 6l5 4 5-6 5 6 5-4-2 11H4L2 6z"/></svg>
+              <label class="switch">
+                <input type="checkbox" id="blockNewAppsToggle" onchange="toggleMoreSetting('blockNewApps', this.checked)" />
+                <span class="slider"></span>
+              </label>
+              <button class="info-btn" onclick="alert('Premium: Automatically blocks newly installed apps until approved.')">i</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customize Blocked screen -->
+        <div class="section-group">
+          <div class="section-banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+            Customize Blocked screen
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Blocked screen message</div>
+              <div class="setting-sub" id="blockedMsgSub">This page is blocked.</div>
+            </div>
+            <div class="setting-controls">
+              <svg class="crown-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M2 19h20v2H2v-2zM2 6l5 4 5-6 5 6 5-4-2 11H4L2 6z"/></svg>
+              <button class="edit-btn" aria-label="Edit message" onclick="editCustomBlocked('blockedMessage')">✎</button>
+              <button class="info-btn" onclick="alert('Premium: Customize the message displayed when a blocked page opens.')">i</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Blocked screen countdown</div>
+              <div class="setting-sub" id="blockedCountdownSub">3 seconds</div>
+            </div>
+            <div class="setting-controls">
+              <svg class="crown-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M2 19h20v2H2v-2zM2 6l5 4 5-6 5 6 5-4-2 11H4L2 6z"/></svg>
+              <button class="edit-btn" aria-label="Edit countdown" onclick="editCustomBlocked('blockedCountdown')">✎</button>
+              <button class="info-btn" onclick="alert('Premium: Set how long the blocked screen waits before closing.')">i</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Redirect after closing (any URL)</div>
+              <div class="setting-sub" id="redirectUrlSub">https://google.com</div>
+            </div>
+            <div class="setting-controls">
+              <svg class="crown-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M2 19h20v2H2v-2zM2 6l5 4 5-6 5 6 5-4-2 11H4L2 6z"/></svg>
+              <button class="edit-btn" aria-label="Edit redirect URL" onclick="editCustomBlocked('redirectUrl')">✎</button>
+              <button class="info-btn" onclick="alert('Premium: Choose where users are redirected after a blocked page closes.')">i</button>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -398,6 +651,73 @@
         More
       </button>
     </nav>
+  </div>
+
+  <!-- ADD TIME MODAL -->
+  <div id="addTimeModal" class="modal-backdrop modal-center">
+    <div class="modal-sheet">
+      <div class="row" style="margin-bottom:12px;">
+        <div class="card-title">Add Extra Time</div>
+        <button class="icon-btn" onclick="closeModal('addTimeModal')">✕</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+        <button class="btn btn-ghost" onclick="addFocusMinutes(5)">+5 min</button>
+        <button class="btn btn-ghost" onclick="addFocusMinutes(7)">+7 min</button>
+        <button class="btn btn-ghost" onclick="addFocusMinutes(15)">+15 min</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISTRACTION BLOCKER MODAL (MATCHES APPROVED DESIGN) -->
+  <div id="blockerModal" class="modal-backdrop">
+    <div class="modal-sheet" style="padding-bottom:20px;">
+      <button class="btn btn-ghost btn-pill" onclick="closeModal('blockerModal')" style="margin-bottom:10px;">← Back</button>
+      <h2 style="font-size:21px;font-weight:800;margin-bottom:8px;">Distraction Blocker</h2>
+      <div class="blocker-status-pill" id="blockerModalStatus">● Active during Focus Sessions • 5 Apps &amp; Links Restricted</div>
+
+      <!-- 1. Blocked Apps -->
+      <div class="blocker-card">
+        <div class="blocker-card-head">
+          <div class="blocker-card-title">⊞ Blocked Apps</div>
+          <div class="row" style="gap:6px;">
+            <span class="count-chip" id="appsCountChip">3 restricted</span>
+            <button class="add-orange-btn" onclick="promptAddApp()">+ Add App</button>
+          </div>
+        </div>
+        <div id="installedAppsList"></div>
+        <div style="text-align:center;padding:10px;font-size:12px;color:var(--muted);">View all installed apps (16)</div>
+      </div>
+
+      <!-- 2. Blocked Links -->
+      <div class="blocker-card">
+        <div class="blocker-card-head">
+          <div class="blocker-card-title">🔗 Blocked Links</div>
+          <div class="row" style="gap:6px;">
+            <span class="count-chip" id="linksCountChip">2 links</span>
+            <button class="add-orange-btn" onclick="promptAddLink()">+ Add Link</button>
+          </div>
+        </div>
+        <div id="manualLinksList"></div>
+      </div>
+
+      <!-- 3. YouTube Channel Whitelist -->
+      <div class="blocker-card">
+        <div class="blocker-card-head">
+          <div class="blocker-card-title">▶ YouTube Channel Whitelist</div>
+          <div class="row" style="gap:6px;">
+            <span class="count-chip" id="ytCountChip">3 Allowed</span>
+            <button class="add-orange-btn" onclick="promptAddChannel()">+ Add Channel</button>
+          </div>
+        </div>
+        <div class="yt-info-banner">
+          <span style="color:#fb923c;font-weight:800;">ⓘ</span>
+          <span>Allows watching videos from these specific channels only. All other YouTube content is blocked during sessions.</span>
+        </div>
+        <div id="ytWhitelistList"></div>
+      </div>
+
+      <button class="btn" style="width:100%;padding:13px;font-size:14.5px;font-weight:700;border-radius:14px;background:linear-gradient(135deg,#f97316,#ea580c);" onclick="saveAndCloseBlocker()">Save Distraction List</button>
+    </div>
   </div>
 
   <!-- SETTINGS MODAL -->
@@ -464,25 +784,6 @@
     </div>
   </div>
 
-  <!-- DISTRACTION BLOCKER MODAL -->
-  <div id="blockerModal" class="modal-backdrop">
-    <div class="modal-sheet">
-      <div class="row" style="margin-bottom:12px;">
-        <div class="card-title">Installed Apps &amp; Links</div>
-        <button class="icon-btn" onclick="closeModal('blockerModal')">✕</button>
-      </div>
-      <div id="installedAppsList"></div>
-      <div style="margin-top:14px;">
-        <div class="card-title" style="margin-bottom:6px;">Add Manual Link / Domain</div>
-        <div class="row">
-          <input type="text" id="manualLinkInput" placeholder="e.g. youtube.com/shorts" />
-          <button class="btn" onclick="addManualLink()">Add</button>
-        </div>
-        <div id="manualLinksList" style="margin-top:8px;"></div>
-      </div>
-    </div>
-  </div>
-
   <!-- PERMISSION MODAL -->
   <div id="permModal" class="modal-backdrop modal-center">
     <div class="modal-sheet">
@@ -499,6 +800,16 @@
     const DEFAULT_STATE = {
       theme: 'dark',
       adultBlocker: true,
+      blockImgVidSearch: false,
+      blockYtShorts: true,
+      blockWaChannels: false,
+      blockTgSearch: false,
+      uninstallProtection: false,
+      blockUnsupportedBrowsers: true,
+      blockNewApps: false,
+      blockedMessage: 'This page is blocked.',
+      blockedCountdown: '3 seconds',
+      redirectUrl: 'https://google.com',
       autoTrack: false,
       reels: 6,
       reelLimit: 20,
@@ -510,17 +821,37 @@
         { id: 3, name: 'Reading', streak: 12, target: 21, done: true }
       ],
       installedApps: [
-        { id: 'ig', name: 'Instagram', blocked: true },
-        { id: 'yt', name: 'YouTube', blocked: true },
-        { id: 'tt', name: 'TikTok', blocked: false },
-        { id: 'rd', name: 'Reddit', blocked: true }
+        { id: 'ig', name: 'Instagram', sub: '', color: '#e1306c', icon: 'IG', blocked: true },
+        { id: 'yt', name: 'YouTube', sub: 'Restricted except Whitelist below', color: '#ff0000', icon: 'YT', blocked: true },
+        { id: 'tt', name: 'TikTok', sub: '', color: '#111827', icon: 'TT', blocked: false },
+        { id: 'rd', name: 'Reddit', sub: '', color: '#ff4500', icon: 'RD', blocked: true }
       ],
-      manualLinks: ['instagram.com/reels']
+      manualLinks: [
+        { url: 'instagram.com/reels', type: 'URL Match' },
+        { url: 'twitter.com/explore', type: 'Domain Match' }
+      ],
+      ytWhitelist: [
+        { name: 'MIT OpenCourseWare', handle: '@mitocw', cat: 'Educational • Science', color: '#a31f34', icon: 'MIT' },
+        { name: 'freeCodeCamp.org', handle: '@freecodecamp', cat: 'Programming • Tech', color: '#0a0a23', icon: 'fCC' },
+        { name: 'Huberman Lab', handle: '@hubermanlab', cat: 'Health • Focus', color: '#374151', icon: 'HL' }
+      ],
+      sessions: [
+        { title: 'Physics Exam Preparation', duration: '50 min', status: 'Completed', time: 'Today, 09:15 AM' },
+        { title: 'Economy Revision', duration: '25 min', status: 'Completed', time: 'Today, 07:30 AM' },
+        { title: 'Deep Reading', duration: '40 min', status: 'Completed', time: 'Yesterday' }
+      ]
     };
 
-    let state = Object.assign({}, DEFAULT_STATE, JSON.parse(localStorage.getItem('blockit_v3') || '{}'));
+    let savedState = {};
+    try { savedState = JSON.parse(localStorage.getItem('blockit_v3') || '{}'); } catch (e) {}
+    let state = Object.assign({}, DEFAULT_STATE, savedState);
+    if (!Array.isArray(state.ytWhitelist)) state.ytWhitelist = DEFAULT_STATE.ytWhitelist;
+    if (state.manualLinks.length && typeof state.manualLinks[0] === 'string') {
+      state.manualLinks = state.manualLinks.map(u => ({ url: u, type: 'URL Match' }));
+    }
+
     let lbMode = 'weekly';
-    let focusSec = 1500, focusTimer = null;
+    let focusSec = 3000, focusTimer = null;
 
     const LB_DATA = {
       weekly: [
@@ -544,7 +875,6 @@
     };
 
     function save() { localStorage.setItem('blockit_v3', JSON.stringify(state)); }
-    function getInitials(n) { return n.split(' ').map(s => s[0]).join('').slice(0,2).toUpperCase(); }
 
     function switchPage(page, btn) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -552,12 +882,15 @@
       document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       if (page === 'home') renderPolarChart();
+      if (page === 'focus') { renderBlocker(); renderSessions(); }
       if (page === 'streaks') { renderLeaderboard(); renderAutoReels(); renderHabits(); }
-      if (page === 'more') renderBlocker();
+      if (page === 'more') { renderMoreSettings(); }
     }
 
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openBlockerModal() { renderBlocker(); openModal('blockerModal'); }
+    function saveAndCloseBlocker() { save(); renderBlocker(); closeModal('blockerModal'); }
 
     function toggleTheme() {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
@@ -568,17 +901,42 @@
     function toggleAdultBlocker(val) {
       state.adultBlocker = val;
       document.getElementById('cleanBadge').style.display = val ? 'inline-block' : 'none';
-      save();
-      renderPolarChart();
+      save(); renderPolarChart();
+    }
+
+    function toggleMoreSetting(key, val) { state[key] = val; save(); }
+
+    function editCustomBlocked(key) {
+      const labels = {
+        blockedMessage: 'Enter blocked screen message:',
+        blockedCountdown: 'Enter countdown (e.g. 5 seconds):',
+        redirectUrl: 'Enter redirect URL after closing:'
+      };
+      const next = prompt(labels[key], state[key]);
+      if (next !== null && next.trim() !== '') {
+        state[key] = next.trim(); save(); renderMoreSettings();
+      }
+    }
+
+    function renderMoreSettings() {
+      document.getElementById('adultBlockerToggle').checked = !!state.adultBlocker;
+      document.getElementById('blockImgVidToggle').checked = !!state.blockImgVidSearch;
+      document.getElementById('blockYtShortsToggle').checked = !!state.blockYtShorts;
+      document.getElementById('blockWaChannelsToggle').checked = !!state.blockWaChannels;
+      document.getElementById('blockTgSearchToggle').checked = !!state.blockTgSearch;
+      document.getElementById('uninstallProtToggle').checked = !!state.uninstallProtection;
+      document.getElementById('blockUnsupBrowsersToggle').checked = !!state.blockUnsupportedBrowsers;
+      document.getElementById('blockNewAppsToggle').checked = !!state.blockNewApps;
+      document.getElementById('blockedMsgSub').textContent = state.blockedMessage;
+      document.getElementById('blockedCountdownSub').textContent = state.blockedCountdown;
+      document.getElementById('redirectUrlSub').textContent = state.redirectUrl;
     }
 
     function saveGoals() {
       state.studyGoal = Number(document.getElementById('goalStudy').value) || 6;
       state.fapGoal = Number(document.getElementById('goalFap').value) || 30;
       state.reelLimit = Number(document.getElementById('goalReels').value) || 20;
-      save();
-      renderAutoReels();
-      closeModal('settingsModal');
+      save(); renderAutoReels(); closeModal('settingsModal');
     }
 
     function renderPolarChart() {
@@ -609,6 +967,11 @@
       legend.innerHTML = items.map(it => `<div class="legend-chip"><span class="legend-dot" style="background:${it.color}"></span>${it.label} ${it.pct}%</div>`).join('');
     }
 
+    function updateTimerUI() {
+      const m = String(Math.floor(focusSec / 60)).padStart(2, '0');
+      const s = String(focusSec % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = m + ':' + s;
+    }
     function toggleFocus() {
       const btn = document.getElementById('focusToggleBtn');
       if (focusTimer) {
@@ -617,20 +980,104 @@
       } else {
         btn.textContent = 'Pause';
         document.getElementById('focusStatusText').textContent = 'Deep focus locked';
-        focusTimer = setInterval(() => {
-          if (focusSec > 0) focusSec--;
-          const m = String(Math.floor(focusSec / 60)).padStart(2, '0');
-          const s = String(focusSec % 60).padStart(2, '0');
-          document.getElementById('timerDisplay').textContent = m + ':' + s;
-        }, 1000);
+        focusTimer = setInterval(() => { if (focusSec > 0) focusSec--; updateTimerUI(); }, 1000);
       }
     }
+    function addFocusMinutes(mins) { focusSec += mins * 60; updateTimerUI(); closeModal('addTimeModal'); }
     function resetFocus() {
-      clearInterval(focusTimer); focusTimer = null; focusSec = 1500;
-      document.getElementById('timerDisplay').textContent = '25:00';
+      clearInterval(focusTimer); focusTimer = null; focusSec = 3000; updateTimerUI();
       document.getElementById('focusToggleBtn').textContent = 'Start Focus';
       document.getElementById('focusStatusText').textContent = 'Ready to lock distractions';
     }
+
+    function renderSessions() {
+      document.getElementById('historyCountBadge').textContent = `${state.sessions.length} Logged`;
+      document.getElementById('sessionHistoryList').innerHTML = state.sessions.map(s => `
+        <div class="lb-row">
+          <div>
+            <div style="font-size:13.5px;font-weight:700;">${s.title}</div>
+            <div class="muted" style="font-size:11px;">${s.time}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:13px;font-weight:700;">${s.duration}</div>
+            <span class="status-pill" style="background:rgba(52,211,153,0.16);color:#34d399;">${s.status}</span>
+          </div>
+        </div>`).join('');
+    }
+
+    function renderBlocker() {
+      const blockedApps = state.installedApps.filter(a => a.blocked).length;
+      const linksCount = state.manualLinks.length;
+      const ytCount = state.ytWhitelist.length;
+      const total = blockedApps + linksCount;
+
+      document.getElementById('blockedSummary').textContent = `${total} Apps & Links Restricted • ${ytCount} YouTube Channels Allowed`;
+      document.getElementById('blockerModalStatus').textContent = `● Active during Focus Sessions • ${total} Apps & Links Restricted`;
+      document.getElementById('appsCountChip').textContent = `${blockedApps} restricted`;
+      document.getElementById('linksCountChip').textContent = `${linksCount} links`;
+      document.getElementById('ytCountChip').textContent = `${ytCount} Allowed`;
+
+      document.getElementById('installedAppsList').innerHTML = state.installedApps.map(a => `
+        <div class="blocker-item">
+          <div class="row" style="gap:10px;">
+            <div class="app-badge-icon" style="background:${a.color};">${a.icon}</div>
+            <div>
+              <div style="font-size:13.5px;font-weight:700;">${a.name}</div>
+              ${a.sub ? `<div class="muted" style="font-size:11px;">${a.sub}</div>` : ''}
+            </div>
+          </div>
+          <label class="switch"><input type="checkbox" ${a.blocked ? 'checked' : ''} onchange="toggleApp('${a.id}')" /><span class="slider"></span></label>
+        </div>`).join('');
+
+      document.getElementById('manualLinksList').innerHTML = state.manualLinks.map((l, i) => `
+        <div class="blocker-item">
+          <div>
+            <div style="font-size:13px;font-weight:600;">${l.url}</div>
+            <div class="muted" style="font-size:11px;">${l.type}</div>
+          </div>
+          <button class="del-btn" onclick="removeLink(${i})">×</button>
+        </div>`).join('');
+
+      document.getElementById('ytWhitelistList').innerHTML = state.ytWhitelist.map((c, i) => `
+        <div class="blocker-item">
+          <div class="row" style="gap:10px;">
+            <div class="app-badge-icon" style="background:${c.color};border-radius:50%;font-size:10px;">${c.icon}</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;">${c.name} <span class="muted" style="font-weight:500;">${c.handle}</span></div>
+              <div class="muted" style="font-size:11px;">${c.cat}</div>
+            </div>
+          </div>
+          <div class="row" style="gap:6px;">
+            <span class="allowed-pill">Allowed</span>
+            <button class="del-btn" onclick="removeChannel(${i})">×</button>
+          </div>
+        </div>`).join('');
+    }
+    function toggleApp(id) {
+      const a = state.installedApps.find(x => x.id === id);
+      if (a) { a.blocked = !a.blocked; save(); renderBlocker(); }
+    }
+    function promptAddApp() {
+      const name = prompt('Enter app name to block:');
+      if (!name || !name.trim()) return;
+      state.installedApps.push({ id: 'app_' + Date.now(), name: name.trim(), sub: '', color: '#4f46e5', icon: name.trim().slice(0,2).toUpperCase(), blocked: true });
+      save(); renderBlocker();
+    }
+    function promptAddLink() {
+      const url = prompt('Enter URL or domain to block (e.g. reddit.com/r/all):');
+      if (!url || !url.trim()) return;
+      state.manualLinks.push({ url: url.trim(), type: 'URL Match' });
+      save(); renderBlocker();
+    }
+    function removeLink(i) { state.manualLinks.splice(i, 1); save(); renderBlocker(); }
+    function promptAddChannel() {
+      const name = prompt('Enter YouTube channel name to allow:');
+      if (!name || !name.trim()) return;
+      const handle = prompt('Enter @handle (optional):', '@' + name.trim().toLowerCase().replace(/\s+/g, '')) || '';
+      state.ytWhitelist.push({ name: name.trim(), handle, cat: 'Study • Whitelisted', color: '#ea580c', icon: name.trim().slice(0,2).toUpperCase() });
+      save(); renderBlocker();
+    }
+    function removeChannel(i) { state.ytWhitelist.splice(i, 1); save(); renderBlocker(); }
 
     function setLbMode(m) {
       lbMode = m;
@@ -638,7 +1085,6 @@
       document.getElementById('lbMonthlyBtn').classList.toggle('active', m === 'monthly');
       renderLeaderboard();
     }
-
     function renderLeaderboard() {
       const list = LB_DATA[lbMode];
       const q = (document.getElementById('lbSearch').value || '').toLowerCase();
@@ -681,26 +1127,15 @@
           </div>
         </div>`).join('');
     }
-
     function handleAutoTrackToggle(el) {
-      if (el.checked) {
-        el.checked = false;
-        openModal('permModal');
-      } else {
-        state.autoTrack = false; save(); renderAutoReels();
-      }
+      if (el.checked) { el.checked = false; openModal('permModal'); }
+      else { state.autoTrack = false; save(); renderAutoReels(); }
     }
-    function allowAutoTrack() {
-      state.autoTrack = true; save(); closeModal('permModal'); renderAutoReels();
-    }
-    function denyAutoTrack() {
-      state.autoTrack = false; closeModal('permModal'); renderAutoReels();
-    }
+    function allowAutoTrack() { state.autoTrack = true; save(); closeModal('permModal'); renderAutoReels(); }
+    function denyAutoTrack() { state.autoTrack = false; closeModal('permModal'); renderAutoReels(); }
     function renderAutoReels() {
       document.getElementById('autoTrackToggle').checked = state.autoTrack;
-      document.getElementById('autoReelSub').textContent = state.autoTrack
-        ? 'AccessibilityService • Auto-Counting Active'
-        : 'AccessibilityService • Auto-Tracking Off';
+      document.getElementById('autoReelSub').textContent = state.autoTrack ? 'AccessibilityService • Auto-Counting Active' : 'AccessibilityService • Auto-Tracking Off';
       document.getElementById('reelCount').textContent = state.reels;
       document.getElementById('reelLimitLbl').textContent = state.reelLimit;
       const pct = Math.min(100, Math.round((state.reels / Math.max(1, state.reelLimit)) * 100));
@@ -708,7 +1143,6 @@
       const rem = Math.max(0, state.reelLimit - state.reels);
       document.getElementById('reelRemainingTxt').textContent = `${rem} Reels remaining before daily limit • ${rem > 0 ? 'Safe Zone' : 'Limit Reached'}`;
     }
-
     function renderHabits() {
       document.getElementById('habitList').innerHTML = state.habits.map(h => {
         const pct = Math.min(100, Math.round((h.streak / Math.max(1, h.target)) * 100));
@@ -737,49 +1171,21 @@
       const h = state.habits.find(x => x.id === id);
       if (h) { h.done = !h.done; h.streak = Math.max(0, h.streak + (h.done ? 1 : -1)); save(); renderHabits(); renderPolarChart(); }
     }
-    function deleteHabit(id) {
-      state.habits = state.habits.filter(x => x.id !== id);
-      save(); renderHabits(); renderPolarChart();
-    }
-
-    function renderBlocker() {
-      const count = state.installedApps.filter(a => a.blocked).length + state.manualLinks.length;
-      document.getElementById('blockedSummary').textContent = `${count} Apps & Links Blocked`;
-      document.getElementById('installedAppsList').innerHTML = state.installedApps.map(a => `
-        <div class="lb-row">
-          <strong>${a.name}</strong>
-          <label class="switch"><input type="checkbox" ${a.blocked ? 'checked' : ''} onchange="toggleApp('${a.id}')" /><span class="slider"></span></label>
-        </div>`).join('');
-      document.getElementById('manualLinksList').innerHTML = state.manualLinks.map((l, i) => `
-        <div class="lb-row"><span class="muted">${l}</span><button class="del-btn" onclick="removeLink(${i})">×</button></div>`).join('');
-    }
-    function toggleApp(id) {
-      const a = state.installedApps.find(x => x.id === id);
-      if (a) { a.blocked = !a.blocked; save(); renderBlocker(); }
-    }
-    function addManualLink() {
-      const val = document.getElementById('manualLinkInput').value.trim();
-      if (!val) return;
-      state.manualLinks.push(val);
-      document.getElementById('manualLinkInput').value = '';
-      save(); renderBlocker();
-    }
-    function removeLink(idx) {
-      state.manualLinks.splice(idx, 1); save(); renderBlocker();
-    }
+    function deleteHabit(id) { state.habits = state.habits.filter(x => x.id !== id); save(); renderHabits(); renderPolarChart(); }
 
     document.addEventListener('DOMContentLoaded', () => {
       document.documentElement.setAttribute('data-theme', state.theme);
-      document.getElementById('adultBlockerToggle').checked = state.adultBlocker;
       document.getElementById('cleanBadge').style.display = state.adultBlocker ? 'inline-block' : 'none';
       document.getElementById('goalStudy').value = state.studyGoal;
       document.getElementById('goalFap').value = state.fapGoal;
       document.getElementById('goalReels').value = state.reelLimit;
       renderPolarChart();
+      renderSessions();
       renderLeaderboard();
       renderAutoReels();
       renderHabits();
       renderBlocker();
+      renderMoreSettings();
     });
   </script>
 </body>
