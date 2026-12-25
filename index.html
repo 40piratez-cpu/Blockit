@@ -2181,10 +2181,32 @@
               A ${innerR} ${innerR} 0 0 0 ${iStartA.x.toFixed(2)} ${iStartA.y.toFixed(2)} Z`;
     }
 
+
+    function getTodayStudyHoursFromSessions() {
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const list = Array.isArray(state.sessions) ? state.sessions : [];
+      let totalMins = 0;
+      for (const s of list) {
+        if (!s) continue;
+        const isToday = s.period === 'today' || s.date === todayIso;
+        if (!isToday) continue;
+        const dStr = String(s.duration || '');
+        const hMatch = dStr.match(/(\d+(?:\.\d+)?)\s*h/i);
+        const mMatch = dStr.match(/(\d+(?:\.\d+)?)\s*m/i);
+        if (hMatch) totalMins += parseFloat(hMatch[1]) * 60;
+        if (mMatch) totalMins += parseFloat(mMatch[1]);
+        if (!hMatch && !mMatch) {
+          const num = parseFloat(dStr);
+          if (!isNaN(num)) totalMins += num;
+        }
+      }
+      return Math.round((totalMins / 60) * 10) / 10;
+    }
+
     function renderPolarChart() {
       const svg = document.getElementById('polarChart');
       const slices = [
-        { val: `${state.studyDone}h / ${state.studyGoal}h`, label: 'Study Hours', pct: state.studyGoal > 0 ? Math.min(1, state.studyDone / state.studyGoal) : 0, grad: ['#fb923c', '#c2410c'], stroke: '#fdba74' },
+        { val: `${getTodayStudyHoursFromSessions()}h / ${state.studyGoal}h`, label: 'Study Hours', pct: state.studyGoal > 0 ? Math.min(1, getTodayStudyHoursFromSessions() / state.studyGoal) : 0, grad: ['#fb923c', '#c2410c'], stroke: '#fdba74' },
         { val: `${state.fapDays}d / ${state.fapGoal}d`, label: 'Fap Control', pct: state.fapGoal > 0 ? Math.min(1, state.fapDays / state.fapGoal) : 0, grad: ['#ea580c', '#9a3412'], stroke: '#fb923c' },
         { val: `${state.reels} / ${state.reelLimit}`, label: 'Reel Control', pct: state.reelLimit > 0 ? Math.min(1, state.reels / state.reelLimit) : 0, grad: ['#d97706', '#92400e'], stroke: '#fcd34d' }
       ];
@@ -2312,8 +2334,10 @@
               date: now.toISOString().slice(0, 10),
               period: 'today'
             });
+            state.studyDone = getTodayStudyHoursFromSessions();
             save();
             renderSessions();
+            renderPolarChart();
           }
         }, 1000);
       }
