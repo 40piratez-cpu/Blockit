@@ -3358,7 +3358,10 @@
     }
     function requestPartnerUninstall() {
       closeModal('uninstallProtectionModal');
-      alert('Partner approval request sent to Sarah M. Uninstall Protection will remain locked until approved.');
+      showPartnerRequestModal(
+        'Approval Request Sent',
+        'Partner approval request sent to <strong>Sarah M.</strong> Uninstall Protection will remain locked until approved.'
+      );
     }
 
     function openDisableConfirm(key, label) {
@@ -3428,7 +3431,29 @@
       clearInterval(_dcInterval);
       closeModal('disableConfirmModal');
       renderMoreSettings();
-      alert(`Disable request for "${_dcTargetLabel}" sent to your Accountability Partner (Sarah M.).`);
+      showPartnerRequestModal(
+        'Request Sent',
+        `Disable request for <strong>"${_dcTargetLabel}"</strong> sent to your Accountability Partner (Sarah M.).`
+      );
+    }
+  </script>
+
+  <!-- SURGICAL v24: POLISHED PARTNER REQUEST CONFIRMATION MODAL -->
+  <div id="partnerRequestModal" class="modal-backdrop modal-center" onclick="if(event.target===this) closeModal('partnerRequestModal')">
+    <div class="modal-sheet v23-modal" style="max-width:340px;text-align:center;">
+      <div style="width:46px;height:46px;margin:0 auto 12px;border-radius:14px;background:linear-gradient(135deg,rgba(52,211,153,0.2),rgba(16,185,129,0.1));border:1px solid rgba(52,211,153,0.45);display:flex;align-items:center;justify-content:center;color:#34d399;font-size:20px;font-weight:800;">✓</div>
+      <div id="partnerReqTitle" style="font-size:17px;font-weight:800;color:#ffffff;margin-bottom:8px;letter-spacing:-0.2px;">Request Sent</div>
+      <div id="partnerReqMsg" style="font-size:13.5px;line-height:1.5;color:#cbd5e1;margin-bottom:18px;"></div>
+      <button class="btn" style="width:100%;padding:11px 16px;border-radius:12px;font-size:14px;font-weight:700;background:linear-gradient(135deg,#ff8a1e,#ea580c);color:#fff;border:none;box-shadow:0 8px 20px rgba(255,138,30,0.28);cursor:pointer;" onclick="closeModal('partnerRequestModal')">Got it</button>
+    </div>
+  </div>
+  <script>
+    function showPartnerRequestModal(title, htmlMsg) {
+      const t = document.getElementById('partnerReqTitle');
+      const m = document.getElementById('partnerReqMsg');
+      if (t) t.textContent = title || 'Request Sent';
+      if (m) m.innerHTML = htmlMsg || '';
+      if (typeof openModal === 'function') openModal('partnerRequestModal');
     }
   </script>
 </body>
