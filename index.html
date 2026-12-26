@@ -2701,24 +2701,19 @@
       blockImgVidSearch: false,
       blockYtShorts: false,
       blockWaChannels: false,
+      isProSubscriber: false,
+      proPlanUntil: null,
+      focusManageLastResetAt: Date.now(),
       uninstallProtection: false,
       uninstallLockUntil: null,
-      uninstallLockDays: 1,
+      uninstallLockDays: 0,
       uninstallLockPlan: 'free',
       disableAttemptsLeft: 7,
       disableAttemptsDate: null,
       blockUnsupportedBrowsers: false,
       blockNewlyInstalled: false,
-      blocklistApps: [
-        { id: 'ig', name: 'Instagram', icon: 'IG', color: '#e1306c', blocked: true },
-        { id: 'yt', name: 'YouTube', icon: 'YT', color: '#ff0000', blocked: true },
-        { id: 'rd', name: 'Reddit', icon: 'RD', color: '#ff4500', blocked: true }
-      ],
-      blocklistUrls: [
-        { url: 'instagram.com/reels', blocked: true },
-        { url: 'youtube.com/shorts', blocked: true },
-        { url: 'twitter.com', blocked: true }
-      ],
+      blocklistApps: [],
+      blocklistUrls: [],
       blockedCountdown: 3,
       redirectUrl: 'https://google.com',
       autoTrack: false,
@@ -2729,21 +2724,9 @@
       fapDays: 0,
       fapGoal: 0,
       habits: [],
-      installedApps: [
-        { id: 'ig', name: 'Instagram', sub: '', color: '#e1306c', icon: 'IG', blocked: true },
-        { id: 'yt', name: 'YouTube', sub: 'Restricted except Whitelist below', color: '#ff0000', icon: 'YT', blocked: true },
-        { id: 'tt', name: 'TikTok', sub: '', color: '#111827', icon: 'TT', blocked: true },
-        { id: 'rd', name: 'Reddit', sub: '', color: '#ff4500', icon: 'RD', blocked: true }
-      ],
-      manualLinks: [
-        { url: 'instagram.com/reels', type: 'URL Match' },
-        { url: 'twitter.com/explore', type: 'Domain Match' }
-      ],
-      ytWhitelist: [
-        { name: 'MIT OpenCourseWare', handle: '@mitocw', cat: 'Educational • Science', color: '#a31f34', icon: 'MIT' },
-        { name: 'freeCodeCamp.org', handle: '@freecodecamp', cat: 'Programming • Tech', color: '#1e293b', icon: 'fCC' },
-        { name: 'Huberman Lab', handle: '@hubermanlab', cat: 'Health • Focus', color: '#374151', icon: 'HL' }
-      ],
+      installedApps: [],
+      manualLinks: [],
+      ytWhitelist: [],
       sessions: []
     };
 
@@ -2861,7 +2844,17 @@
     function save() { localStorage.setItem('blockit_v3', JSON.stringify(state)); }
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-    function openBlockerModal() { if (typeof openFocusLockWarn === 'function') { openFocusLockWarn(); } else { renderBlocker(); openModal('blockerModal'); } }
+    function openBlockerModal() {
+      if (typeof isFocusSessionActive === 'function' && isFocusSessionActive()) {
+        if (typeof showPartnerRequestModal === 'function') {
+          showPartnerRequestModal('Locked During Focus', 'You cannot edit your Distraction Blocker <strong>Manage List</strong> while a focus session is active. Wait until the timer ends.');
+        } else {
+          alert('Manage List is locked while a focus session is active.');
+        }
+        return;
+      }
+      if (typeof openFocusLockWarn === 'function') { openFocusLockWarn(); } else { renderBlocker(); openModal('blockerModal'); }
+    }
     function saveAndCloseBlocker() { save(); renderBlocker(); closeModal('blockerModal'); }
 
     function switchPage(page, btn) {
@@ -2968,6 +2961,7 @@
       openHardLockWarn(key);
     }
     function renderMoreSettings() {
+      if (typeof enforcePlanAndExpiryRules === 'function') enforcePlanAndExpiryRules();
       document.getElementById('adultBlockerToggle').checked = !!state.adultBlocker;
       document.getElementById('blockImgVidToggle').checked = !!state.blockImgVidSearch;
       document.getElementById('blockYtShortsToggle').checked = !!state.blockYtShorts;
@@ -3217,7 +3211,8 @@
               date: getLocalDateIso(now),
               period: 'today'
             });
-            state.studyDone = getTodayStudyHoursFromSessions();
+            if (typeof enforcePlanAndExpiryRules === 'function') enforcePlanAndExpiryRules();
+      state.studyDone = getTodayStudyHoursFromSessions();
             save();
             renderSessions();
             renderPolarChart();
@@ -3783,7 +3778,14 @@
       selectUninstallPlan('pro');
     }
     function confirmEnableUninstallProtection() {
-      const isPro = _selectedUninstallPlan === 'pro';
+      const wantPro = _selectedUninstallPlan === 'pro';
+      const isPro = wantPro && !!state.isProSubscriber;
+      if (wantPro && !state.isProSubscriber) {
+        if (typeof showPartnerRequestModal === 'function') {
+          showPartnerRequestModal('PRO Plan Required', 'Non-premium accounts can set Uninstall Protection for up to <strong>1 day (24 hours)</strong> only. Upgrade to PRO for custom multi-day hard locks.');
+        }
+        return;
+      }
       const inp = document.getElementById('uninstallDaysInput');
       const days = isPro ? Math.max(2, Math.min(365, parseInt(inp.value, 10) || 30)) : 1;
       state.uninstallProtection = true;
@@ -4259,6 +4261,68 @@
       renderBlocker();
       openModal('blockerModal');
     }
+  </script>
+
+  <script>
+    function enforcePlanAndExpiryRules() {
+      const now = Date.now();
+      let changed = false;
+
+      // 1) PRO subscription expiry check
+      if (state.isProSubscriber && state.proPlanUntil && now >= state.proPlanUntil) {
+        state.isProSubscriber = false;
+        state.proPlanUntil = null;
+        turnOffAllMorePageOptions();
+        changed = true;
+      }
+
+      // 2) Uninstall protection expiry check (Free 24h or PRO custom days)
+      if (state.uninstallProtection && state.uninstallLockUntil && now >= state.uninstallLockUntil) {
+        turnOffAllMorePageOptions();
+        changed = true;
+      }
+
+      // 3) Free-plan 24h reset for Focus Distraction Blocker Manage List
+      if (!state.isProSubscriber) {
+        const last = Number(state.focusManageLastResetAt) || now;
+        if (!state.focusManageLastResetAt) {
+          state.focusManageLastResetAt = now;
+          changed = true;
+        } else if (now - last >= 86400000) {
+          state.installedApps = [];
+          state.manualLinks = [];
+          state.ytWhitelist = [];
+          state.focusManageLastResetAt = now;
+          changed = true;
+        }
+      }
+
+      if (changed) {
+        save();
+        if (typeof updateCleanBadge === 'function') updateCleanBadge();
+        if (typeof renderPolarChart === 'function') renderPolarChart();
+        if (typeof renderBlocker === 'function') renderBlocker();
+      }
+    }
+
+    function turnOffAllMorePageOptions() {
+      state.adultBlocker = false;
+      state.adultBlockerStartDate = null;
+      state.fapDays = 0;
+      state.blockImgVidSearch = false;
+      state.blockYtShorts = false;
+      state.blockWaChannels = false;
+      state.uninstallProtection = false;
+      state.uninstallLockUntil = null;
+      state.uninstallLockDays = 0;
+      state.blockUnsupportedBrowsers = false;
+      state.blockNewlyInstalled = false;
+    }
+
+    function isFocusSessionActive() {
+      return typeof focusTimer !== 'undefined' && focusTimer !== null;
+    }
+
   </script>
 </body>
 </html>
