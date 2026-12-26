@@ -2500,8 +2500,8 @@
         </div>
 
         <div class="shield-bar" onclick="openBlockerModal()" style="cursor:pointer;">
-          <span style="color:#34d399;">✔</span>
-          Shield Armed • <span class="hl">142</span> Attempts Blocked • <span class="hl" id="homeBlockedCount">16</span> Apps Restricted
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;filter:drop-shadow(0 0 6px rgba(52,211,153,0.6));vertical-align:middle;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(52,211,153,0.18)"/><path d="M9 12l2 2 4-4"/></svg>
+          Shield Armed • <span class="hl" id="homeAttemptsBlocked">0</span> Attempts Blocked • <span class="hl" id="homeBlockedCount">0</span> Apps Restricted
         </div>
       </section>
 
@@ -2574,7 +2574,7 @@
         <!-- DISTRACTION BLOCKER (PLACED BETWEEN MILESTONES AND HISTORY) -->
         <div class="card row" style="cursor:pointer;" onclick="openBlockerModal()">
           <div>
-            <div class="card-title">Distraction Blocker</div>
+            <div class="card-title" style="display:flex;align-items:center;gap:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;filter:drop-shadow(0 0 6px rgba(52,211,153,0.6));vertical-align:middle;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(52,211,153,0.18)"/><path d="M9 12l2 2 4-4"/></svg><span>Distraction Blocker</span></div>
             <div class="muted" id="blockedSummary">5 Apps &amp; Links Restricted • 3 YouTube Channels Allowed</div>
           </div>
           <button class="manage-list-btn" onclick="event.stopPropagation(); openBlockerModal();"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Manage List ›</button>
@@ -2711,7 +2711,7 @@
           <div class="setting-row">
             <div>
               <div class="setting-label">Block adult content</div>
-              <div class="setting-sub">When OFF, Fap Control slice hides on Home and chart redistributes to 360°.</div>
+              <div class="setting-sub">When OFF, Self Control slice hides on Home and chart redistributes to 360°.</div>
             </div>
             <label class="switch">
               <input type="checkbox" id="adultBlockerToggle" onchange="toggleAdultBlocker(this.checked)" />
@@ -3036,7 +3036,7 @@
             </div>
           </div>
           <div class="s21-goal-field">
-            <div class="s21-goal-label">Fap (d)</div>
+            <div class="s21-goal-label">Self Control (d)</div>
             <div class="s21-input-wrap">
               <input type="number" id="goalFap" value="0" />
               <span class="s21-unit">days</span>
@@ -3173,6 +3173,7 @@
       studyGoal: 0,
       fapDays: 0,
       fapGoal: 0,
+      attemptsBlocked: 0,
       habits: [],
       installedApps: [],
       manualLinks: [],
@@ -3534,7 +3535,7 @@
       const svg = document.getElementById('polarChart');
       const slices = [
         { val: `${getTodayStudyHoursFromSessions()}h / ${state.studyGoal}h`, label: 'Study Hours', pct: state.studyGoal > 0 ? Math.min(1, getTodayStudyHoursFromSessions() / state.studyGoal) : 0, grad: ['#fb923c', '#c2410c'], stroke: '#fdba74' },
-        { val: `${state.fapDays}d / ${state.fapGoal}d`, label: 'Fap Control', pct: state.fapGoal > 0 ? Math.min(1, state.fapDays / state.fapGoal) : 0, grad: ['#ea580c', '#9a3412'], stroke: '#fb923c' },
+        { val: `${state.fapDays}d / ${state.fapGoal}d`, label: 'Self Control', pct: state.fapGoal > 0 ? Math.min(1, state.fapDays / state.fapGoal) : 0, grad: ['#ea580c', '#9a3412'], stroke: '#fb923c' },
         { val: `${state.reels} / ${state.reelLimit}`, label: 'Reel Control', pct: state.reelLimit > 0 ? Math.min(1, state.reels / state.reelLimit) : 0, grad: ['#d97706', '#92400e'], stroke: '#fcd34d' }
       ];
 
@@ -3793,7 +3794,9 @@
 
       document.getElementById('blockedSummary').textContent = `${total} Apps & Links Restricted • ${ytCount} YouTube Channels Allowed`;
       document.getElementById('blockerModalStatus').textContent = `● Active during Focus Sessions • ${total} Apps & Links Restricted`;
-      document.getElementById('homeBlockedCount').textContent = blockedApps + 12;
+      document.getElementById('homeBlockedCount').textContent = blockedApps;
+      const abEl = document.getElementById('homeAttemptsBlocked');
+      if (abEl) abEl.textContent = Number(state.attemptsBlocked || 0);
       document.getElementById('appsCountChip').textContent = `${blockedApps} restricted`;
       document.getElementById('linksCountChip').textContent = `${linksCount} links`;
       document.getElementById('ytCountChip').textContent = `${ytCount} Allowed`;
@@ -4608,6 +4611,10 @@
         state.disableAttemptsLeft = 7;
         save();
       }
+      state.attemptsBlocked = Number(state.attemptsBlocked || 0) + 1;
+      save();
+      const _abHome = document.getElementById('homeAttemptsBlocked');
+      if (_abHome) _abHome.textContent = state.attemptsBlocked;
       _dcTargetKey = key;
       _dcTargetLabel = label;
       document.getElementById('dcFeatureName').textContent = label;
@@ -6119,6 +6126,15 @@
         renderGuardianNotifList();
       }
     }
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const abEl = document.getElementById('homeAttemptsBlocked');
+      if (abEl && typeof state !== 'undefined') {
+        abEl.textContent = Number(state.attemptsBlocked || 0);
+      }
+    });
   </script>
 </body>
 </html>
