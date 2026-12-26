@@ -2216,6 +2216,9 @@
       outline: none;
     }
     .otp-box:focus { border-color: #ff8a1e; }
+
+    /* === SURGICAL v35: LOGOUT CONFIRMATION POPUP === */
+    #logoutConfirmModal { z-index: 10060 !important; }
 </style>
 </head>
 <body>
@@ -4735,8 +4738,8 @@
       document.getElementById('authSignupForm').style.display = isLogin ? 'none' : 'block';
       document.getElementById('authTagline').textContent = isLogin ? 'Welcome back' : 'Create your account';
       document.getElementById('authFooterNote').innerHTML = isLogin
-        ? 'No account? <span onclick="switchAuthTab('signup')">Switch to Sign Up</span>'
-        : 'Already have an account? <span onclick="switchAuthTab('login')">Switch to Login</span>';
+        ? 'No account? <span onclick="switchAuthTab(&quot;signup&quot;)">Switch to Sign Up</span>'
+        : 'Already have an account? <span onclick="switchAuthTab(&quot;login&quot;)">Switch to Login</span>';
       if (!isLogin) renderSignupAvatars();
     }
     function renderSignupAvatars() {
@@ -4799,6 +4802,13 @@
       document.getElementById('authScreen').classList.remove('open');
     }
     function handleLogout() {
+      openModal('logoutConfirmModal');
+    }
+    function cancelLogout() {
+      closeModal('logoutConfirmModal');
+    }
+    function confirmLogout() {
+      closeModal('logoutConfirmModal');
       localStorage.removeItem(SESSION_KEY);
       applyUserToUI();
       switchAuthTab('login');
@@ -4898,5 +4908,24 @@
       }
     });
   </script>
+
+  <!-- SURGICAL v35: LOGOUT CONFIRMATION POPUP -->
+  <div id="logoutConfirmModal" class="modal-backdrop modal-center" onclick="if(event.target===this) cancelLogout()">
+    <div class="modal-sheet v28-card">
+      <div class="v28-icon-ring">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </div>
+      <div class="v28-title">Logout?</div>
+      <div class="v28-body">Do you really want to logout?</div>
+      <div class="v28-actions">
+        <button class="v28-btn-cancel" onclick="cancelLogout()">Cancel</button>
+        <button class="v28-btn-confirm" onclick="confirmLogout()">Confirm</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
