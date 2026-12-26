@@ -3958,20 +3958,80 @@
     }
 
     function getDynamicLeaderboard(mode) {
-      const daySeed = getDailySeed() + (mode === 'monthly' ? 777 : 0);
-      const rand = seededRand(daySeed);
       const isMonthly = mode === 'monthly';
       const maxCap = isMonthly ? 720 : 168;
+      const now = new Date();
+      const dayIndex = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+      const epochDay = Math.floor(Date.UTC(2026, 11, 20) / 86400000);
+      const steps = Math.max(0, Math.min(60, dayIndex - epochDay));
+      const modeOffset = isMonthly ? 777 : 0;
 
-      const list = DUMMY_POOL_200.map((u, idx) => {
-        // Rotate daily so top entries and weekly numbers feel fresh every day
-        const jitter = rand();
-        const baseWk = 14 + (idx % 17) * 1.4 + jitter * 34;
-        const hrs = Math.min(maxCap, +(isMonthly ? baseWk * 3.85 : baseWk).toFixed(1));
-        const lastWk = Math.min(maxCap, +(hrs * (0.72 + rand() * 0.42)).toFixed(1));
+      // Deterministic initial Top 7 indices from DUMMY_POOL_200
+      let top3 = [0, 1, 2];       // ranks #1-#3 (podium)
+      let mid4 = [3, 4, 5, 6];    // ranks #4-#7
+      const inSet = () => new Set([...top3, ...mid4]);
+
+      // Simulate natural daily transitions:
+      // - Top 3 (podium): exactly 1 slips into ranks #4-#7, replaced by 1 climbing from #4-#7
+      // - Ranks #4-#7: keeps the slipped podium user + 1 staying mid user, rotates in 2 new users from #8-#200
+      for (let d = 1; d <= steps; d++) {
+        const r = seededRand((epochDay + d) * 131 + modeOffset);
+        const dropPos = Math.floor(r() * 3);     // 0, 1, or 2 in top3
+        const climbPos = Math.floor(r() * 4);    // 0..3 in mid4
+        const slipped = top3[dropPos];
+        const climbed = mid4[climbPos];
+
+        top3[dropPos] = climbed;
+
+        // Remaining mid4 users excluding the one who climbed
+        const remMid = mid4.filter((_, i) => i !== climbPos);
+        const stayPos = Math.floor(r() * remMid.length);
+        const staying = remMid[stayPos];
+
+        // Pick 2 brand-new users from DUMMY_POOL_200 not currently in Top 7
+        const used = new Set([...top3, slipped, staying]);
+        const newTwo = [];
+        let guard = 0;
+        while (newTwo.length < 2 && guard < 400) {
+          guard++;
+          const cand = Math.floor(r() * DUMMY_POOL_200.length);
+          if (!used.has(cand)) {
+            used.add(cand);
+            newTwo.push(cand);
+          }
+        }
+        // New #4-#7 contains the slipped podium user (so they can climb back later),
+        // 1 staying #4-#7 user, and 2 new entries from the 200-user pool
+        mid4 = [slipped, staying, ...newTwo];
+        // Light shuffle of #4-#7 so the slipped user lands naturally anywhere in 4-7
+        for (let i = mid4.length - 1; i > 0; i--) {
+          const j = Math.floor(r() * (i + 1));
+          const tmp = mid4[i]; mid4[i] = mid4[j]; mid4[j] = tmp;
+        }
+      }
+
+      const dayRand = seededRand(getDailySeed() + modeOffset);
+      // Assign strictly descending realistic hours for Top 7 so ranks #1-#7 match exact podium/list order
+      const topHrs = [];
+      let baseTop = isMonthly ? (245 + dayRand() * 35) : (58 + dayRand() * 14);
+      for (let i = 0; i < 7; i++) {
+        const h = Math.min(maxCap, +Math.max(isMonthly ? 80 : 20, baseTop).toFixed(1));
+        topHrs.push(h);
+        baseTop -= isMonthly ? (12 + dayRand() * 14) : (2.2 + dayRand() * 3.4);
+      }
+
+      const top7Idxs = [...top3, ...mid4];
+      const top7Set = new Set(top7Idxs);
+      const makeEntry = (idx, hrs, rankOrder) => {
+        const u = DUMMY_POOL_200[idx];
+        const lastWk = Math.min(maxCap, +(hrs * (0.76 + dayRand() * 0.36)).toFixed(1));
         const pacePct = lastWk > 0 ? Math.round(((hrs - lastWk) / lastWk) * 100) : 10;
         const pace = (pacePct >= 0 ? '+' : '') + pacePct + '% pace';
-        const status = pacePct >= 20 ? 'On fire' : pacePct >= 5 ? '↑ Up ' + (1 + (idx % 3)) : pacePct >= -5 ? 'Steady' : 'Rising';
+        const status = rankOrder === 0 ? 'On fire'
+          : pacePct >= 15 ? 'On fire'
+          : pacePct >= 4 ? '↑ Up ' + (1 + (idx % 2))
+          : pacePct >= -4 ? 'Steady'
+          : 'Rising';
         return {
           name: u.n,
           code: u.c,
@@ -3984,7 +4044,17 @@
           status,
           isMe: false
         };
-      });
+      };
+
+      const list = top7Idxs.map((idx, i) => makeEntry(idx, topHrs[i], i));
+
+      // Remaining 193 dummy users with strictly lower hours than #7 so Top 7 stays exact
+      const floor7 = topHrs[6] - (isMonthly ? 4 : 0.8);
+      for (let idx = 0; idx < DUMMY_POOL_200.length; idx++) {
+        if (top7Set.has(idx)) continue;
+        const hrs = Math.max(isMonthly ? 10 : 3, +(floor7 * (0.28 + dayRand() * 0.68)).toFixed(1));
+        list.push(makeEntry(idx, hrs, 99));
+      }
 
       // Real logged-in user enters the leaderboard ONLY with their real hours (capped at 168h/wk)
       const curUser = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
