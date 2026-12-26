@@ -2021,6 +2021,201 @@
 
     /* === SURGICAL v30: TEMPORARY FOCUS LOCK POPUP === */
     #focusLockWarnModal { z-index: 125 !important; }
+
+    /* === SURGICAL v34: LOGIN / SIGN UP / FORGOT PASSWORD OTP === */
+    #authScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 75% 18%, rgba(255, 138, 30, 0.14), transparent 45%),
+                  radial-gradient(circle at 20% 85%, rgba(255, 138, 30, 0.08), transparent 45%),
+                  #0d1117;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      overflow-y: auto;
+      padding: 28px 18px 40px;
+      color: #f8fafc;
+    }
+    #authScreen.open { display: flex; }
+    .auth-wrap {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    .auth-brand {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .auth-logo {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: #ffffff;
+    }
+    .auth-logo .dot {
+      color: #ff8a1e;
+      text-shadow: 0 0 18px rgba(255, 138, 30, 0.75);
+    }
+    .auth-tagline {
+      font-size: 13.5px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 18px;
+    }
+    .auth-tab {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .auth-tab.active {
+      background: linear-gradient(135deg, #ff8a1e, #ea580c);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(255, 138, 30, 0.35);
+    }
+    .auth-card {
+      background: rgba(22, 27, 36, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px;
+      padding: 20px 18px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+    }
+    .auth-field { margin-bottom: 13px; }
+    .auth-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+    .auth-input {
+      width: 100%;
+      box-sizing: border-box;
+      background: rgba(13, 17, 23, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: #f8fafc;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .auth-input:focus { border-color: #ff8a1e; }
+    .auth-hint {
+      font-size: 11px;
+      color: #fb923c;
+      margin-top: 5px;
+    }
+    .auth-forgot {
+      display: block;
+      text-align: right;
+      font-size: 12.5px;
+      color: #ff8a1e;
+      font-weight: 600;
+      margin: -4px 0 14px;
+      cursor: pointer;
+    }
+    .auth-primary-btn {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #ff8a1e, #ea580c);
+      box-shadow: 0 8px 24px rgba(255, 138, 30, 0.36);
+      cursor: pointer;
+    }
+    .auth-ava-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin: 6px 0 14px;
+    }
+    .auth-ava-btn {
+      padding: 2px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      background: #0d1117;
+      cursor: pointer;
+      aspect-ratio: 1;
+      overflow: hidden;
+    }
+    .auth-ava-btn.selected {
+      border-color: #ff8a1e;
+      box-shadow: 0 0 14px rgba(255, 138, 30, 0.55);
+    }
+    .auth-ava-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+    .auth-id-preview {
+      font-size: 11.5px;
+      color: #94a3b8;
+      background: rgba(13, 17, 23, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .auth-err {
+      font-size: 12px;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .auth-foot {
+      text-align: center;
+      font-size: 12.5px;
+      color: #94a3b8;
+      margin-top: 16px;
+    }
+    .auth-foot span { color: #ff8a1e; font-weight: 700; cursor: pointer; }
+    #forgotPwdModal { z-index: 10050 !important; }
+    .otp-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 8px 0 14px;
+    }
+    .otp-box {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 10px 0;
+      border-radius: 11px;
+      background: rgba(13, 17, 23, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      outline: none;
+    }
+    .otp-box:focus { border-color: #ff8a1e; }
 </style>
 </head>
 <body>
@@ -2621,7 +2816,7 @@
             <svg class="s21-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             <span>Accountability Guardian</span>
           </div>
-          <div class="muted s21-sub">Sarah M. • <span style="color:#34d399;font-weight:600;">● Synced</span></div>
+          <div class="muted s21-sub" id="settingsGuardianSub">Myself</div>
         </div>
         <button class="btn btn-ghost btn-pill s21-ghost-btn" onclick="alert('Guardian sync active.')">Manage ›</button>
       </div>
@@ -2643,12 +2838,12 @@
             <svg class="s21-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             <span>Account</span>
           </div>
-          <div class="muted s21-sub">Mohd. Sartaj</div>
+          <div class="muted s21-sub" id="settingsAccountNameSub">Not logged in</div>
         </div>
         <span class="s21-chevron">›</span>
       </div>
 
-      <div class="card row settings-v21-card settings-v21-logout" style="cursor:pointer;" onclick="alert('Logged out of Blockit demo session.')">
+      <div class="card row settings-v21-card settings-v21-logout" style="cursor:pointer;" onclick="handleLogout()">
         <div>
           <div class="settings-v21-card-head" style="color:#f87171;">
             <svg class="s21-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -2666,14 +2861,18 @@
   <!-- ACCOUNT DETAILS MODAL -->
   <div id="accountModal" class="modal-backdrop modal-center">
     <div class="modal-sheet">
-      <div class="row" style="margin-bottom:14px;">
+      <div class="row" style="margin-bottom:14px;align-items:center;">
         <div class="card-title">Account details</div>
-        <button class="icon-btn" onclick="closeModal('accountModal')">✕</button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="accModalUserIdBadge" style="font-size:11px;font-weight:800;color:#ff8a1e;background:rgba(255,138,30,0.14);border:1px solid rgba(255,138,30,0.4);padding:3px 9px;border-radius:999px;">—</span>
+          <button class="icon-btn" onclick="closeModal('accountModal')">✕</button>
+        </div>
       </div>
-      <div class="detail-row"><span class="muted">Name</span><strong>Mohd. Sartaj</strong></div>
-      <div class="detail-row"><span class="muted">Email</span><strong>sartaj52786@gmail.com</strong></div>
-      <div class="detail-row"><span class="muted">Premium status</span><span class="clean-pill">inactive</span></div>
-      <div class="detail-row"><span class="muted">Logged-in at</span><strong>18-Jul-2026 12:56:30 am</strong></div>
+      <div class="detail-row"><span class="muted">Name</span><strong id="accModalName">—</strong></div>
+      <div class="detail-row"><span class="muted">Email</span><strong id="accModalEmail">—</strong></div>
+      <div class="detail-row"><span class="muted">Guardian</span><strong id="accModalGuardian">Myself</strong></div>
+      <div class="detail-row"><span class="muted">Premium status</span><span class="clean-pill" id="accModalPro">inactive</span></div>
+      <div class="detail-row"><span class="muted">Logged-in at</span><strong id="accModalLoginAt">—</strong></div>
       <div class="detail-row"><span class="muted">App version</span><strong>1.6.0 (192)</strong></div>
       <button class="btn btn-ghost" style="width:100%;margin-top:14px;" onclick="closeModal('accountModal')">Close</button>
     </div>
@@ -3431,12 +3630,60 @@
       document.getElementById('lbMonthlyBtn').classList.toggle('active', m === 'monthly');
       renderLeaderboard();
     }
+    function getDailySeed() {
+      const d = new Date();
+      return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    }
+    function seededRand(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return () => { s = s * 16807 % 2147483647; return (s - 1) / 2147483646; };
+    }
+    function getDynamicLeaderboard(mode) {
+      const rand = seededRand(getDailySeed() + (mode === 'monthly' ? 777 : 0));
+      const basePool = [
+        { name: 'Rohan S.', code: 'BLK-204', initials: 'RS', avatar: 'ava_b2', status: 'On fire' },
+        { name: 'Sarah M.', code: 'BLK-102', initials: 'SM', avatar: 'ava_g1', status: '↑ Up 2' },
+        { name: 'Alex K.', code: 'BLK-103', initials: 'AK', avatar: 'ava_b3', status: 'Steady' },
+        { name: 'Marcus T.', code: 'BLK-104', initials: 'MT', avatar: 'ava_b4', status: 'Rising' },
+        { name: 'Liam Chen', code: 'BLK-105', initials: 'LC', avatar: 'ava_b5', status: '↑ Up 1' },
+        { name: 'Elena Rostova', code: 'BLK-106', initials: 'ER', avatar: 'ava_g2', status: 'Steady' },
+        { name: 'Dev Patel', code: 'BLK-107', initials: 'DP', avatar: 'ava_b6', status: 'On fire' }
+      ];
+      const list = basePool.map(u => {
+        const hrs = mode === 'monthly'
+          ? +(120 + rand() * 95).toFixed(1)
+          : +(32 + rand() * 32).toFixed(1);
+        const pace = '+' + Math.round(6 + rand() * 28) + '% pace';
+        return { ...u, hours: hrs, pace, isMe: false };
+      });
+      // Real logged-in user enters the leaderboard ONLY with their real hours
+      const curUser = getCurrentUser();
+      if (curUser) {
+        const myHrs = +(typeof getTodayStudyHoursFromSessions === 'function' ? getTodayStudyHoursFromSessions() : (state.studyDone || 0)).toFixed(1);
+        if (myHrs > 0) {
+          list.push({
+            name: curUser.name + ' (You)',
+            code: curUser.userId,
+            initials: (curUser.name || 'U').slice(0, 2).toUpperCase(),
+            avatar: curUser.avatar || state.avatar || 'ava_b1',
+            hours: myHrs,
+            pace: '+Live',
+            status: 'You',
+            isMe: true
+          });
+        }
+      }
+      list.sort((a, b) => b.hours - a.hours);
+      return list;
+    }
+
     function renderLeaderboard() {
-      const list = LB_DATA[lbMode];
+      const list = getDynamicLeaderboard(lbMode);
       const q = (document.getElementById('lbSearch').value || '').toLowerCase();
       const [first, second, third] = list;
       const myAva = state.avatar || 'ava_b1';
-      const avaFor = (u, fallback) => (u && u.name && u.name.startsWith('You')) ? getAvatarSVG(myAva) : getAvatarSVG((u && u.avatar) || fallback);
+      const avaFor = (u, fallback) => (u && u.isMe) ? getAvatarSVG(myAva) : getAvatarSVG((u && u.avatar) || fallback);
 
       document.getElementById('podiumContainer').className = 'podium-3d';
       document.getElementById('podiumContainer').innerHTML = `
@@ -4337,6 +4584,319 @@
         alert('This is for PRO users.');
       }
     }
+  </script>
+
+  <!-- SURGICAL v34: LOGIN / SIGN UP FULL SCREEN -->
+  <div id="authScreen">
+    <div class="auth-wrap">
+      <div class="auth-brand">
+        <div class="auth-logo">blockit<span class="dot">.</span></div>
+        <div class="auth-tagline" id="authTagline">Welcome back</div>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="authTabLogin" class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+        <button id="authTabSignup" class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <div class="auth-card">
+        <div id="authErrBox" class="auth-err"></div>
+
+        <!-- LOGIN FORM -->
+        <div id="authLoginForm">
+          <div class="auth-field">
+            <label class="auth-label">Email Address</label>
+            <input type="email" id="loginEmail" class="auth-input" placeholder="Enter your email" />
+          </div>
+          <div class="auth-field">
+            <label class="auth-label">Password</label>
+            <input type="password" id="loginPassword" class="auth-input" placeholder="Enter your password" />
+          </div>
+          <span class="auth-forgot" onclick="openForgotPwdModal()">Forgot Password?</span>
+          <button class="auth-primary-btn" onclick="submitLogin()">Login</button>
+        </div>
+
+        <!-- SIGN UP FORM -->
+        <div id="authSignupForm" style="display:none;">
+          <div class="auth-field">
+            <label class="auth-label">Full Name</label>
+            <input type="text" id="signupName" class="auth-input" placeholder="Enter your name" />
+          </div>
+          <div class="auth-field">
+            <label class="auth-label">Email Address</label>
+            <input type="email" id="signupEmail" class="auth-input" placeholder="you@example.com" />
+          </div>
+          <div class="auth-field">
+            <label class="auth-label">Password</label>
+            <input type="password" id="signupPassword" class="auth-input" placeholder="Create password" />
+            <div class="auth-hint">7+ chars • 1 Capital • 1 Number • 1 Special</div>
+          </div>
+          <div class="auth-field">
+            <label class="auth-label">Accessibility Guardian (Optional)</label>
+            <input type="text" id="signupGuardian" class="auth-input" placeholder="Myself (default) or guardian email" />
+          </div>
+          <div class="auth-field">
+            <label class="auth-label">Choose Avatar</label>
+            <div class="auth-ava-grid" id="signupAvatarGrid"></div>
+          </div>
+          <div class="auth-id-preview">
+            <span>ⓘ</span>
+            <span>Unique ID assigned on signup (e.g. BLK-482)</span>
+          </div>
+          <button class="auth-primary-btn" onclick="submitSignup()">Create Account</button>
+        </div>
+      </div>
+
+      <div class="auth-foot" id="authFooterNote">
+        No account? <span onclick="switchAuthTab('signup')">Switch to Sign Up</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SURGICAL v34: FORGOT PASSWORD (4-DIGIT OTP RESET) MODAL -->
+  <div id="forgotPwdModal" class="modal-backdrop modal-center" onclick="if(event.target===this) closeModal('forgotPwdModal')">
+    <div class="modal-sheet v28-card" style="text-align:left !important;">
+      <div class="v28-icon-ring" style="width:54px;height:54px;margin-bottom:10px;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+      </div>
+      <div class="v28-title" style="text-align:center;">Reset Password</div>
+      <div style="text-align:center;font-size:12px;color:#94a3b8;margin-bottom:14px;">Enter your registered email to receive a 4-digit OTP</div>
+
+      <div id="fpMsg" class="auth-err" style="display:none;"></div>
+
+      <label class="auth-label" style="font-size:11px;color:#94a3b8;text-transform:uppercase;">Step 1: Registered Email</label>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <input type="email" id="fpEmail" class="auth-input" placeholder="yourname@email.com" style="flex:1;" />
+        <button class="v25-save-btn" style="padding:0 13px;white-space:nowrap;" onclick="sendResetOtp()">Send OTP</button>
+      </div>
+
+      <div id="fpOtpSection" style="display:none;">
+        <label class="auth-label" style="font-size:11px;color:#94a3b8;text-transform:uppercase;">Step 2: Enter 4-Digit OTP</label>
+        <div class="otp-row">
+          <input maxlength="1" class="otp-box" id="otp1" oninput="if(this.value) document.getElementById('otp2').focus()" />
+          <input maxlength="1" class="otp-box" id="otp2" oninput="if(this.value) document.getElementById('otp3').focus()" />
+          <input maxlength="1" class="otp-box" id="otp3" oninput="if(this.value) document.getElementById('otp4').focus()" />
+          <input maxlength="1" class="otp-box" id="otp4" />
+        </div>
+
+        <label class="auth-label" style="font-size:11px;color:#94a3b8;text-transform:uppercase;">Step 3: New Password</label>
+        <input type="password" id="fpNewPassword" class="auth-input" placeholder="Enter new password" />
+        <div class="auth-hint" style="margin-bottom:16px;">7+ chars • 1 Capital • 1 Number • 1 Special</div>
+      </div>
+
+      <div class="v28-actions" style="margin-top:10px;">
+        <button class="v28-btn-cancel" onclick="closeModal('forgotPwdModal')">Cancel</button>
+        <button class="v28-btn-confirm" onclick="confirmResetPassword()">Reset Password</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const USERS_KEY = 'blockit_users_v1';
+    const SESSION_KEY = 'blockit_session_email_v1';
+    let _signupAvatar = 'ava_b1';
+    let _pendingOtp = null;
+    let _pendingOtpEmail = null;
+
+    function getUsers() {
+      try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch { return []; }
+    }
+    function saveUsers(list) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(list));
+    }
+    function getCurrentUser() {
+      const email = localStorage.getItem(SESSION_KEY);
+      if (!email) return null;
+      return getUsers().find(u => u.email.toLowerCase() === email.toLowerCase()) || null;
+    }
+    function isValidPassword(pwd) {
+      return pwd.length >= 7 && /[A-Z]/.test(pwd) && /[0-9]/.test(pwd) && /[^A-Za-z0-9]/.test(pwd);
+    }
+    function generateUniqueUserId(users) {
+      const used = new Set(users.map(u => u.userId));
+      let id;
+      do {
+        id = 'BLK-' + Math.floor(100 + Math.random() * 900);
+      } while (used.has(id));
+      return id;
+    }
+    function showAuthErr(msg) {
+      const el = document.getElementById('authErrBox');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = msg ? 'block' : 'none';
+    }
+    function switchAuthTab(tab) {
+      showAuthErr('');
+      const isLogin = tab === 'login';
+      document.getElementById('authTabLogin').classList.toggle('active', isLogin);
+      document.getElementById('authTabSignup').classList.toggle('active', !isLogin);
+      document.getElementById('authLoginForm').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('authSignupForm').style.display = isLogin ? 'none' : 'block';
+      document.getElementById('authTagline').textContent = isLogin ? 'Welcome back' : 'Create your account';
+      document.getElementById('authFooterNote').innerHTML = isLogin
+        ? 'No account? <span onclick="switchAuthTab('signup')">Switch to Sign Up</span>'
+        : 'Already have an account? <span onclick="switchAuthTab('login')">Switch to Login</span>';
+      if (!isLogin) renderSignupAvatars();
+    }
+    function renderSignupAvatars() {
+      const grid = document.getElementById('signupAvatarGrid');
+      if (!grid || typeof AVATAR_LIST === 'undefined') return;
+      grid.innerHTML = AVATAR_LIST.map(a => `
+        <button type="button" class="auth-ava-btn ${_signupAvatar === a.id ? 'selected' : ''}" onclick="_signupAvatar='${a.id}'; renderSignupAvatars();" title="${a.label}">
+          <img src="${a.src}" alt="${a.label}" />
+        </button>
+      `).join('');
+    }
+    function submitSignup() {
+      showAuthErr('');
+      const name = (document.getElementById('signupName').value || '').trim();
+      const email = (document.getElementById('signupEmail').value || '').trim().toLowerCase();
+      const pwd = document.getElementById('signupPassword').value || '';
+      const guardian = (document.getElementById('signupGuardian').value || '').trim() || 'Myself';
+
+      if (!name) return showAuthErr('Please enter your name.');
+      if (!email || !email.includes('@')) return showAuthErr('Please enter a valid email address.');
+      if (!isValidPassword(pwd)) return showAuthErr('Password must be 7+ chars with 1 capital letter, 1 number, and 1 special character.');
+
+      const users = getUsers();
+      if (users.some(u => u.email.toLowerCase() === email)) {
+        return showAuthErr('An account with this email already exists. Please Login.');
+      }
+
+      const userId = generateUniqueUserId(users);
+      const user = {
+        userId,
+        name,
+        email,
+        password: pwd,
+        guardian,
+        avatar: _signupAvatar || 'ava_b1',
+        loggedInAt: new Date().toLocaleString()
+      };
+      users.push(user);
+      saveUsers(users);
+      localStorage.setItem(SESSION_KEY, email);
+      state.avatar = user.avatar;
+      save();
+      applyUserToUI();
+      document.getElementById('authScreen').classList.remove('open');
+    }
+    function submitLogin() {
+      showAuthErr('');
+      const email = (document.getElementById('loginEmail').value || '').trim().toLowerCase();
+      const pwd = document.getElementById('loginPassword').value || '';
+      const users = getUsers();
+      const user = users.find(u => u.email.toLowerCase() === email && u.password === pwd);
+      if (!user) return showAuthErr('Invalid email or password.');
+
+      user.loggedInAt = new Date().toLocaleString();
+      saveUsers(users);
+      localStorage.setItem(SESSION_KEY, email);
+      state.avatar = user.avatar || 'ava_b1';
+      save();
+      applyUserToUI();
+      document.getElementById('authScreen').classList.remove('open');
+    }
+    function handleLogout() {
+      localStorage.removeItem(SESSION_KEY);
+      applyUserToUI();
+      switchAuthTab('login');
+      document.getElementById('authScreen').classList.add('open');
+    }
+    function openForgotPwdModal() {
+      _pendingOtp = null;
+      _pendingOtpEmail = null;
+      document.getElementById('fpMsg').style.display = 'none';
+      document.getElementById('fpOtpSection').style.display = 'none';
+      document.getElementById('fpEmail').value = document.getElementById('loginEmail').value || '';
+      ['otp1','otp2','otp3','otp4','fpNewPassword'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+      openModal('forgotPwdModal');
+    }
+    function sendResetOtp() {
+      const email = (document.getElementById('fpEmail').value || '').trim().toLowerCase();
+      const msg = document.getElementById('fpMsg');
+      const user = getUsers().find(u => u.email.toLowerCase() === email);
+      if (!user) {
+        msg.style.color = '#fca5a5';
+        msg.style.borderColor = 'rgba(239,68,68,0.35)';
+        msg.textContent = 'No account found with this email.';
+        msg.style.display = 'block';
+        return;
+      }
+      _pendingOtp = String(Math.floor(1000 + Math.random() * 9000));
+      _pendingOtpEmail = email;
+      document.getElementById('fpOtpSection').style.display = 'block';
+      msg.style.color = '#fde68a';
+      msg.style.borderColor = 'rgba(255,138,30,0.45)';
+      msg.textContent = `OTP sent (demo preview): ${_pendingOtp}`;
+      msg.style.display = 'block';
+    }
+    function confirmResetPassword() {
+      const msg = document.getElementById('fpMsg');
+      if (!_pendingOtp || !_pendingOtpEmail) {
+        msg.style.color = '#fca5a5';
+        msg.textContent = 'Please enter your email and tap Send OTP first.';
+        msg.style.display = 'block';
+        return;
+      }
+      const entered = ['otp1','otp2','otp3','otp4'].map(id => (document.getElementById(id).value || '').trim()).join('');
+      if (entered !== _pendingOtp) {
+        msg.style.color = '#fca5a5';
+        msg.textContent = 'Incorrect 4-digit OTP.';
+        msg.style.display = 'block';
+        return;
+      }
+      const newPwd = document.getElementById('fpNewPassword').value || '';
+      if (!isValidPassword(newPwd)) {
+        msg.style.color = '#fca5a5';
+        msg.textContent = 'Password must be 7+ chars with 1 capital, 1 number, and 1 special char.';
+        msg.style.display = 'block';
+        return;
+      }
+      const users = getUsers();
+      const idx = users.findIndex(u => u.email.toLowerCase() === _pendingOtpEmail);
+      if (idx !== -1) {
+        users[idx].password = newPwd;
+        saveUsers(users);
+      }
+      closeModal('forgotPwdModal');
+      switchAuthTab('login');
+      document.getElementById('loginEmail').value = _pendingOtpEmail;
+      document.getElementById('loginPassword').value = '';
+      showAuthErr('');
+    }
+    function applyUserToUI() {
+      const u = getCurrentUser();
+      const gSub = document.getElementById('settingsGuardianSub');
+      const aSub = document.getElementById('settingsAccountNameSub');
+      if (gSub) gSub.textContent = (u && u.guardian && u.guardian !== 'Myself') ? u.guardian : 'Myself';
+      if (aSub) aSub.textContent = u ? `${u.name} • ${u.userId}` : 'Not logged in';
+
+      const bId = document.getElementById('accModalUserIdBadge');
+      const nEl = document.getElementById('accModalName');
+      const eEl = document.getElementById('accModalEmail');
+      const gEl = document.getElementById('accModalGuardian');
+      const pEl = document.getElementById('accModalPro');
+      const lEl = document.getElementById('accModalLoginAt');
+      if (bId) bId.textContent = u ? u.userId : 'GUEST';
+      if (nEl) nEl.textContent = u ? u.name : '—';
+      if (eEl) eEl.textContent = u ? u.email : '—';
+      if (gEl) gEl.textContent = (u && u.guardian) ? u.guardian : 'Myself';
+      if (pEl) pEl.textContent = (state && state.isProSubscriber) ? 'active' : 'inactive';
+      if (lEl) lEl.textContent = u ? (u.loggedInAt || '—') : '—';
+
+      if (typeof updateSettingsAvatarPreview === 'function') updateSettingsAvatarPreview();
+      if (typeof renderLeaderboard === 'function') renderLeaderboard();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSignupAvatars();
+      applyUserToUI();
+      if (!getCurrentUser()) {
+        document.getElementById('authScreen').classList.add('open');
+      }
+    });
   </script>
 </body>
 </html>
