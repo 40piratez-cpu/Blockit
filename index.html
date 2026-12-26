@@ -2018,6 +2018,9 @@
       box-shadow: 0 8px 22px rgba(255, 138, 30, 0.38);
       cursor: pointer;
     }
+
+    /* === SURGICAL v30: TEMPORARY FOCUS LOCK POPUP === */
+    #focusLockWarnModal { z-index: 125 !important; }
 </style>
 </head>
 <body>
@@ -2858,7 +2861,7 @@
     function save() { localStorage.setItem('blockit_v3', JSON.stringify(state)); }
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-    function openBlockerModal() { renderBlocker(); openModal('blockerModal'); }
+    function openBlockerModal() { if (typeof openFocusLockWarn === 'function') { openFocusLockWarn(); } else { renderBlocker(); openModal('blockerModal'); } }
     function saveAndCloseBlocker() { save(); renderBlocker(); closeModal('blockerModal'); }
 
     function switchPage(page, btn) {
@@ -3960,8 +3963,12 @@
     ];
 
     function openBlocklistPage() {
-      renderBlocklistPage();
-      openModal('blocklistPageModal');
+      if (typeof openHardLockWarn === 'function') {
+        openHardLockWarn('blocklistPage');
+      } else {
+        renderBlocklistPage();
+        openModal('blocklistPageModal');
+      }
     }
     function scrollBlocklistSection(which) {
       document.getElementById('blTabApps').classList.toggle('active', which === 'apps');
@@ -4135,6 +4142,10 @@
       blockNewlyInstalled: {
         badge: 'Block newly installed apps',
         body: "Turning this option ON applies a hard lock. Newly installed apps will be completely blocked until you delete this app or get permission from your guardian (if any)."
+      },
+      blocklistPage: {
+        badge: 'Blocklist (Apps & URLs)',
+        body: "Turning this option ON applies a hard lock. You won't be able to access blocked apps or URLs on this blocklist until you delete this app or get permission from your guardian (if any)."
       }
     };
 
@@ -4159,8 +4170,12 @@
     }
 
     function cancelHardLockWarn() {
+      const key = _hlPendingKey;
       _hlPendingKey = null;
       closeModal('hardLockWarnModal');
+      if (key === 'blocklistPage') {
+        closeModal('blocklistPageModal');
+      }
       if (typeof renderMoreSettings === 'function') renderMoreSettings();
       if (typeof renderBlocklistPage === 'function') renderBlocklistPage();
     }
@@ -4170,6 +4185,11 @@
       _hlPendingKey = null;
       closeModal('hardLockWarnModal');
       if (!key) return;
+      if (key === 'blocklistPage') {
+        if (typeof renderBlocklistPage === 'function') renderBlocklistPage();
+        openModal('blocklistPageModal');
+        return;
+      }
 
       if (key === 'adultBlocker') {
         state.adultBlocker = true;
@@ -4198,6 +4218,46 @@
         save();
         if (typeof renderMoreSettings === 'function') renderMoreSettings();
       }
+    }
+  </script>
+
+  <!-- SURGICAL v30: TEMPORARY FOCUS LOCK POPUP (DISTRACTION BLOCKER MANAGE LIST) -->
+  <div id="focusLockWarnModal" class="modal-backdrop modal-center" onclick="if(event.target===this) cancelFocusLockWarn()">
+    <div class="modal-sheet v28-card">
+      <div class="v28-icon-ring">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="13" r="8"/>
+          <path d="M12 9v4l2 2"/>
+          <path d="M5 3L2 6"/>
+          <path d="M22 6l-3-3"/>
+          <path d="M9 2h6"/>
+        </svg>
+      </div>
+      <div class="v28-title">Temporary Focus Lock</div>
+      <div class="v28-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/>
+        </svg>
+        <span>Distraction Blocker • Manage List</span>
+      </div>
+      <div class="v28-body">Any app or link added to this list — and any YouTube channel not in your whitelist — will be locked until your focus session ends. This is a temporary lock.</div>
+      <div class="v28-actions">
+        <button class="v28-btn-cancel" onclick="cancelFocusLockWarn()">Cancel</button>
+        <button class="v28-btn-confirm" onclick="confirmFocusLockWarn()">Confirm</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    function openFocusLockWarn() {
+      openModal('focusLockWarnModal');
+    }
+    function cancelFocusLockWarn() {
+      closeModal('focusLockWarnModal');
+    }
+    function confirmFocusLockWarn() {
+      closeModal('focusLockWarnModal');
+      renderBlocker();
+      openModal('blockerModal');
     }
   </script>
 </body>
