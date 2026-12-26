@@ -2432,6 +2432,38 @@
       font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 9px;
       display: inline-block;
     }
+
+    /* === SURGICAL v42: GUARDIAN TOOLTIP & MANAGE GUARDIAN MODAL === */
+    .g-tip-bubble {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 26px;
+      z-index: 60;
+      max-width: 248px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: rgba(15, 19, 26, 0.96);
+      border: 1px solid rgba(255, 138, 30, 0.55);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.75), 0 0 16px rgba(255,138,30,0.16);
+      color: #f1f5f9;
+      font-size: 11.5px;
+      line-height: 1.4;
+      pointer-events: none;
+    }
+    .g-tip-bubble.open { display: block; }
+    #manageGuardianModal { z-index: 10050 !important; }
+    .mg-link-box {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 138, 30, 0.35);
+      color: #fdba74;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      word-break: break-all;
+      margin: 12px 0;
+    }
 </style>
 </head>
 <body>
@@ -3038,7 +3070,7 @@
           </div>
           <div class="muted s21-sub" id="settingsGuardianSub">Myself</div>
         </div>
-        <button class="btn btn-ghost btn-pill s21-ghost-btn" onclick="alert('Guardian sync active.')">Manage ›</button>
+        <button class="btn btn-ghost btn-pill s21-ghost-btn" onclick="openManageGuardianModal()">Manage ›</button>
       </div>
 
       <div class="card row settings-v21-card settings-v21-row" style="cursor:pointer;" onclick="openAvatarModal()">
@@ -5150,9 +5182,13 @@
             <input type="password" id="signupPassword" class="auth-input" placeholder="Create password" />
             <div class="auth-hint">7+ chars • 1 Capital • 1 Number • 1 Special</div>
           </div>
-          <div class="auth-field">
-            <label class="auth-label">Accessibility Guardian (Optional)</label>
-            <input type="text" id="signupGuardian" class="auth-input" placeholder="Myself (default) or guardian email" />
+          <div class="auth-field" style="position:relative;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <label class="auth-label" style="margin-bottom:0;">Guardian ID or Email (Optional)</label>
+              <button type="button" id="guardianTooltipBtn" aria-label="Guardian info" onclick="toggleGuardianTooltip(event)" style="width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,138,30,0.55);background:rgba(255,138,30,0.12);color:#fdba74;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;line-height:1;padding:0;">i</button>
+            </div>
+            <input type="text" id="signupGuardian" class="auth-input" placeholder="e.g., CHL-277 or email@domain.com" />
+            <div id="guardianTooltipBubble" class="g-tip-bubble">Enter your guardian’s AAA-000 ID or email. Leave blank for Myself.</div>
           </div>
           <div class="auth-field">
             <label class="auth-label">Choose Avatar</label>
@@ -5277,7 +5313,20 @@
       const name = (document.getElementById('signupName').value || '').trim();
       const email = (document.getElementById('signupEmail').value || '').trim().toLowerCase();
       const pwd = document.getElementById('signupPassword').value || '';
-      const guardian = (document.getElementById('signupGuardian').value || '').trim() || 'Myself';
+      const rawGuardian = (document.getElementById('signupGuardian').value || '').trim();
+      let guardianInput = '';
+      let guardianType = null;
+      if (rawGuardian) {
+        if (rawGuardian.includes('@')) {
+          guardianInput = rawGuardian.toLowerCase();
+          guardianType = 'email';
+        } else if (/^[A-Za-z]{3}-\d{3}$/.test(rawGuardian)) {
+          guardianInput = rawGuardian.toUpperCase();
+          guardianType = 'id';
+        } else {
+          return showAuthErr('Enter a valid Guardian Unique ID (AAA-000) or email, or leave blank for Myself.');
+        }
+      }
 
       if (!name) return showAuthErr('Please enter your name.');
       if (!email || !email.includes('@')) return showAuthErr('Please enter a valid email address.');
@@ -5294,7 +5343,9 @@
         name,
         email,
         password: pwd,
-        guardian,
+        guardian: 'Myself',
+        guardianStatus: guardianInput ? 'pending' : 'self',
+        pendingGuardian: guardianInput || null,
         avatar: _signupAvatar || 'ava_b1',
         loggedInAt: new Date().toLocaleString()
       };
@@ -5303,6 +5354,9 @@
       localStorage.setItem(SESSION_KEY, email);
       state.avatar = user.avatar;
       save();
+      if (guardianInput && typeof pushGuardianInviteNotif === 'function') {
+        pushGuardianInviteNotif(user, guardianInput, guardianType);
+      }
       applyUserToUI();
       document.getElementById('authScreen').classList.remove('open');
     }
@@ -5401,7 +5455,15 @@
       const u = getCurrentUser();
       const gSub = document.getElementById('settingsGuardianSub');
       const aSub = document.getElementById('settingsAccountNameSub');
-      if (gSub) gSub.textContent = (u && u.guardian && u.guardian !== 'Myself') ? u.guardian : 'Myself';
+      if (gSub) {
+        if (u && u.guardianStatus === 'active' && u.guardian && u.guardian !== 'Myself') {
+          gSub.innerHTML = `${u.guardian} <span style="color:#34d399;font-weight:700;">• ● Active</span>`;
+        } else if (u && u.guardianStatus === 'pending' && u.pendingGuardian) {
+          gSub.innerHTML = `Pending • <span style="color:#fdba74;">${u.pendingGuardian}</span>`;
+        } else {
+          gSub.textContent = (u && u.guardian && u.guardian !== 'Myself') ? u.guardian : 'Myself';
+        }
+      }
       if (aSub) aSub.textContent = u ? `${u.name} • ${u.userId}` : 'Not logged in';
 
       const bId = document.getElementById('accModalUserIdBadge');
@@ -5771,6 +5833,52 @@
             </div>`;
         }
 
+        // Guardian Invite Card (Accept / Decline)
+        if (n.type === 'guardian_invite') {
+          const actionHtml = n.status === 'pending'
+            ? `<div class="gn-actions">
+                 <button class="gn-btn-cancel" onclick="event.stopPropagation(); decideGuardianInvite('${n.id}', false)">Decline</button>
+                 <button class="gn-btn-confirm" onclick="event.stopPropagation(); decideGuardianInvite('${n.id}', true)">Accept</button>
+               </div>`
+            : `<span class="gn-status-note" style="background:${n.status === 'accepted' ? 'rgba(16,185,129,0.16)' : 'rgba(148,163,184,0.14)'};color:${n.status === 'accepted' ? '#6ee7b7' : '#cbd5e1'};">${n.status === 'accepted' ? 'Accepted • Active Guardian' : 'Declined'}</span>`;
+          return `
+            <div class="gn-item ${n.read ? '' : 'unread'}">
+              <div class="gn-item-top">
+                <div class="gn-tag-wrap">
+                  ${dotHtml}
+                  <span class="gn-item-tag">🛡 Guardian Request</span>
+                </div>
+                <span class="gn-item-time">${n.time}</span>
+              </div>
+              <div class="gn-user-row">
+                <div class="gn-ava">${getAvatarSVG(avaId)}</div>
+                <div>
+                  <div class="gn-user-name">${n.userName}</div>
+                  <div class="gn-pills">
+                    <span class="gn-pill">${n.userId}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="gn-item-body"><strong>${n.userName}</strong> (<strong>${n.userId}</strong>) wants you to be their Accessibility Guardian.</div>
+              ${actionHtml}
+            </div>`;
+        }
+
+        // Guardian Declined Feedback Card (sent back to the user)
+        if (n.type === 'guardian_declined') {
+          return `
+            <div class="gn-item ${n.read ? '' : 'unread'}" onclick="markNotifRead('${n.id}')">
+              <div class="gn-item-top">
+                <div class="gn-tag-wrap">
+                  ${dotHtml}
+                  <span class="gn-item-tag">Guardian Update</span>
+                </div>
+                <span class="gn-item-time">${n.time}</span>
+              </div>
+              <div class="gn-item-body"><strong>${n.guardianLabel}</strong> has declined your request to be your Accessibility Guardian. Your account remains on <strong>Myself</strong>.</div>
+            </div>`;
+        }
+
         // Hard-Lock Request Card (short exact wording: "Wants to turn off [Feature Name]" + inline Cancel / Confirm)
         const actionHtml = n.status === 'pending'
           ? `<div class="gn-actions">
@@ -5868,6 +5976,149 @@
       ensureFridayWeeklyReportNotif();
       updateNotifDot();
     });
+  </script>
+
+  <!-- SURGICAL v42: MANAGE GUARDIAN INVITE LINK MODAL -->
+  <div id="manageGuardianModal" class="modal-backdrop modal-center" onclick="if(event.target===this) closeModal('manageGuardianModal')">
+    <div class="modal-sheet gn-card" style="max-width:368px !important;">
+      <div class="gn-head">
+        <div class="gn-head-left">
+          <button class="icon-btn" style="width:32px;height:32px;font-size:13px;" onclick="closeModal('manageGuardianModal')">✕</button>
+          <div>
+            <div class="gn-title" style="font-size:16.5px;">Manage Guardian</div>
+            <div class="gn-sub" id="mgStatusSub">Myself</div>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:12.5px;color:#cbd5e1;line-height:1.48;">
+        Copy this unique link and send it to your guardian. If they have the app installed, it opens directly to their Notifications inbox to accept your request.
+      </div>
+      <div id="mgUniqueLink" class="mg-link-box">https://blockit.app/guardian?token=BLK-0000</div>
+      <button type="button" id="mgCopyBtn" class="gn-btn-confirm" style="width:100%;padding:11px;margin-bottom:8px;" onclick="copyGuardianInviteLink()">Copy</button>
+      <button type="button" class="up-close-btn" onclick="closeModal('manageGuardianModal')">Close</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleGuardianTooltip(e) {
+      if (e) e.stopPropagation();
+      const b = document.getElementById('guardianTooltipBubble');
+      if (b) b.classList.toggle('open');
+    }
+    document.addEventListener('click', (e) => {
+      const b = document.getElementById('guardianTooltipBubble');
+      if (b && b.classList.contains('open') && e.target.id !== 'guardianTooltipBtn') {
+        b.classList.remove('open');
+      }
+    });
+
+    function generateGuardianToken() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let t = '';
+      for (let i = 0; i < 4; i++) t += chars[Math.floor(Math.random() * chars.length)];
+      return t + '-' + (1000 + Math.floor(Math.random() * 9000));
+    }
+
+    function openManageGuardianModal() {
+      const u = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
+      const sub = document.getElementById('mgStatusSub');
+      if (sub) {
+        if (u && u.guardianStatus === 'active' && u.guardian && u.guardian !== 'Myself') {
+          sub.textContent = u.guardian + ' • Active';
+        } else if (u && u.guardianStatus === 'pending' && u.pendingGuardian) {
+          sub.textContent = 'Pending • ' + u.pendingGuardian;
+        } else {
+          sub.textContent = 'Myself';
+        }
+      }
+      const linkBox = document.getElementById('mgUniqueLink');
+      if (linkBox) {
+        linkBox.textContent = 'https://blockit.app/guardian?token=' + generateGuardianToken();
+      }
+      const btn = document.getElementById('mgCopyBtn');
+      if (btn) btn.textContent = 'Copy';
+      openModal('manageGuardianModal');
+    }
+
+    function copyGuardianInviteLink() {
+      const linkBox = document.getElementById('mgUniqueLink');
+      const btn = document.getElementById('mgCopyBtn');
+      if (!linkBox || !btn) return;
+      const txt = linkBox.textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      btn.textContent = 'Active Link Copied ✓';
+      setTimeout(() => { if (btn) btn.textContent = 'Copy'; }, 2400);
+    }
+
+    function pushGuardianInviteNotif(userObj, targetValue, targetType) {
+      if (!userObj || !targetValue) return;
+      const list = getGuardianNotifs();
+      list.unshift({
+        id: 'gi_' + Date.now(),
+        type: 'guardian_invite',
+        userName: userObj.name,
+        userId: userObj.userId,
+        targetValue,
+        targetType,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        read: false,
+        status: 'pending'
+      });
+      saveGuardianNotifs(list);
+    }
+
+    function decideGuardianInvite(id, accept) {
+      const list = getGuardianNotifs();
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+      item.read = true;
+      item.status = accept ? 'accepted' : 'declined';
+
+      const users = (typeof getUsers === 'function') ? getUsers() : [];
+      const u = users.find(x => (x.userId || '').toLowerCase() === (item.userId || '').toLowerCase());
+      const guardianLabel = item.targetValue || 'Your Guardian';
+
+      if (accept) {
+        if (u) {
+          u.guardian = guardianLabel;
+          u.guardianStatus = 'active';
+          u.pendingGuardian = null;
+          saveUsers(users);
+          if (typeof applyUserToUI === 'function') applyUserToUI();
+        }
+      } else {
+        if (u) {
+          u.guardian = 'Myself';
+          u.guardianStatus = 'self';
+          u.pendingGuardian = null;
+          saveUsers(users);
+          if (typeof applyUserToUI === 'function') applyUserToUI();
+        }
+        list.unshift({
+          id: 'gd_' + Date.now(),
+          type: 'guardian_declined',
+          userName: item.userName,
+          userId: item.userId,
+          guardianLabel,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          read: false
+        });
+      }
+      saveGuardianNotifs(list);
+      renderGuardianNotifList();
+    }
+
+    function markNotifRead(id) {
+      const list = getGuardianNotifs();
+      const item = list.find(x => x.id === id);
+      if (item) {
+        item.read = true;
+        saveGuardianNotifs(list);
+        renderGuardianNotifList();
+      }
+    }
   </script>
 </body>
 </html>
