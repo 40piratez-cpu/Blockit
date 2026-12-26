@@ -3747,28 +3747,250 @@
       if (s <= 0) s += 2147483646;
       return () => { s = s * 16807 % 2147483647; return (s - 1) / 2147483646; };
     }
+    const DUMMY_POOL_200 = [
+      {n:'Aarohi Sharma',c:'CFK-117',i:'AS',a:'ava_g1'},
+      {n:'Ananya Verma',c:'KSY-154',i:'AV',a:'ava_g2'},
+      {n:'Diya Patel',c:'SDM-191',i:'DP',a:'ava_g3'},
+      {n:'Isha Nair',c:'ZQA-228',i:'IN',a:'ava_g4'},
+      {n:'Kavya Iyer',c:'GBP-265',i:'KI',a:'ava_g5'},
+      {n:'Meera Reddy',c:'PNC-302',i:'MR',a:'ava_g1'},
+      {n:'Neha Gupta',c:'WZR-339',i:'NG',a:'ava_g2'},
+      {n:'Pooja Singh',c:'DLE-376',i:'PS',a:'ava_g3'},
+      {n:'Priya Joshi',c:'LXT-413',i:'PJ',a:'ava_g4'},
+      {n:'Riya Kapoor',c:'TJG-450',i:'RK',a:'ava_g5'},
+      {n:'Sanya Malhotra',c:'AVV-487',i:'SM',a:'ava_g1'},
+      {n:'Sneha Kulkarni',c:'HGJ-524',i:'SK',a:'ava_g2'},
+      {n:'Tanvi Deshmukh',c:'QTX-561',i:'TD',a:'ava_g3'},
+      {n:'Vanya Menon',c:'XEL-598',i:'VM',a:'ava_g4'},
+      {n:'Zoya Khan',c:'ERZ-635',i:'ZK',a:'ava_g5'},
+      {n:'Aditi Rao',c:'MCN-672',i:'AR',a:'ava_g1'},
+      {n:'Akanksha Mishra',c:'UPB-709',i:'AM',a:'ava_g2'},
+      {n:'Alisha Bose',c:'BAQ-746',i:'AB',a:'ava_g3'},
+      {n:'Amrita Das',c:'JMD-783',i:'AD',a:'ava_g4'},
+      {n:'Anjali Tiwari',c:'RYS-820',i:'AT',a:'ava_g5'},
+      {n:'Ankita Jain',c:'YKF-857',i:'AJ',a:'ava_g1'},
+      {n:'Anushka Chatterjee',c:'FWU-894',i:'AC',a:'ava_g2'},
+      {n:'Apoorva Dubey',c:'NHH-931',i:'AD',a:'ava_g3'},
+      {n:'Aradhya Pandey',c:'VUW-968',i:'AP',a:'ava_g4'},
+      {n:'Asha Choudhary',c:'CFK-105',i:'AC',a:'ava_g5'},
+      {n:'Avni Saxena',c:'KSY-142',i:'AS',a:'ava_g1'},
+      {n:'Bhavna Agarwal',c:'SDM-179',i:'BA',a:'ava_g2'},
+      {n:'Bhumika Bansal',c:'ZQA-216',i:'BB',a:'ava_g3'},
+      {n:'Chhavi Bhatia',c:'GBP-253',i:'CB',a:'ava_g4'},
+      {n:'Damini Rawat',c:'PNC-290',i:'DR',a:'ava_g5'},
+      {n:'Deeksha Thakur',c:'WZR-327',i:'DT',a:'ava_g1'},
+      {n:'Divya Sinha',c:'DLE-364',i:'DS',a:'ava_g2'},
+      {n:'Esha Mehta',c:'LXT-401',i:'EM',a:'ava_g3'},
+      {n:'Gargi Kulkarni',c:'TJG-438',i:'GK',a:'ava_g4'},
+      {n:'Gauri Shinde',c:'AVV-475',i:'GS',a:'ava_g5'},
+      {n:'Geetika Arora',c:'HGJ-512',i:'GA',a:'ava_g1'},
+      {n:'Harshita Sood',c:'QTX-549',i:'HS',a:'ava_g2'},
+      {n:'Hina Qureshi',c:'XEL-586',i:'HQ',a:'ava_g3'},
+      {n:'Ishita Banerjee',c:'ERZ-623',i:'IB',a:'ava_g4'},
+      {n:'Jahnvi Trivedi',c:'MCN-660',i:'JT',a:'ava_g5'},
+      {n:'Juhi Grover',c:'UPB-697',i:'JG',a:'ava_g1'},
+      {n:'Kajal Yadav',c:'BAQ-734',i:'KY',a:'ava_g2'},
+      {n:'Kanika Sethi',c:'JMD-771',i:'KS',a:'ava_g3'},
+      {n:'Karishma Oberoi',c:'RYS-808',i:'KO',a:'ava_g4'},
+      {n:'Kashish Mittal',c:'YKF-845',i:'KM',a:'ava_g5'},
+      {n:'Khushi Chauhan',c:'FWU-882',i:'KC',a:'ava_g1'},
+      {n:'Kiran Pawar',c:'NHH-919',i:'KP',a:'ava_g2'},
+      {n:'Kirti Bhardwaj',c:'VUW-956',i:'KB',a:'ava_g3'},
+      {n:'Komal Rajput',c:'CFK-993',i:'KR',a:'ava_g4'},
+      {n:'Kritika Sharma',c:'KSY-130',i:'KS',a:'ava_g5'},
+      {n:'Lakshmi Pillai',c:'SDM-167',i:'LP',a:'ava_g1'},
+      {n:'Lavanya Gowda',c:'ZQA-204',i:'LG',a:'ava_g2'},
+      {n:'Mahima Verma',c:'GBP-241',i:'MV',a:'ava_g3'},
+      {n:'Mansi Goel',c:'PNC-278',i:'MG',a:'ava_g4'},
+      {n:'Meghna Sengupta',c:'WZR-315',i:'MS',a:'ava_g5'},
+      {n:'Mitali Desai',c:'DLE-352',i:'MD',a:'ava_g1'},
+      {n:'Muskan Shaikh',c:'LXT-389',i:'MS',a:'ava_g2'},
+      {n:'Nandini Hegde',c:'TJG-426',i:'NH',a:'ava_g3'},
+      {n:'Navya Shetty',c:'AVV-463',i:'NS',a:'ava_g4'},
+      {n:'Nidhi Tiwari',c:'HGJ-500',i:'NT',a:'ava_g5'},
+      {n:'Niharika Das',c:'QTX-537',i:'ND',a:'ava_g1'},
+      {n:'Nikita Solanki',c:'XEL-574',i:'NS',a:'ava_g2'},
+      {n:'Nisha Kumari',c:'ERZ-611',i:'NK',a:'ava_g3'},
+      {n:'Palak Jain',c:'MCN-648',i:'PJ',a:'ava_g4'},
+      {n:'Pallavi Joshi',c:'UPB-685',i:'PJ',a:'ava_g5'},
+      {n:'Parul Kashyap',c:'BAQ-722',i:'PK',a:'ava_g1'},
+      {n:'Payal Kapoor',c:'JMD-759',i:'PK',a:'ava_g2'},
+      {n:'Pragya Mishra',c:'RYS-796',i:'PM',a:'ava_g3'},
+      {n:'Prachi Naik',c:'YKF-833',i:'PN',a:'ava_g4'},
+      {n:'Prerna Malhotra',c:'FWU-870',i:'PM',a:'ava_g5'},
+      {n:'Radhika Bhatt',c:'NHH-907',i:'RB',a:'ava_g1'},
+      {n:'Ragini Verma',c:'VUW-944',i:'RV',a:'ava_g2'},
+      {n:'Rashi Agarwal',c:'CFK-981',i:'RA',a:'ava_g3'},
+      {n:'Rashmi Kulkarni',c:'KSY-118',i:'RK',a:'ava_g4'},
+      {n:'Reema Nair',c:'SDM-155',i:'RN',a:'ava_g5'},
+      {n:'Richa Srivastava',c:'ZQA-192',i:'RS',a:'ava_g1'},
+      {n:'Riddhi Shah',c:'GBP-229',i:'RS',a:'ava_g2'},
+      {n:'Ritika Arora',c:'PNC-266',i:'RA',a:'ava_g3'},
+      {n:'Roshni Khan',c:'WZR-303',i:'RK',a:'ava_g4'},
+      {n:'Ruchi Pandey',c:'DLE-340',i:'RP',a:'ava_g5'},
+      {n:'Sadhana Rao',c:'LXT-377',i:'SR',a:'ava_g1'},
+      {n:'Sakshi Gupta',c:'TJG-414',i:'SG',a:'ava_g2'},
+      {n:'Saloni Patwardhan',c:'AVV-451',i:'SP',a:'ava_g3'},
+      {n:'Samiksha Tiwari',c:'HGJ-488',i:'ST',a:'ava_g4'},
+      {n:'Sanjana Reddy',c:'QTX-525',i:'SR',a:'ava_g5'},
+      {n:'Sanskriti Joshi',c:'XEL-562',i:'SJ',a:'ava_g1'},
+      {n:'Seema Yadav',c:'ERZ-599',i:'SY',a:'ava_g2'},
+      {n:'Shalini Menon',c:'MCN-636',i:'SM',a:'ava_g3'},
+      {n:'Shefali Bansal',c:'UPB-673',i:'SB',a:'ava_g4'},
+      {n:'Shikha Verma',c:'BAQ-710',i:'SV',a:'ava_g5'},
+      {n:'Shilpa Rao',c:'JMD-747',i:'SR',a:'ava_g1'},
+      {n:'Shivani Sharma',c:'RYS-784',i:'SS',a:'ava_g2'},
+      {n:'Shraddha Patil',c:'YKF-821',i:'SP',a:'ava_g3'},
+      {n:'Shreya Iyer',c:'FWU-858',i:'SI',a:'ava_g4'},
+      {n:'Shruti Deshpande',c:'NHH-895',i:'SD',a:'ava_g5'},
+      {n:'Simran Kaur',c:'VUW-932',i:'SK',a:'ava_g1'},
+      {n:'Smriti Sinha',c:'CFK-969',i:'SS',a:'ava_g2'},
+      {n:'Sonal Mehta',c:'KSY-106',i:'SM',a:'ava_g3'},
+      {n:'Sonali Kulkarni',c:'SDM-143',i:'SK',a:'ava_g4'},
+      {n:'Suhani Chopra',c:'ZQA-180',i:'SC',a:'ava_g5'},
+      {n:'Suman Rawat',c:'GBP-217',i:'SR',a:'ava_g1'},
+      {n:'Sunita Mishra',c:'PNC-254',i:'SM',a:'ava_g2'},
+      {n:'Supriya Nair',c:'WZR-291',i:'SN',a:'ava_g3'},
+      {n:'Swati Jain',c:'DLE-328',i:'SJ',a:'ava_g4'},
+      {n:'Tanya Bhatia',c:'LXT-365',i:'TB',a:'ava_g5'},
+      {n:'Tejal Shah',c:'TJG-402',i:'TS',a:'ava_g1'},
+      {n:'Trisha Roy',c:'AVV-439',i:'TR',a:'ava_g2'},
+      {n:'Urvashi Tiwari',c:'HGJ-476',i:'UT',a:'ava_g3'},
+      {n:'Vaishali Verma',c:'QTX-513',i:'VV',a:'ava_g4'},
+      {n:'Vandana Gupta',c:'XEL-550',i:'VG',a:'ava_g5'},
+      {n:'Varsha Shetty',c:'ERZ-587',i:'VS',a:'ava_g1'},
+      {n:'Vidya Iyer',c:'MCN-624',i:'VI',a:'ava_g2'},
+      {n:'Vinita Sharma',c:'UPB-661',i:'VS',a:'ava_g3'},
+      {n:'Yamini Reddy',c:'BAQ-698',i:'YR',a:'ava_g4'},
+      {n:'Sarah M.',c:'JMD-735',i:'SM',a:'ava_g5'},
+      {n:'Elena Rostova',c:'RYS-772',i:'ER',a:'ava_g1'},
+      {n:'Maya Lin',c:'YKF-809',i:'ML',a:'ava_g2'},
+      {n:'Chloe Brooks',c:'FWU-846',i:'CB',a:'ava_g3'},
+      {n:'Sofia Morales',c:'NHH-883',i:'SM',a:'ava_g4'},
+      {n:'Hannah Kim',c:'VUW-920',i:'HK',a:'ava_g5'},
+      {n:'Aarav Sharma',c:'CFK-957',i:'AS',a:'ava_b1'},
+      {n:'Rohan Verma',c:'KSY-994',i:'RV',a:'ava_b2'},
+      {n:'Vihaan Patel',c:'SDM-131',i:'VP',a:'ava_b3'},
+      {n:'Aditya Nair',c:'ZQA-168',i:'AN',a:'ava_b4'},
+      {n:'Arjun Iyer',c:'GBP-205',i:'AI',a:'ava_b5'},
+      {n:'Kabir Reddy',c:'PNC-242',i:'KR',a:'ava_b1'},
+      {n:'Siddharth Gupta',c:'WZR-279',i:'SG',a:'ava_b2'},
+      {n:'Rahul Singh',c:'DLE-316',i:'RS',a:'ava_b3'},
+      {n:'Vikram Joshi',c:'LXT-353',i:'VJ',a:'ava_b4'},
+      {n:'Karan Kapoor',c:'TJG-390',i:'KK',a:'ava_b5'},
+      {n:'Aryan Malhotra',c:'AVV-427',i:'AM',a:'ava_b1'},
+      {n:'Pranav Kulkarni',c:'HGJ-464',i:'PK',a:'ava_b2'},
+      {n:'Rishabh Deshmukh',c:'QTX-501',i:'RD',a:'ava_b3'},
+      {n:'Varun Menon',c:'XEL-538',i:'VM',a:'ava_b4'},
+      {n:'Ayaan Khan',c:'ERZ-575',i:'AK',a:'ava_b5'},
+      {n:'Nikhil Rao',c:'MCN-612',i:'NR',a:'ava_b1'},
+      {n:'Abhishek Mishra',c:'UPB-649',i:'AM',a:'ava_b2'},
+      {n:'Saurabh Bose',c:'BAQ-686',i:'SB',a:'ava_b3'},
+      {n:'Subham Das',c:'JMD-723',i:'SD',a:'ava_b4'},
+      {n:'Vivek Tiwari',c:'RYS-760',i:'VT',a:'ava_b5'},
+      {n:'Ankit Jain',c:'YKF-797',i:'AJ',a:'ava_b1'},
+      {n:'Soham Chatterjee',c:'FWU-834',i:'SC',a:'ava_b2'},
+      {n:'Mayank Dubey',c:'NHH-871',i:'MD',a:'ava_b3'},
+      {n:'Harsh Pandey',c:'VUW-908',i:'HP',a:'ava_b4'},
+      {n:'Deepak Choudhary',c:'CFK-945',i:'DC',a:'ava_b5'},
+      {n:'Gaurav Saxena',c:'KSY-982',i:'GS',a:'ava_b1'},
+      {n:'Yash Agarwal',c:'SDM-119',i:'YA',a:'ava_b2'},
+      {n:'Kunal Bansal',c:'ZQA-156',i:'KB',a:'ava_b3'},
+      {n:'Mohit Bhatia',c:'GBP-193',i:'MB',a:'ava_b4'},
+      {n:'Pankaj Rawat',c:'PNC-230',i:'PR',a:'ava_b5'},
+      {n:'Neeraj Thakur',c:'WZR-267',i:'NT',a:'ava_b1'},
+      {n:'Rajat Sinha',c:'DLE-304',i:'RS',a:'ava_b2'},
+      {n:'Manish Mehta',c:'LXT-341',i:'MM',a:'ava_b3'},
+      {n:'Tushar Kulkarni',c:'TJG-378',i:'TK',a:'ava_b4'},
+      {n:'Omkar Shinde',c:'AVV-415',i:'OS',a:'ava_b5'},
+      {n:'Tarun Arora',c:'HGJ-452',i:'TA',a:'ava_b1'},
+      {n:'Shubham Sood',c:'QTX-489',i:'SS',a:'ava_b2'},
+      {n:'Imran Qureshi',c:'XEL-526',i:'IQ',a:'ava_b3'},
+      {n:'Arpit Banerjee',c:'ERZ-563',i:'AB',a:'ava_b4'},
+      {n:'Kushal Trivedi',c:'MCN-600',i:'KT',a:'ava_b5'},
+      {n:'Devansh Grover',c:'UPB-637',i:'DG',a:'ava_b1'},
+      {n:'Akash Yadav',c:'BAQ-674',i:'AY',a:'ava_b2'},
+      {n:'Sameer Sethi',c:'JMD-711',i:'SS',a:'ava_b3'},
+      {n:'Kartik Oberoi',c:'RYS-748',i:'KO',a:'ava_b4'},
+      {n:'Sagar Mittal',c:'YKF-785',i:'SM',a:'ava_b5'},
+      {n:'Dhruv Chauhan',c:'FWU-822',i:'DC',a:'ava_b1'},
+      {n:'Nitin Pawar',c:'NHH-859',i:'NP',a:'ava_b2'},
+      {n:'Chirag Bhardwaj',c:'VUW-896',i:'CB',a:'ava_b3'},
+      {n:'Raghav Rajput',c:'CFK-933',i:'RR',a:'ava_b4'},
+      {n:'Utsav Sharma',c:'KSY-970',i:'US',a:'ava_b5'},
+      {n:'Karthik Pillai',c:'SDM-107',i:'KP',a:'ava_b1'},
+      {n:'Darshan Gowda',c:'ZQA-144',i:'DG',a:'ava_b2'},
+      {n:'Sumeet Verma',c:'GBP-181',i:'SV',a:'ava_b3'},
+      {n:'Ritik Goel',c:'PNC-218',i:'RG',a:'ava_b4'},
+      {n:'Sourav Sengupta',c:'WZR-255',i:'SS',a:'ava_b5'},
+      {n:'Hardik Desai',c:'DLE-292',i:'HD',a:'ava_b1'},
+      {n:'Farhan Shaikh',c:'LXT-329',i:'FS',a:'ava_b2'},
+      {n:'Tejas Hegde',c:'TJG-366',i:'TH',a:'ava_b3'},
+      {n:'Sujal Shetty',c:'AVV-403',i:'SS',a:'ava_b4'},
+      {n:'Ashish Tiwari',c:'HGJ-440',i:'AT',a:'ava_b5'},
+      {n:'Piyush Das',c:'QTX-477',i:'PD',a:'ava_b1'},
+      {n:'Jatin Solanki',c:'XEL-514',i:'JS',a:'ava_b2'},
+      {n:'Sumit Kumari',c:'ERZ-551',i:'SK',a:'ava_b3'},
+      {n:'Parth Jain',c:'MCN-588',i:'PJ',a:'ava_b4'},
+      {n:'Sandeep Joshi',c:'UPB-625',i:'SJ',a:'ava_b5'},
+      {n:'Alok Kashyap',c:'BAQ-662',i:'AK',a:'ava_b1'},
+      {n:'Vishal Kapoor',c:'JMD-699',i:'VK',a:'ava_b2'},
+      {n:'Himanshu Mishra',c:'RYS-736',i:'HM',a:'ava_b3'},
+      {n:'Chetan Naik',c:'YKF-773',i:'CN',a:'ava_b4'},
+      {n:'Naman Malhotra',c:'FWU-810',i:'NM',a:'ava_b5'},
+      {n:'Prateek Bhatt',c:'NHH-847',i:'PB',a:'ava_b1'},
+      {n:'Lakshya Verma',c:'VUW-884',i:'LV',a:'ava_b2'},
+      {n:'Tanmay Agarwal',c:'CFK-921',i:'TA',a:'ava_b3'},
+      {n:'Aakash Kulkarni',c:'KSY-958',i:'AK',a:'ava_b4'},
+      {n:'Vineet Nair',c:'SDM-995',i:'VN',a:'ava_b5'},
+      {n:'Shreyas Srivastava',c:'ZQA-132',i:'SS',a:'ava_b1'},
+      {n:'Alex K.',c:'GBP-169',i:'AK',a:'ava_b2'},
+      {n:'Marcus T.',c:'PNC-206',i:'MT',a:'ava_b3'},
+      {n:'Liam Chen',c:'WZR-243',i:'LC',a:'ava_b4'},
+      {n:'Noah Brooks',c:'DLE-280',i:'NB',a:'ava_b5'}
+    ];
+
+    function computeBaselineRank(code) {
+      const s = String(code || 'NEW-100');
+      let h = 0;
+      for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 950;
+      return 5001 + h;
+    }
+
     function getDynamicLeaderboard(mode) {
-      const rand = seededRand(getDailySeed() + (mode === 'monthly' ? 777 : 0));
-      const basePool = [
-        { name: 'Rohan S.', code: 'BLK-204', initials: 'RS', avatar: 'ava_b2', status: 'On fire' },
-        { name: 'Sarah M.', code: 'BLK-102', initials: 'SM', avatar: 'ava_g1', status: '↑ Up 2' },
-        { name: 'Alex K.', code: 'BLK-103', initials: 'AK', avatar: 'ava_b3', status: 'Steady' },
-        { name: 'Marcus T.', code: 'BLK-104', initials: 'MT', avatar: 'ava_b4', status: 'Rising' },
-        { name: 'Liam Chen', code: 'BLK-105', initials: 'LC', avatar: 'ava_b5', status: '↑ Up 1' },
-        { name: 'Elena Rostova', code: 'BLK-106', initials: 'ER', avatar: 'ava_g2', status: 'Steady' },
-        { name: 'Dev Patel', code: 'BLK-107', initials: 'DP', avatar: 'ava_b6', status: 'On fire' }
-      ];
-      const list = basePool.map(u => {
-        const hrs = mode === 'monthly'
-          ? +(120 + rand() * 95).toFixed(1)
-          : +(32 + rand() * 32).toFixed(1);
-        const pace = '+' + Math.round(6 + rand() * 28) + '% pace';
-        return { ...u, hours: hrs, pace, isMe: false };
+      const daySeed = getDailySeed() + (mode === 'monthly' ? 777 : 0);
+      const rand = seededRand(daySeed);
+      const isMonthly = mode === 'monthly';
+      const maxCap = isMonthly ? 720 : 168;
+
+      const list = DUMMY_POOL_200.map((u, idx) => {
+        // Rotate daily so top entries and weekly numbers feel fresh every day
+        const jitter = rand();
+        const baseWk = 14 + (idx % 17) * 1.4 + jitter * 34;
+        const hrs = Math.min(maxCap, +(isMonthly ? baseWk * 3.85 : baseWk).toFixed(1));
+        const lastWk = Math.min(maxCap, +(hrs * (0.72 + rand() * 0.42)).toFixed(1));
+        const pacePct = lastWk > 0 ? Math.round(((hrs - lastWk) / lastWk) * 100) : 10;
+        const pace = (pacePct >= 0 ? '+' : '') + pacePct + '% pace';
+        const status = pacePct >= 20 ? 'On fire' : pacePct >= 5 ? '↑ Up ' + (1 + (idx % 3)) : pacePct >= -5 ? 'Steady' : 'Rising';
+        return {
+          name: u.n,
+          code: u.c,
+          initials: u.i,
+          avatar: u.a,
+          hours: hrs,
+          thisWeekHrs: isMonthly ? +(hrs / 4).toFixed(1) : hrs,
+          lastWeekHrs: isMonthly ? +(lastWk / 4).toFixed(1) : lastWk,
+          pace,
+          status,
+          isMe: false
+        };
       });
-      // Real logged-in user enters the leaderboard ONLY with their real hours
-      const curUser = getCurrentUser();
+
+      // Real logged-in user enters the leaderboard ONLY with their real hours (capped at 168h/wk)
+      const curUser = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
       if (curUser) {
-        const myHrs = +(typeof getTodayStudyHoursFromSessions === 'function' ? getTodayStudyHoursFromSessions() : (state.studyDone || 0)).toFixed(1);
+        const rawHrs = +(typeof getTodayStudyHoursFromSessions === 'function' ? getTodayStudyHoursFromSessions() : (state.studyDone || 0)).toFixed(1);
+        const myHrs = Math.min(maxCap, Math.max(0, rawHrs));
         if (myHrs > 0) {
           list.push({
             name: curUser.name + ' (You)',
@@ -3776,16 +3998,19 @@
             initials: (curUser.name || 'U').slice(0, 2).toUpperCase(),
             avatar: curUser.avatar || state.avatar || 'ava_b1',
             hours: myHrs,
+            thisWeekHrs: isMonthly ? +(myHrs / 4).toFixed(1) : myHrs,
+            lastWeekHrs: 0,
             pace: '+Live',
             status: 'You',
             isMe: true
           });
         }
       }
+
       list.sort((a, b) => b.hours - a.hours);
+      list.forEach((u, i) => { u.rank = i + 1; });
       return list;
     }
-
     function renderLeaderboard() {
       const list = getDynamicLeaderboard(lbMode);
       const q = (document.getElementById('lbSearch').value || '').toLowerCase();
@@ -3826,7 +4051,7 @@
           </div>
         </div>`;
 
-      const rest = list.slice(3).filter(u => u.name.toLowerCase().includes(q) || u.code.toLowerCase().includes(q));
+      const rest = q ? list.slice(3).filter(u => u.name.toLowerCase().includes(q) || u.code.toLowerCase().includes(q)).slice(0, 7) : list.slice(3, 7);
       const fallbackAvas = ['ava_b3', 'ava_b4', 'ava_g2', 'ava_b5', 'ava_g3', 'ava_g4', 'ava_g5'];
       document.getElementById('lbListContainer').innerHTML = rest.map((u, idx) => {
         const bg = u.status.toLowerCase().includes('up') ? 'rgba(59,130,246,0.18)'
@@ -5122,6 +5347,7 @@
             <div class="up-name">${u.name}</div>
             <div class="up-pills">
               <span class="up-id-pill">${u.code}</span>
+              <span class="up-id-pill" style="color:#fdba74;border-color:rgba(255,138,30,0.45);background:rgba(255,138,30,0.14);">Rank #${u.rank || computeBaselineRank(u.code)}</span>
               <span class="up-trend-pill" style="background:${badge.bg};border-color:${badge.border};color:${badge.color};">${badge.label} (${badge.pctText})</span>
             </div>
           </div>
@@ -5163,11 +5389,23 @@
         const weekAgo = Date.now() - 7 * 86400000;
         const wkSess = mySess.filter(s => (s.ts || Date.now()) >= weekAgo);
         const wkHrs = +(wkSess.reduce((acc, s) => acc + (Number(s.minutes || s.min || 0)), 0) / 60).toFixed(1);
+        const minTop200 = (list.length ? list[list.length - 1].hours : 15) || 15;
+        let dynRank;
+        if (wkHrs <= 0) {
+          dynRank = computeBaselineRank(uMatch.userId);
+        } else if (wkHrs >= minTop200) {
+          const foundInLb = list.find(x => (x.code || '').toLowerCase() === (uMatch.userId || '').toLowerCase());
+          dynRank = foundInLb ? foundInLb.rank : list.length;
+        } else {
+          const ratio = Math.max(0, Math.min(1, wkHrs / minTop200));
+          dynRank = Math.max(201, Math.round(5000 - ratio * 4799));
+        }
         openUserProfileModal({
           name: uMatch.name,
           code: uMatch.userId,
+          rank: dynRank,
           avatar: uMatch.avatar || 'ava_b1',
-          thisWeekHrs: wkHrs,
+          thisWeekHrs: Math.min(168, wkHrs),
           lastWeekHrs: 0,
           sessions: wkSess.slice(0, 8).map(s => ({
             title: s.label || s.subject || 'Focus Session',
