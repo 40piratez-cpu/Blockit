@@ -2219,6 +2219,93 @@
 
     /* === SURGICAL v35: LOGOUT CONFIRMATION POPUP === */
     #logoutConfirmModal { z-index: 10060 !important; }
+
+    /* === SURGICAL v36: USER PROFILE & PROGRESS POPUP === */
+    #userProfileModal { z-index: 10040 !important; }
+    #userProfileModal .up-card {
+      max-width: 368px !important;
+      width: calc(100% - 26px) !important;
+      padding: 20px 18px 18px !important;
+      border-radius: 22px !important;
+      background: rgba(18, 22, 30, 0.96) !important;
+      backdrop-filter: blur(24px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+      border: 1px solid rgba(255, 138, 30, 0.45) !important;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.85), 0 0 34px rgba(255, 138, 30, 0.16) !important;
+      color: #f8fafc !important;
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+    .up-head {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 16px;
+    }
+    .up-ava {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 2.5px solid #ff8a1e;
+      box-shadow: 0 0 18px rgba(255, 138, 30, 0.45);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #0d1117;
+    }
+    .up-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .up-name { font-size: 19px; font-weight: 800; color: #fff; line-height: 1.2; }
+    .up-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .up-id-pill {
+      font-size: 11px; font-weight: 700; color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 3px 9px; border-radius: 999px;
+    }
+    .up-trend-pill {
+      font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .up-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .up-stat-box {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 11px 12px;
+    }
+    .up-stat-lbl { font-size: 11px; color: #94a3b8; margin-bottom: 3px; }
+    .up-stat-val { font-size: 18px; font-weight: 800; color: #fff; }
+    .up-sec-title {
+      font-size: 12.5px; font-weight: 700; color: #e2e8f0;
+      margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+    }
+    .up-session-list {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .up-session-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .up-session-row:last-child { border-bottom: none; }
+    .up-s-title { font-size: 12.5px; font-weight: 700; color: #f1f5f9; }
+    .up-s-meta { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+    .up-s-dur { font-size: 12px; font-weight: 700; color: #fdba74; white-space: nowrap; }
+    .up-close-btn {
+      width: 100%; padding: 11px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
 </style>
 </head>
 <body>
@@ -2381,7 +2468,7 @@
 
           <div class="lb-search-wrap">
             <svg class="lb-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="lbSearch" class="lb-search-input" placeholder="Search user by name or code (e.g. BLK-104)..." oninput="renderLeaderboard()" />
+            <input type="text" id="lbSearch" class="lb-search-input" placeholder="Search name or unique ID (e.g. CHL-277)..." oninput="renderLeaderboard()" onkeydown="if(event.key==='Enter') searchAndOpenUserProfile(this.value)" />
           </div>
         </div>
 
@@ -3731,7 +3818,7 @@
           : u.status.toLowerCase().includes('steady') ? '#cbd5e1'
           : '#34d399';
         return `
-        <div class="lb-row-ref">
+        <div class="lb-row-ref" style="cursor:pointer;" onclick="openUserProfileByCode('${u.code}')">
           <div style="display:flex;align-items:center;gap:10px;">
             <strong style="width:14px;font-size:12.5px;color:#94a3b8;">${idx + 4}</strong>
             <div class="lb-av-ref" style="overflow:hidden;padding:0;border-width:1.5px;">${avaFor(u, fallbackAvas[idx % fallbackAvas.length])}</div>
@@ -4644,7 +4731,7 @@
           </div>
           <div class="auth-id-preview">
             <span>ⓘ</span>
-            <span>Unique ID assigned on signup (e.g. BLK-482)</span>
+            <span>Unique ID assigned on signup (e.g. CHL-277)</span>
           </div>
           <button class="auth-primary-btn" onclick="submitSignup()">Create Account</button>
         </div>
@@ -4717,9 +4804,14 @@
     }
     function generateUniqueUserId(users) {
       const used = new Set(users.map(u => u.userId));
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
       let id;
       do {
-        id = 'BLK-' + Math.floor(100 + Math.random() * 900);
+        const prefix =
+          letters[Math.floor(Math.random() * 26)] +
+          letters[Math.floor(Math.random() * 26)] +
+          letters[Math.floor(Math.random() * 26)];
+        id = prefix + '-' + Math.floor(100 + Math.random() * 900);
       } while (used.has(id));
       return id;
     }
@@ -4927,5 +5019,148 @@
       </div>
     </div>
   </div>
+
+  <!-- SURGICAL v36: USER PROFILE & PROGRESS POPUP -->
+  <div id="userProfileModal" class="modal-backdrop modal-center" onclick="if(event.target===this) closeModal('userProfileModal')">
+    <div class="modal-sheet up-card">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">
+        <button class="icon-btn" onclick="closeModal('userProfileModal')" style="width:30px;height:30px;font-size:13px;">✕</button>
+      </div>
+      <div id="userProfileContent"></div>
+      <button class="up-close-btn" onclick="closeModal('userProfileModal')">Close</button>
+    </div>
+  </div>
+
+  <script>
+    function getProgressBadge(thisWk, lastWk) {
+      if (!lastWk || lastWk <= 0) {
+        return { label: 'Rising', pctText: 'New', bg: 'rgba(56,189,248,0.16)', border: 'rgba(56,189,248,0.4)', color: '#7dd3fc' };
+      }
+      const pct = Math.round(((thisWk - lastWk) / lastWk) * 100);
+      if (pct >= 40) return { label: 'Unstoppable', pctText: `+${pct}%`, bg: 'rgba(16,185,129,0.18)', border: 'rgba(16,185,129,0.45)', color: '#6ee7b7' };
+      if (pct >= 15) return { label: 'On Fire', pctText: `+${pct}%`, bg: 'rgba(255,138,30,0.18)', border: 'rgba(255,138,30,0.48)', color: '#fdba74' };
+      if (pct >= 1)  return { label: 'Climbing', pctText: `+${pct}%`, bg: 'rgba(59,130,246,0.18)', border: 'rgba(59,130,246,0.45)', color: '#93c5fd' };
+      if (pct === 0) return { label: 'Steady', pctText: '0%', bg: 'rgba(148,163,184,0.18)', border: 'rgba(148,163,184,0.4)', color: '#cbd5e1' };
+      if (pct >= -20) return { label: 'Slipping', pctText: `${pct}%`, bg: 'rgba(245,158,11,0.16)', border: 'rgba(245,158,11,0.42)', color: '#fcd34d' };
+      return { label: 'Needs Focus', pctText: `${pct}%`, bg: 'rgba(239,68,68,0.16)', border: 'rgba(239,68,68,0.42)', color: '#fca5a5' };
+    }
+
+    function fmtDurMins(mins) {
+      const m = Math.max(0, Math.round(mins));
+      const h = Math.floor(m / 60);
+      const r = m % 60;
+      if (h > 0 && r > 0) return `${h}h ${r}m`;
+      if (h > 0) return `${h}h 00m`;
+      return `${r}m`;
+    }
+
+    function buildDummyWeeklySessions(u) {
+      const topics = ['Deep Work', 'Mock Test Review', 'Concept Revision', 'Problem Solving'];
+      const days = ['Today • 10:15 AM', 'Yesterday • 4:30 PM', '2 days ago • 1:00 PM', '4 days ago • 6:45 PM'];
+      const seed = (u.code || 'ABC').split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+      const totalMins = Math.round((u.hours || 20) * 60);
+      const parts = [0.28, 0.24, 0.26, 0.22];
+      return topics.map((t, i) => ({
+        title: t + ' Session',
+        meta: days[i],
+        dur: fmtDurMins(Math.max(25, Math.round((totalMins / 4) * (parts[i] * 3.8 + (seed % 3) * 0.04))))
+      }));
+    }
+
+    function openUserProfileModal(u) {
+      const box = document.getElementById('userProfileContent');
+      if (!box) return;
+      if (!u) {
+        box.innerHTML = `<div style="text-align:center;padding:24px 10px;"><div style="font-size:17px;font-weight:800;margin-bottom:6px;">User Not Found</div><div style="font-size:12.5px;color:#94a3b8;">No matching name or unique ID exists in the current leaderboard or local accounts.</div></div>`;
+        openModal('userProfileModal');
+        return;
+      }
+      const thisWk = Number(u.thisWeekHrs || u.hours || 0);
+      const lastWk = Number(u.lastWeekHrs != null ? u.lastWeekHrs : (thisWk * 0.82).toFixed(1));
+      const diff = +(thisWk - lastWk).toFixed(1);
+      const badge = getProgressBadge(thisWk, lastWk);
+      const diffHtml = diff > 0
+        ? `<span style="color:#34d399;font-size:11.5px;font-weight:700;">▲ +${diff} hrs</span>`
+        : diff < 0
+        ? `<span style="color:#f87171;font-size:11.5px;font-weight:700;">▼ ${diff} hrs</span>`
+        : `<span style="color:#94a3b8;font-size:11.5px;font-weight:700;">• Same</span>`;
+
+      const sessions = Array.isArray(u.sessions) ? u.sessions : buildDummyWeeklySessions(u);
+      const sessHtml = sessions.length
+        ? sessions.map(s => `
+          <div class="up-session-row">
+            <div>
+              <div class="up-s-title">${s.title}</div>
+              <div class="up-s-meta">${s.meta}</div>
+            </div>
+            <div class="up-s-dur">${s.dur}</div>
+          </div>`).join('')
+        : `<div style="padding:14px;text-align:center;font-size:12px;color:#94a3b8;">No focus sessions logged this week yet.</div>`;
+
+      box.innerHTML = `
+        <div class="up-head">
+          <div class="up-ava">${getAvatarSVG(u.avatar || 'ava_b1')}</div>
+          <div>
+            <div class="up-name">${u.name}</div>
+            <div class="up-pills">
+              <span class="up-id-pill">${u.code}</span>
+              <span class="up-trend-pill" style="background:${badge.bg};border-color:${badge.border};color:${badge.color};">${badge.label} (${badge.pctText})</span>
+            </div>
+          </div>
+        </div>
+        <div class="up-stats">
+          <div class="up-stat-box">
+            <div class="up-stat-lbl">This Week</div>
+            <div class="up-stat-val">${thisWk.toFixed(1)} hrs</div>
+            <div style="margin-top:2px;">${diffHtml}</div>
+          </div>
+          <div class="up-stat-box">
+            <div class="up-stat-lbl">Last Week</div>
+            <div class="up-stat-val">${lastWk.toFixed(1)} hrs</div>
+          </div>
+        </div>
+        <div class="up-sec-title">📅 This Week's Focus Sessions</div>
+        <div class="up-session-list">${sessHtml}</div>
+      `;
+      openModal('userProfileModal');
+    }
+
+    function openUserProfileByCode(code) {
+      const list = (typeof getDynamicLeaderboard === 'function') ? getDynamicLeaderboard('weekly') : [];
+      const found = list.find(x => (x.code || '').toUpperCase() === String(code || '').toUpperCase());
+      openUserProfileModal(found || null);
+    }
+
+    function searchAndOpenUserProfile(raw) {
+      const q = String(raw || '').trim().toLowerCase();
+      if (!q) return;
+      const list = (typeof getDynamicLeaderboard === 'function') ? getDynamicLeaderboard('weekly') : [];
+      const lbMatch = list.find(x => (x.name || '').toLowerCase().includes(q) || (x.code || '').toLowerCase() === q);
+      if (lbMatch) { openUserProfileModal(lbMatch); return; }
+
+      const users = (typeof getUsers === 'function') ? getUsers() : [];
+      const uMatch = users.find(x => (x.name || '').toLowerCase().includes(q) || (x.userId || '').toLowerCase() === q);
+      if (uMatch) {
+        const mySess = (typeof state !== 'undefined' && Array.isArray(state.sessions)) ? state.sessions : [];
+        const weekAgo = Date.now() - 7 * 86400000;
+        const wkSess = mySess.filter(s => (s.ts || Date.now()) >= weekAgo);
+        const wkHrs = +(wkSess.reduce((acc, s) => acc + (Number(s.minutes || s.min || 0)), 0) / 60).toFixed(1);
+        openUserProfileModal({
+          name: uMatch.name,
+          code: uMatch.userId,
+          avatar: uMatch.avatar || 'ava_b1',
+          thisWeekHrs: wkHrs,
+          lastWeekHrs: 0,
+          sessions: wkSess.slice(0, 8).map(s => ({
+            title: s.label || s.subject || 'Focus Session',
+            meta: s.date || 'This week',
+            dur: fmtDurMins(Number(s.minutes || s.min || 0))
+          }))
+        });
+        return;
+      }
+      openUserProfileModal(null);
+    }
+  </script>
 </body>
 </html>
