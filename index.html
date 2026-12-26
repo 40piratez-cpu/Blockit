@@ -2321,6 +2321,117 @@
       white-space: nowrap;
       box-shadow: 0 4px 12px rgba(255, 138, 30, 0.25);
     }
+
+    /* === SURGICAL v41: GUARDIAN NOTIFICATIONS (EXACT MOCKUP DESIGN) === */
+    #guardianNotifModal { z-index: 10045 !important; }
+    #guardianApproveModal { z-index: 10055 !important; }
+    .gn-card {
+      max-width: 392px !important;
+      width: calc(100% - 22px) !important;
+      padding: 18px 16px 16px !important;
+      border-radius: 24px !important;
+      background: radial-gradient(circle at 85% 0%, rgba(255, 138, 30, 0.14), transparent 42%), #0d1117 !important;
+      border: 1px solid rgba(255, 138, 30, 0.35) !important;
+      box-shadow: 0 28px 68px rgba(0, 0, 0, 0.88), 0 0 32px rgba(255, 138, 30, 0.12) !important;
+      color: #f8fafc !important;
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+    .gn-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .gn-head-left { display: flex; align-items: center; gap: 10px; }
+    .gn-title { font-size: 18px; font-weight: 800; color: #fff; line-height: 1.15; }
+    .gn-sub { font-size: 11.5px; color: #94a3b8; }
+    .gn-unread-pill {
+      font-size: 11.5px; font-weight: 700; color: #fdba74;
+      background: rgba(255, 138, 30, 0.14);
+      border: 1px solid rgba(255, 138, 30, 0.45);
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .gn-item {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(22, 27, 36, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 12px;
+      transition: border-color 0.18s ease;
+    }
+    .gn-item.unread {
+      border-color: rgba(255, 138, 30, 0.35);
+    }
+    .gn-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .gn-tag-wrap { display: flex; align-items: center; gap: 7px; }
+    .gn-saffron-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #ff8a1e;
+      box-shadow: 0 0 8px rgba(255, 138, 30, 0.9);
+      flex-shrink: 0;
+    }
+    .gn-item-tag {
+      font-size: 11px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.45px;
+      color: #cbd5e1;
+    }
+    .gn-item-time { font-size: 11px; color: #94a3b8; white-space: nowrap; }
+    .gn-user-row {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+    }
+    .gn-ava {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 2px solid #ff8a1e;
+      box-shadow: 0 0 12px rgba(255, 138, 30, 0.35);
+      overflow: hidden; flex-shrink: 0; background: #0d1117;
+    }
+    .gn-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gn-user-name { font-size: 15.5px; font-weight: 800; color: #fff; line-height: 1.2; }
+    .gn-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+    .gn-pill {
+      font-size: 10.5px; font-weight: 700; color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .gn-pill.rank {
+      color: #fdba74; border-color: rgba(255, 138, 30, 0.45);
+      background: rgba(255, 138, 30, 0.14);
+    }
+    .gn-item-body {
+      font-size: 13px; color: #e2e8f0; line-height: 1.45; margin-bottom: 12px;
+    }
+    .gn-actions {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .gn-btn-cancel {
+      padding: 10px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .gn-btn-confirm {
+      padding: 10px; border-radius: 12px; border: none;
+      background: linear-gradient(135deg, #ff8a1e, #ea580c);
+      color: #fff; font-size: 13px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(255, 138, 30, 0.35);
+    }
+    .gn-report-link {
+      font-size: 12.5px; color: #ff8a1e; font-weight: 700;
+      cursor: pointer; margin-top: 8px; display: inline-block;
+    }
+    .gn-status-note {
+      font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 9px;
+      display: inline-block;
+    }
 </style>
 </head>
 <body>
@@ -2329,8 +2440,9 @@
       <div class="brand">blockit <span class="dot"></span></div>
       <div class="header-actions">
         <div id="cleanBadge" class="clean-pill">🔥 0 DAYS CLEAN</div>
-        <button class="icon-btn" aria-label="Notifications" onclick="alert('All accountability checks are synced.')">
+        <button class="icon-btn" aria-label="Notifications" style="position:relative;" onclick="openGuardianNotifications()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span id="notifDotBadge" style="display:none;position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:#ff8a1e;box-shadow:0 0 8px rgba(255,138,30,0.9);"></span>
         </button>
         <button class="icon-btn" aria-label="Settings" onclick="if(typeof updateSettingsAvatarPreview==='function') updateSettingsAvatarPreview(); openModal('settingsModal')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.26 1.3.73 1.77.47.47 1.11.73 1.77.73H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -4447,10 +4559,14 @@
     }
     function requestPartnerUninstall() {
       closeModal('uninstallProtectionModal');
-      showPartnerRequestModal(
-        'Approval Request Sent',
-        'Partner approval request sent to <strong>Sarah M.</strong> Uninstall Protection will remain locked until approved.'
-      );
+      if (typeof pushGuardianDisableRequest === 'function') {
+        pushGuardianDisableRequest('uninstallProtection', 'Uninstall Protection');
+      } else {
+        showPartnerRequestModal(
+          'Approval Request Sent',
+          'Guardian approval request sent. Uninstall Protection will remain locked until approved.'
+        );
+      }
     }
 
     function openDisableConfirm(key, label) {
@@ -5487,6 +5603,271 @@
       }
       openUserProfileModal(null);
     }
+  </script>
+
+  <!-- SURGICAL v40: GUARDIAN NOTIFICATIONS INBOX MODAL -->
+  <div id="guardianNotifModal" class="modal-backdrop modal-center" onclick="if(event.target===this) closeModal('guardianNotifModal')">
+    <div class="modal-sheet gn-card">
+      <div class="gn-head">
+        <div class="gn-head-left">
+          <button class="icon-btn" style="width:32px;height:32px;font-size:13px;" onclick="closeModal('guardianNotifModal')">✕</button>
+          <div>
+            <div class="gn-title">Notifications</div>
+            <div class="gn-sub">Guardian Dashboard</div>
+          </div>
+        </div>
+        <span id="gnUnreadCountPill" class="gn-unread-pill" style="display:none;">0 Unread</span>
+      </div>
+      <div id="guardianNotifList"></div>
+      <button class="up-close-btn" onclick="closeModal('guardianNotifModal')">Close</button>
+    </div>
+  </div>
+
+  <!-- SURGICAL v40: GUARDIAN HARD-LOCK DISABLE APPROVAL POPUP -->
+  <div id="guardianApproveModal" class="modal-backdrop modal-center" onclick="if(event.target===this) cancelGuardianApprove()">
+    <div class="modal-sheet v28-card">
+      <div class="v28-icon-ring">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <div class="v28-title">Disable Hard Lock?</div>
+      <div id="gaBodyText" class="v28-body"></div>
+      <div class="v28-actions">
+        <button class="v28-btn-cancel" onclick="cancelGuardianApprove()">Cancel</button>
+        <button class="v28-btn-confirm" onclick="confirmGuardianApprove()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GUARDIAN_NOTIF_KEY = 'blockit_guardian_notifs_v1';
+    const FRIDAY_REPORT_KEY = 'blockit_last_friday_report_v1';
+    let _pendingGuardianNotifId = null;
+
+    function getGuardianNotifs() {
+      try { return JSON.parse(localStorage.getItem(GUARDIAN_NOTIF_KEY) || '[]'); } catch { return []; }
+    }
+    function saveGuardianNotifs(list) {
+      localStorage.setItem(GUARDIAN_NOTIF_KEY, JSON.stringify(list));
+      updateNotifDot();
+    }
+    function updateNotifDot() {
+      const dot = document.getElementById('notifDotBadge');
+      if (!dot) return;
+      const hasUnread = getGuardianNotifs().some(n => !n.read);
+      dot.style.display = hasUnread ? 'block' : 'none';
+    }
+
+    function pushGuardianDisableRequest(featureKey, featureLabel) {
+      const u = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
+      const uName = u ? u.name : 'Account';
+      const uId = u ? u.userId : 'GUEST';
+      const list = getGuardianNotifs();
+      list.unshift({
+        id: 'gn_' + Date.now(),
+        type: 'disable_request',
+        featureKey,
+        featureLabel,
+        userName: uName,
+        userId: uId,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        read: false,
+        status: 'pending'
+      });
+      saveGuardianNotifs(list);
+      if (typeof showPartnerRequestModal === 'function') {
+        const gLabel = (u && u.guardian && u.guardian !== 'Myself') ? u.guardian : 'your Accessibility Guardian';
+        showPartnerRequestModal(
+          'Approval Request Sent',
+          `Request sent to <strong>${gLabel}</strong> for <strong>${featureLabel}</strong>. It will remain locked until confirmed.`
+        );
+      }
+    }
+
+    function ensureFridayWeeklyReportNotif() {
+      const now = new Date();
+      if (now.getDay() !== 5) return; // 5 = Friday
+      const todayKey = now.toISOString().slice(0, 10);
+      if (localStorage.getItem(FRIDAY_REPORT_KEY) === todayKey) return;
+      const u = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
+      if (!u) return;
+      const list = getGuardianNotifs();
+      list.unshift({
+        id: 'fri_' + Date.now(),
+        type: 'friday_report',
+        userName: u.name,
+        userId: u.userId,
+        time: 'Friday Report',
+        read: false
+      });
+      saveGuardianNotifs(list);
+      localStorage.setItem(FRIDAY_REPORT_KEY, todayKey);
+    }
+
+    function openGuardianNotifications() {
+      ensureFridayWeeklyReportNotif();
+      renderGuardianNotifList();
+      openModal('guardianNotifModal');
+    }
+
+    function renderGuardianNotifList() {
+      const box = document.getElementById('guardianNotifList');
+      const pill = document.getElementById('gnUnreadCountPill');
+      if (!box) return;
+      const list = getGuardianNotifs();
+      const unreadCount = list.filter(n => !n.read).length;
+      if (pill) {
+        pill.textContent = unreadCount + ' Unread';
+        pill.style.display = unreadCount > 0 ? 'inline-block' : 'none';
+      }
+      if (!list.length) {
+        box.innerHTML = `<div style="text-align:center;padding:28px 12px;font-size:12.5px;color:#94a3b8;">No notifications yet. Hard-lock requests and Friday study reports from linked accounts will appear here.</div>`;
+        return;
+      }
+
+      const users = (typeof getUsers === 'function') ? getUsers() : [];
+      const mySess = (typeof state !== 'undefined' && Array.isArray(state.sessions)) ? state.sessions : [];
+      const weekAgo = Date.now() - 7 * 86400000;
+      const wkSess = mySess.filter(s => (s.ts || Date.now()) >= weekAgo);
+      const wkHrs = +(wkSess.reduce((acc, s) => acc + Number(s.minutes || s.min || 0), 0) / 60).toFixed(1);
+
+      box.innerHTML = list.map(n => {
+        const uObj = users.find(u => (u.userId || '').toLowerCase() === (n.userId || '').toLowerCase()) || {};
+        const avaId = uObj.avatar || (typeof state !== 'undefined' && state.avatar) || 'ava_b1';
+        const rankNum = (typeof computeBaselineRank === 'function') ? computeBaselineRank(n.userId || 'NEW-100') : '5001';
+        const dotHtml = n.read ? '' : '<span class="gn-saffron-dot"></span>';
+
+        if (n.type === 'friday_report') {
+          const sessPreview = wkSess.length
+            ? wkSess.slice(0, 4).map(s => `${s.label || s.subject || 'Focus'} (${fmtDurMins(Number(s.minutes || s.min || 0))})`).join(', ')
+            : 'No focus sessions logged this week yet.';
+          return `
+            <div class="gn-item ${n.read ? '' : 'unread'}" onclick="openGuardianNotifItem('${n.id}')">
+              <div class="gn-item-top">
+                <div class="gn-tag-wrap">
+                  ${dotHtml}
+                  <span class="gn-item-tag">📅 Weekly Friday Report</span>
+                </div>
+                <span class="gn-item-time">${n.time}</span>
+              </div>
+              <div class="gn-user-row">
+                <div class="gn-ava">${getAvatarSVG(avaId)}</div>
+                <div>
+                  <div class="gn-user-name">${n.userName}</div>
+                  <div class="gn-pills">
+                    <span class="gn-pill">${n.userId}</span>
+                    <span class="gn-pill rank">Rank #${rankNum}</span>
+                    <span class="gn-pill">${wkHrs > 0 ? 'Active' : 'Steady (0%)'}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="gn-item-body" style="margin-bottom:6px;">
+                <div>This Week: <strong>${wkHrs.toFixed(1)} hrs</strong></div>
+                <div style="color:#94a3b8;font-size:12px;margin-top:4px;">Focus Sessions: ${sessPreview}</div>
+              </div>
+              <span class="gn-report-link">Tap to view full study report &amp; focus sessions ›</span>
+            </div>`;
+        }
+
+        // Hard-Lock Request Card (short exact wording: "Wants to turn off [Feature Name]" + inline Cancel / Confirm)
+        const actionHtml = n.status === 'pending'
+          ? `<div class="gn-actions">
+               <button class="gn-btn-cancel" onclick="event.stopPropagation(); decideGuardianRequest('${n.id}', false)">Cancel</button>
+               <button class="gn-btn-confirm" onclick="event.stopPropagation(); decideGuardianRequest('${n.id}', true)">Confirm</button>
+             </div>`
+          : `<span class="gn-status-note" style="background:${n.status === 'approved' ? 'rgba(16,185,129,0.16)' : 'rgba(148,163,184,0.14)'};color:${n.status === 'approved' ? '#6ee7b7' : '#cbd5e1'};">${n.status === 'approved' ? 'Approved • Feature turned off' : 'Cancelled • Kept locked'}</span>`;
+
+        return `
+          <div class="gn-item ${n.read ? '' : 'unread'}">
+            <div class="gn-item-top">
+              <div class="gn-tag-wrap">
+                ${dotHtml}
+                <span class="gn-item-tag">🛡 Hard-Lock Request</span>
+              </div>
+              <span class="gn-item-time">${n.time}</span>
+            </div>
+            <div class="gn-user-row">
+              <div class="gn-ava">${getAvatarSVG(avaId)}</div>
+              <div>
+                <div class="gn-user-name">${n.userName}</div>
+                <div class="gn-pills">
+                  <span class="gn-pill">${n.userId}</span>
+                  <span class="gn-pill rank">Rank #${rankNum}</span>
+                </div>
+              </div>
+            </div>
+            <div class="gn-item-body">Wants to turn off <strong>${n.featureLabel}</strong></div>
+            ${actionHtml}
+          </div>`;
+      }).join('');
+    }
+
+    function decideGuardianRequest(id, approve) {
+      const list = getGuardianNotifs();
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+      item.read = true;
+      item.status = approve ? 'approved' : 'denied';
+      saveGuardianNotifs(list);
+      renderGuardianNotifList();
+      if (approve && typeof applyToggleOff === 'function' && item.featureKey) {
+        applyToggleOff(item.featureKey);
+      }
+    }
+
+    function openGuardianNotifItem(id) {
+      const list = getGuardianNotifs();
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+      item.read = true;
+      saveGuardianNotifs(list);
+      renderGuardianNotifList();
+
+      if (item.type === 'friday_report') {
+        closeModal('guardianNotifModal');
+        if (typeof searchAndOpenUserProfile === 'function') {
+          searchAndOpenUserProfile(item.userId || item.userName);
+        }
+      }
+    }
+
+    function cancelGuardianApprove() {
+      const id = _pendingGuardianNotifId;
+      _pendingGuardianNotifId = null;
+      closeModal('guardianApproveModal');
+      if (!id) return;
+      const list = getGuardianNotifs();
+      const item = list.find(x => x.id === id);
+      if (item) {
+        item.status = 'denied';
+        saveGuardianNotifs(list);
+        renderGuardianNotifList();
+      }
+    }
+
+    function confirmGuardianApprove() {
+      const id = _pendingGuardianNotifId;
+      _pendingGuardianNotifId = null;
+      closeModal('guardianApproveModal');
+      if (!id) return;
+      const list = getGuardianNotifs();
+      const item = list.find(x => x.id === id);
+      if (item) {
+        item.status = 'approved';
+        saveGuardianNotifs(list);
+        renderGuardianNotifList();
+        if (typeof applyToggleOff === 'function' && item.featureKey) {
+          applyToggleOff(item.featureKey);
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      ensureFridayWeeklyReportNotif();
+      updateNotifDot();
+    });
   </script>
 </body>
 </html>
