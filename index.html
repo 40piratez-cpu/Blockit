@@ -2821,22 +2821,22 @@
 
     const LB_DATA = {
       weekly: [
-        { name: 'You (OJ)', code: 'BLK-101', hours: 58.4, pace: '+32% pace', initials: 'OJ' },
-        { name: 'Sarah M.', code: 'BLK-102', hours: 52.1, pace: '+15% pace', initials: 'SM' },
-        { name: 'Alex K.', code: 'BLK-103', hours: 49.8, pace: '+18% pace', initials: 'AK' },
-        { name: 'Marcus T.', code: 'BLK-104', hours: 47.2, status: 'On fire', color: '#34d399', initials: 'MT' },
-        { name: 'Liam Chen', code: 'BLK-105', hours: 45.0, status: '↑ Up 2', color: '#60a5fa', initials: 'LC' },
-        { name: 'Elena Rostova', code: 'BLK-106', hours: 43.8, status: 'Steady', color: '#94a3b8', initials: 'ER' },
-        { name: 'Dev Patel', code: 'BLK-107', hours: 41.2, status: 'Rising', color: '#34d399', initials: 'DP' }
+        { name: 'You (OJ)', code: 'BLK-101', hours: 58.4, pace: '+32% pace', initials: 'OJ', avatar: 'ava_b1' },
+        { name: 'Sarah M.', code: 'BLK-102', hours: 52.1, pace: '+15% pace', initials: 'SM', avatar: 'ava_g1' },
+        { name: 'Alex K.', code: 'BLK-103', hours: 49.8, pace: '+18% pace', initials: 'AK', avatar: 'ava_b2' },
+        { name: 'Marcus T.', code: 'BLK-104', hours: 47.2, status: 'On fire', color: '#34d399', initials: 'MT', avatar: 'ava_b3' },
+        { name: 'Liam Chen', code: 'BLK-105', hours: 45.0, status: '↑ Up 2', color: '#60a5fa', initials: 'LC', avatar: 'ava_b4' },
+        { name: 'Elena Rostova', code: 'BLK-106', hours: 43.8, status: 'Steady', color: '#94a3b8', initials: 'ER', avatar: 'ava_g2' },
+        { name: 'Dev Patel', code: 'BLK-107', hours: 41.2, status: 'Rising', color: '#34d399', initials: 'DP', avatar: 'ava_b5' }
       ],
       monthly: [
-        { name: 'You (OJ)', code: 'BLK-101', hours: 214.0, pace: '+28% pace', initials: 'OJ' },
-        { name: 'Sarah M.', code: 'BLK-102', hours: 198.5, pace: '+12% pace', initials: 'SM' },
-        { name: 'Marcus T.', code: 'BLK-104', hours: 185.2, pace: '+9% pace', initials: 'MT' },
-        { name: 'Alex K.', code: 'BLK-103', hours: 174.6, status: 'On fire', color: '#34d399', initials: 'AK' },
-        { name: 'Elena Rostova', code: 'BLK-106', hours: 162.1, status: 'Steady', color: '#94a3b8', initials: 'ER' },
-        { name: 'Liam Chen', code: 'BLK-105', hours: 158.4, status: '↑ Up 1', color: '#60a5fa', initials: 'LC' },
-        { name: 'Dev Patel', code: 'BLK-107', hours: 149.9, status: 'Rising', color: '#34d399', initials: 'DP' }
+        { name: 'You (OJ)', code: 'BLK-101', hours: 214.0, pace: '+28% pace', initials: 'OJ', avatar: 'ava_b1' },
+        { name: 'Sarah M.', code: 'BLK-102', hours: 198.5, pace: '+12% pace', initials: 'SM', avatar: 'ava_g1' },
+        { name: 'Marcus T.', code: 'BLK-104', hours: 185.2, pace: '+9% pace', initials: 'MT', avatar: 'ava_b3' },
+        { name: 'Alex K.', code: 'BLK-103', hours: 174.6, status: 'On fire', color: '#34d399', initials: 'AK', avatar: 'ava_b2' },
+        { name: 'Elena Rostova', code: 'BLK-106', hours: 162.1, status: 'Steady', color: '#94a3b8', initials: 'ER', avatar: 'ava_g2' },
+        { name: 'Liam Chen', code: 'BLK-105', hours: 158.4, status: '↑ Up 1', color: '#60a5fa', initials: 'LC', avatar: 'ava_b4' },
+        { name: 'Dev Patel', code: 'BLK-107', hours: 149.9, status: 'Rising', color: '#34d399', initials: 'DP', avatar: 'ava_b5' }
       ]
     };
 
@@ -3436,7 +3436,7 @@
       const q = (document.getElementById('lbSearch').value || '').toLowerCase();
       const [first, second, third] = list;
       const myAva = state.avatar || 'ava_b1';
-      const avaFor = (u, fallback) => (u.name && u.name.startsWith('You')) ? getAvatarSVG(myAva) : getAvatarSVG(fallback);
+      const avaFor = (u, fallback) => (u && u.name && u.name.startsWith('You')) ? getAvatarSVG(myAva) : getAvatarSVG((u && u.avatar) || fallback);
 
       document.getElementById('podiumContainer').className = 'podium-3d';
       document.getElementById('podiumContainer').innerHTML = `
