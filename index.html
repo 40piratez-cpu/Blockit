@@ -2066,14 +2066,13 @@
         <div class="focus-top">
           <button class="icon-btn" onclick="switchPage('home', document.querySelector('nav button[data-page=home]'))">‹</button>
           <h2 style="font-size:17px;font-weight:800;">Deep Focus Session</h2>
-          <button class="strict-pill" onclick="openModal('strictModal')">🔒 STRICT LOCK</button>
+          <div style="width:36px;"></div>
         </div>
 
         <div class="dur-pills">
           <button class="dur-pill" data-min="25" onclick="setFocusDuration(25, this)">25m</button>
           <button class="dur-pill active" data-min="50" onclick="setFocusDuration(50, this)">50m</button>
-          <button class="dur-pill" data-min="90" onclick="setFocusDuration(90, this)">90m</button>
-          <button class="dur-pill dur-pill-plus" onclick="openModal('customDurationModal')" title="Set custom duration">+</button>
+          <button class="dur-pill dur-pill-plus" onclick="openCustomDurationProGate()" title="Set custom duration (PRO)">+</button>
         </div>
 
         <div class="ring-wrap">
@@ -4323,6 +4322,21 @@
       return typeof focusTimer !== 'undefined' && focusTimer !== null;
     }
 
+  </script>
+
+  <script>
+    function openCustomDurationProGate() {
+      if (state && state.isProSubscriber) {
+        openModal('customDurationModal');
+      } else if (typeof showPartnerRequestModal === 'function') {
+        showPartnerRequestModal(
+          'PRO Feature',
+          'Setting a custom focus session duration is for <strong>PRO users</strong> only. Upgrade to any premium plan to unlock custom timer durations.'
+        );
+      } else {
+        alert('This is for PRO users.');
+      }
+    }
   </script>
 </body>
 </html>
