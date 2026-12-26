@@ -1937,6 +1937,87 @@
         padding: 5px 10px;
       }
     }
+
+    /* === SURGICAL v28: ACTIVATE HARD LOCK WARNING POPUP === */
+    #hardLockWarnModal { z-index: 125 !important; }
+    #hardLockWarnModal .v28-card {
+      max-width: 348px !important;
+      width: calc(100% - 28px) !important;
+      padding: 26px 22px 22px !important;
+      border-radius: 22px !important;
+      background: rgba(18, 22, 30, 0.96) !important;
+      backdrop-filter: blur(24px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+      border: 1px solid rgba(255, 138, 30, 0.45) !important;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.85), 0 0 34px rgba(255, 138, 30, 0.16) !important;
+      text-align: center !important;
+      color: #f8fafc !important;
+    }
+    .v28-icon-ring {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 138, 30, 0.22) 0%, rgba(255, 138, 30, 0.06) 70%);
+      border: 2px solid #ff8a1e;
+      box-shadow: 0 0 24px rgba(255, 138, 30, 0.35), inset 0 0 12px rgba(255, 138, 30, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ff8a1e;
+    }
+    .v28-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.3px;
+      margin-bottom: 10px;
+    }
+    .v28-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255, 138, 30, 0.12);
+      border: 1px solid rgba(255, 138, 30, 0.38);
+      color: #fdba74;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .v28-body {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      margin-bottom: 22px;
+    }
+    .v28-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .v28-btn-cancel {
+      padding: 12px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f1f5f9;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .v28-btn-confirm {
+      padding: 12px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff8a1e, #ea580c);
+      border: none;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(255, 138, 30, 0.38);
+      cursor: pointer;
+    }
 </style>
 </head>
 <body>
@@ -2854,12 +2935,9 @@
         openDisableConfirm('adultBlocker', 'Block adult content');
         return;
       }
-      state.adultBlocker = true;
-      state.adultBlockerStartDate = new Date().toISOString();
-      state.fapDays = 0;
-      updateCleanBadge();
-      if (typeof updateSettingsAvatarPreview === 'function') updateSettingsAvatarPreview();
-      save(); renderPolarChart();
+      // Keep OFF until user confirms inside Activate Hard Lock warning popup
+      document.getElementById('adultBlockerToggle').checked = false;
+      openHardLockWarn('adultBlocker');
     }
     function toggleMoreSetting(key, val) {
       const labelMap = {
@@ -2882,9 +2960,9 @@
         openDisableConfirm(key, labelMap[key] || key);
         return;
       }
-      state[key] = true;
-      save();
+      // Keep OFF until user confirms inside Activate Hard Lock warning popup
       renderMoreSettings();
+      openHardLockWarn(key);
     }
     function renderMoreSettings() {
       document.getElementById('adultBlockerToggle').checked = !!state.adultBlocker;
@@ -3989,10 +4067,8 @@
         openDisableConfirm('bl_app:' + id, app.name);
         return;
       }
-      app.blocked = true;
-      save();
       renderBlocklistPage();
-      renderMoreSettings();
+      openHardLockWarn('bl_app:' + id, app.name);
     }
     function toggleBlocklistUrl(idx, checked) {
       const u = (state.blocklistUrls || [])[idx];
@@ -4002,10 +4078,126 @@
         openDisableConfirm('bl_url:' + idx, u.url);
         return;
       }
-      u.blocked = true;
-      save();
       renderBlocklistPage();
-      renderMoreSettings();
+      openHardLockWarn('bl_url:' + idx, u.url);
+    }
+  </script>
+
+  <!-- SURGICAL v28: ACTIVATE HARD LOCK WARNING POPUP -->
+  <div id="hardLockWarnModal" class="modal-backdrop modal-center" onclick="if(event.target===this) cancelHardLockWarn()">
+    <div class="modal-sheet v28-card">
+      <div class="v28-icon-ring">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <rect x="9" y="11" width="6" height="5" rx="1" fill="currentColor" stroke="none"/>
+          <path d="M10 11V9a2 2 0 1 1 4 0v2"/>
+        </svg>
+      </div>
+      <div class="v28-title">Activate Hard Lock?</div>
+      <div class="v28-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        <span id="hlWarnBadge">Feature</span>
+      </div>
+      <div class="v28-body" id="hlWarnBody"></div>
+      <div class="v28-actions">
+        <button class="v28-btn-cancel" onclick="cancelHardLockWarn()">Cancel</button>
+        <button class="v28-btn-confirm" onclick="confirmHardLockWarn()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let _hlPendingKey = null;
+
+    const _HL_WARN_CONFIG = {
+      adultBlocker: {
+        badge: 'Block adult content',
+        body: "Turning this option ON applies a hard lock. You won't be able to access adult content until you delete this app or get permission from your guardian (if any)."
+      },
+      blockImgVidSearch: {
+        badge: 'Block image & video search',
+        body: "Turning this option ON applies a hard lock. You won't be able to use image & video search until you delete this app or get permission from your guardian (if any)."
+      },
+      blockYtShorts: {
+        badge: 'Block YouTube Shorts',
+        body: "Turning this option ON applies a hard lock. You won't be able to view YouTube Shorts until you delete this app or get permission from your guardian (if any)."
+      },
+      blockWaChannels: {
+        badge: 'Block WhatsApp channels',
+        body: "Turning this option ON applies a hard lock. You won't be able to view WhatsApp channels until you delete this app or get permission from your guardian (if any)."
+      },
+      blockUnsupportedBrowsers: {
+        badge: 'Block unsupported browsers',
+        body: "Turning this option ON applies a hard lock. You won't be able to use unsupported browsers until you delete this app or get permission from your guardian (if any)."
+      },
+      blockNewlyInstalled: {
+        badge: 'Block newly installed apps',
+        body: "Turning this option ON applies a hard lock. Newly installed apps will be completely blocked until you delete this app or get permission from your guardian (if any)."
+      }
+    };
+
+    function openHardLockWarn(key, customLabel) {
+      _hlPendingKey = key;
+      let badge = customLabel || 'Blocklist (Apps & URLs)';
+      let body = "Turning this option ON applies a hard lock. You won't be able to access blocked apps or URLs on this blocklist until you delete this app or get permission from your guardian (if any).";
+
+      if (_HL_WARN_CONFIG[key]) {
+        badge = _HL_WARN_CONFIG[key].badge;
+        body = _HL_WARN_CONFIG[key].body;
+      } else if (key && (key.startsWith('bl_app:') || key.startsWith('bl_url:'))) {
+        badge = customLabel ? `Blocklist • ${customLabel}` : 'Blocklist (Apps & URLs)';
+        body = "Turning this option ON applies a hard lock. You won't be able to access blocked apps or URLs on this blocklist until you delete this app or get permission from your guardian (if any).";
+      }
+
+      const bEl = document.getElementById('hlWarnBadge');
+      const mEl = document.getElementById('hlWarnBody');
+      if (bEl) bEl.textContent = badge;
+      if (mEl) mEl.textContent = body;
+      openModal('hardLockWarnModal');
+    }
+
+    function cancelHardLockWarn() {
+      _hlPendingKey = null;
+      closeModal('hardLockWarnModal');
+      if (typeof renderMoreSettings === 'function') renderMoreSettings();
+      if (typeof renderBlocklistPage === 'function') renderBlocklistPage();
+    }
+
+    function confirmHardLockWarn() {
+      const key = _hlPendingKey;
+      _hlPendingKey = null;
+      closeModal('hardLockWarnModal');
+      if (!key) return;
+
+      if (key === 'adultBlocker') {
+        state.adultBlocker = true;
+        state.adultBlockerStartDate = new Date().toISOString();
+        state.fapDays = 0;
+        if (typeof updateCleanBadge === 'function') updateCleanBadge();
+        if (typeof updateSettingsAvatarPreview === 'function') updateSettingsAvatarPreview();
+        save();
+        if (typeof renderPolarChart === 'function') renderPolarChart();
+        if (typeof renderMoreSettings === 'function') renderMoreSettings();
+      } else if (key.startsWith('bl_app:')) {
+        const id = key.slice(7);
+        const app = (state.blocklistApps || []).find(a => a.id === id);
+        if (app) app.blocked = true;
+        save();
+        if (typeof renderBlocklistPage === 'function') renderBlocklistPage();
+        if (typeof renderMoreSettings === 'function') renderMoreSettings();
+      } else if (key.startsWith('bl_url:')) {
+        const idx = parseInt(key.slice(7), 10);
+        if (state.blocklistUrls && state.blocklistUrls[idx]) state.blocklistUrls[idx].blocked = true;
+        save();
+        if (typeof renderBlocklistPage === 'function') renderBlocklistPage();
+        if (typeof renderMoreSettings === 'function') renderMoreSettings();
+      } else {
+        state[key] = true;
+        save();
+        if (typeof renderMoreSettings === 'function') renderMoreSettings();
+      }
     }
   </script>
 </body>
